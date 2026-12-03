@@ -1,0 +1,18 @@
+{
+  "name": "web-endpoint-mapper",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/unit/*.test.mjs",
+    "test:browser": "node tests/browser/collector.mjs && node scripts/examples.mjs && node tests/browser/viewer.mjs",
+    "package": "python3 scripts/package_release.py"
+  },
+  "devDependencies": {
+    "acorn": "8.19.0",
+    "esbuild": "0.25.12",
+    "parse5": "7.3.0",
+    "playwright-core": "1.56.1"
+  }
+}
