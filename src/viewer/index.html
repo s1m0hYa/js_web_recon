@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src 'none'; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'">
+  <meta name="color-scheme" content="dark">
+  <title>WEM · Web Endpoint Mapper</title>
+  <!-- WEM_STYLES -->
+</head>
+<body>
+<div id="app">
+  <header class="masthead">
+    <div class="brand" aria-label="WEM, Web Endpoint Mapper">
+      <svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><path d="M2 6h5l5 17 4-12h4l4 12 5-17h5l-8 25h-4l-4-12-4 12h-4z" fill="currentColor"/><path d="M1 2h8v2H1zm26 0h8v2h-8z" fill="currentColor" opacity=".49"/></svg>
+      <strong>WEM</strong><span class="brand-name">Web Endpoint<br>Mapper</span>
+    </div>
+    <div class="search-shell">
+      <label class="search-field"><span data-icon="search"></span>
+        <input id="search" type="search" aria-label="노드와 관계 검색" placeholder="노드, URL 또는 관계 검색" autocomplete="off" spellcheck="false">
+        <kbd>/</kbd>
+      </label>
+      <div id="suggestions" class="suggestions" aria-label="검색 결과" hidden></div>
+    </div>
+    <div class="top-actions">
+      <button type="button" id="open-json" data-action="open" class="btn primary"><span data-icon="folder"></span>JSON 열기</button>
+      <button type="button" id="export-json" data-action="export" class="btn" aria-label="입력 JSON 저장" disabled><span data-icon="export"></span><span>원본 저장</span></button>
+    </div>
+  </header>
+  <input id="file-input" type="file" accept=".json,application/json" aria-label="수집 또는 분석 JSON 파일" hidden>
+  <div class="session-bar" aria-label="열린 데이터">
+    <div class="file-track"><span data-icon="file"></span><span id="file-name">열린 파일 없음</span><span id="format" hidden></span><span id="fixture-badge" class="fixture" hidden>Fixture</span></div>
+    <div class="session-tools"><label class="run-label" for="run-filter">실행</label><select id="run-filter" aria-label="실행 선택" disabled><option>—</option></select><span class="offline"><i></i>Offline</span></div>
+  </div>
+  <nav class="mobile-tools" aria-label="패널">
+    <button type="button" data-action="layers" aria-controls="layers" aria-expanded="false"><span data-icon="layers"></span>Layers</button>
+    <button type="button" data-action="inspector" aria-controls="inspector" aria-expanded="false"><span data-icon="inspector"></span>Inspector</button>
+  </nav>
+  <div class="workspace">
+    <aside class="panel left-panel" id="layers" aria-label="레이어와 필터">
+      <div class="panel-heading"><h2><span data-icon="layers"></span>Layers</h2><button id="reset-filters" class="icon-btn" data-action="reset" type="button" aria-label="필터 초기화" title="필터 초기화"><span data-icon="reset"></span></button></div>
+      <div class="panel-scroll">
+        <section class="filter-section"><h3>노드 유형</h3><div id="node-filters"></div></section>
+        <section class="filter-section"><h3>관계 유형</h3><div id="relation-filters"></div></section>
+        <details class="filter-section" id="advanced"><summary><span data-icon="filter"></span>상세 필터</summary><div id="selectors"></div></details>
+        <details class="filter-section" id="group-fold"><summary>표시 그룹 <span class="qty" id="group-count">0</span></summary><div id="groups"></div></details>
+        <details class="filter-section" id="page-fold"><summary>페이지 <span class="qty" id="page-count">0</span></summary><div id="pages"></div></details>
+      </div>
+    </aside>
+    <main id="center">
+      <header class="stage-heading">
+        <div class="stage-name"><h1 id="view-title">관계 그래프</h1><p id="origin-label"></p></div>
+        <div class="view-switch" aria-label="보기 방식">
+          <button type="button" data-view="graph" aria-pressed="true"><span data-icon="graph"></span>Graph</button>
+          <button type="button" data-view="table" aria-pressed="false"><span data-icon="table"></span>Table</button>
+          <button type="button" data-view="map" aria-pressed="false"><span data-icon="map"></span>Page Map</button>
+        </div>
+      </header>
+      <div id="scope-strip" class="scope-strip" hidden><span id="scope-description"></span><button type="button" id="expand-neighbors" data-action="expand">한 단계 확장</button><button type="button" data-action="clear-neighbors">전체 보기</button></div>
+      <section id="graph-box" aria-label="관계 시각화">
+        <svg id="graph-svg" xmlns="http://www.w3.org/2000/svg" tabindex="0" role="group" aria-label="방향 관계 그래프. 화살표 키로 그래프를 이동할 수 있습니다."><g id="graph-world"></g></svg>
+        <div id="canvas-counts" class="canvas-counts" hidden></div>
+        <div id="zoom-tools" class="zoom-tools" hidden>
+          <button type="button" class="icon-btn" id="zoom-out" data-action="zoom-out" title="축소" aria-label="축소"><span data-icon="minus"></span></button>
+          <output id="zoom-level" aria-label="확대 비율">100%</output>
+          <button type="button" class="icon-btn" id="zoom-in" data-action="zoom-in" title="확대" aria-label="확대"><span data-icon="plus"></span></button>
+          <button type="button" class="icon-btn fit" id="fit" data-action="fit" title="화면에 맞춤" aria-label="화면에 맞춤"><span data-icon="fit"></span></button>
+        </div>
+      </section>
+      <section id="table-box" aria-label="결과 표" hidden>
+        <div class="table-tools"><div class="table-kind"><button type="button" data-table-kind="node">노드</button><button type="button" data-table-kind="edge">관계</button></div><button type="button" data-action="export-view" class="text-btn"><span data-icon="export"></span>목록 저장</button></div>
+        <div class="table-scroll"><table id="results-table"><thead></thead><tbody></tbody></table></div>
+        <div class="page-controls"><span id="page-range"></span><button type="button" data-action="previous">이전</button><button type="button" data-action="next">다음</button></div>
+      </section>
+      <section id="center-state" class="center-state" aria-live="polite"></section>
+      <div id="summary" class="summary-bar" aria-label="원본 집계와 표시 수"><div id="summary-links"></div><span id="visible-count"></span></div>
+      <details id="diagnostics" class="diagnostics"><summary><span data-icon="message"></span>오류 · 범위 · 정규화 <span class="qty" id="diagnostics-count">0</span></summary><div id="diagnostic-list"></div></details>
+    </main>
+    <aside class="panel right-panel" id="inspector" aria-label="선택 항목 Inspector">
+      <div class="panel-heading"><h2><span data-icon="inspector"></span>Inspector</h2><button type="button" id="clear-selection" class="icon-btn" data-action="clear-selection" aria-label="선택 해제" title="선택 해제"><span data-icon="close"></span></button></div>
+      <div id="inspector-content" class="panel-scroll"></div>
+    </aside>
+  </div>
+  <footer class="status-bar"><div id="load-state" role="status" data-state="empty"><i></i><span>입력 대기</span></div><span id="status-info"></span></footer>
+</div>
+<div id="toast" role="status" hidden></div>
+<div id="drop-overlay" hidden><span>JSON 파일을 놓아 열기</span></div>
+<script type="application/json" id="wem-data">__WEM_EMBEDDED_DATA__</script>
+<!-- WEM_APP -->
+</body>
+</html>
