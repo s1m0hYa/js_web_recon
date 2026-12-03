@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wem.invalid/contracts/analysis.schema.json",
+  "title": "WEM standalone analysis",
+  "type": "object",
+  "required": ["kind", "analysisVersion", "normalization", "sourceRuns", "source", "graph", "issues", "stats"],
+  "properties": {
+    "kind": {"const": "wem.analysis"},
+    "analysisVersion": {"const": "1.0"},
+    "normalization": {
+      "type": "object", "required": ["rulesVersion", "options", "generatedAt"],
+      "properties": {
+        "rulesVersion": {"$ref": "report.schema.json#/$defs/id"},
+        "options": {"type": "object"},
+        "generatedAt": {"$ref": "report.schema.json#/$defs/time"}
+      }
+    },
+    "sourceRuns": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "required": ["runId", "inputSha256s"],
+        "properties": {
+          "runId": {"$ref": "report.schema.json#/$defs/id"},
+          "inputSha256s": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "report.schema.json#/$defs/digest"}}
+        }
+      }
+    },
+    "source": {"$ref": "report.schema.json"},
+    "graph": {
+      "type": "object", "required": ["nodes", "edges", "groups"],
+      "properties": {
+        "nodes": {"type": "array", "items": {"$ref": "#/$defs/node"}},
+        "edges": {"type": "array", "items": {"$ref": "#/$defs/edge"}},
+        "groups": {"type": "array", "items": {"$ref": "#/$defs/group"}}
+      }
+    },
+    "issues": {"type": "array", "items": {"$ref": "report.schema.json#/$defs/issue"}},
+    "stats": {"$ref": "report.schema.json#/$defs/counts"}
+  },
+  "$defs": {
+    "refs": {
+      "type": "array", "uniqueItems": true,
+      "items": {
+        "type": "object", "required": ["runId", "id"], "additionalProperties": false,
+        "properties": {
+          "runId": {"$ref": "report.schema.json#/$defs/id"},
+          "id": {"$ref": "report.schema.json#/$defs/id"}
+        }
+      }
+    },
+    "nodeId": {"type": "string", "pattern": "^n-[0-9a-f]{64}$"},
+    "edgeId": {"type": "string", "pattern": "^e-[0-9a-f]{64}$"},
+    "node": {
+      "type": "object", "required": ["id", "type", "label", "identityKey", "sourceRefs"],
+      "properties": {
+        "id": {"$ref": "#/$defs/nodeId"},
+        "type": {"enum": ["site", "page", "script", "resource", "endpoint", "unresolved"]},
+        "label": {"type": "string"},
+        "identityKey": {"type": "array", "minItems": 2, "items": {"type": ["string", "null"]}},
+        "sourceRefs": {"$ref": "#/$defs/refs", "minItems": 1}
+      }
+    },
+    "edge": {
+      "type": "object",
+      "required": ["id", "sourceId", "targetId", "type", "contextPageId", "actor", "derived", "sourceEdgeRefs", "evidenceRefs"],
+      "properties": {
+        "id": {"$ref": "#/$defs/edgeId"}, "sourceId": {"$ref": "#/$defs/nodeId"},
+        "targetId": {"$ref": "#/$defs/nodeId"}, "type": {"type": "string"},
+        "contextPageId": {"anyOf": [{"$ref": "#/$defs/nodeId"}, {"type": "null"}]},
+        "actor": {"$ref": "report.schema.json#/$defs/actor"},
+        "derived": {"type": "boolean"}, "sourceEdgeRefs": {"$ref": "#/$defs/refs"},
+        "evidenceRefs": {"$ref": "#/$defs/refs", "minItems": 1},
+        "basisEdgeIds": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/edgeId"}},
+        "derivationRule": {"$ref": "report.schema.json#/$defs/id"}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"derived": {"const": true}}},
+          "then": {
+            "required": ["basisEdgeIds", "derivationRule"],
+            "properties": {
+              "type": {"const": "page_endpoint_candidate"}, "actor": {"const": "unknown"},
+              "basisEdgeIds": {"minItems": 1}, "sourceEdgeRefs": {"maxItems": 0}
+            }
+          },
+          "else": {
+            "properties": {
+              "type": {"$ref": "report.schema.json#/$defs/relation"},
+              "sourceEdgeRefs": {"minItems": 1}, "basisEdgeIds": {"maxItems": 0}
+            },
+            "not": {"required": ["derivationRule"]}
+          }
+        },
+        {"if": {"properties": {"type": {"const": "invokes_request"}}}, "then": {"properties": {"actor": {"const": "application"}}}},
+        {"if": {"properties": {"type": {"const": "collector_fetches"}}}, "then": {"properties": {"actor": {"const": "collector"}}}}
+      ]
+    },
+    "group": {
+      "type": "object", "required": ["id", "label", "rule", "candidate", "memberIds"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^g-[0-9a-f]{64}$"},
+        "label": {"type": "string"}, "rule": {"$ref": "report.schema.json#/$defs/id"},
+        "candidate": {"type": "boolean"},
+        "memberIds": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/nodeId"}}
+      }
+    }
+  }
+}

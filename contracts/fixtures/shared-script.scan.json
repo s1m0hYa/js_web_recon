@@ -1,0 +1,139 @@
+{
+  "kind": "wem.scan",
+  "schemaVersion": "1.0",
+  "runs": [
+    {
+      "id": "sample",
+      "seedUrl": "https://fixture.invalid/a/",
+      "mode": "crawl",
+      "settings": {"allowedOrigins": ["https://fixture.invalid"]},
+      "startedAt": "2000-01-01T00:00:00Z",
+      "endedAt": "2000-01-01T00:00:03Z",
+      "stopReason": "fixture-end",
+      "provenance": {
+        "kind": "fixture",
+        "source": "tests/browser/fixtures/shared-script",
+        "description": "손으로 작성한 계약 기대값. 로컬 파일을 가상 origin에 대응시키고 문서 A에서만 버튼을 누르는 경우를 모델링했다. 실행 시각과 이벤트는 합성값이다."
+      },
+      "sites": [
+        {"id": "site", "origin": "https://fixture.invalid", "ip": null}
+      ],
+      "pages": [
+        {"id": "page-a", "siteId": "site", "kind": "document", "url": "https://fixture.invalid/a/", "baseUrl": "https://fixture.invalid/a/"},
+        {"id": "page-b", "siteId": "site", "kind": "document", "url": "https://fixture.invalid/b/", "baseUrl": "https://fixture.invalid/b/"}
+      ],
+      "resources": [
+        {
+          "id": "shared",
+          "kind": "script",
+          "url": "https://fixture.invalid/shared.js",
+          "acquisition": "refetch",
+          "acquiredAt": null,
+          "parseStatus": "parsed",
+          "byteLength": 407,
+          "sha256": "c7808b847ae63855ff1733b34d3b5ddb5c9b5aee92c4654104a7bd5be5cf84d8"
+        }
+      ],
+      "endpoints": [
+        {
+          "id": "ep-a",
+          "raw": "items.json?tag=B&tag=A&q=%2F",
+          "resolution": "resolved",
+          "resolvedUrl": "https://fixture.invalid/a/items.json?tag=B&tag=A&q=%2F",
+          "requestUrl": "https://fixture.invalid/a/items.json?tag=B&tag=A&q=%2F",
+          "contextPageId": "page-a",
+          "baseUrl": "https://fixture.invalid/a/",
+          "rule": "window-fetch-document-base",
+          "scope": "in"
+        },
+        {
+          "id": "ep-b",
+          "raw": "items.json?tag=B&tag=A&q=%2F",
+          "resolution": "resolved",
+          "resolvedUrl": "https://fixture.invalid/b/items.json?tag=B&tag=A&q=%2F",
+          "requestUrl": "https://fixture.invalid/b/items.json?tag=B&tag=A&q=%2F",
+          "contextPageId": "page-b",
+          "baseUrl": "https://fixture.invalid/b/",
+          "rule": "window-fetch-document-base",
+          "scope": "in"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "ev-load-a", "kind": "dom", "actor": "unknown",
+          "contextPageId": "page-a", "resourceId": null,
+          "raw": "../shared.js", "locator": {"selector": "script#shared-script"},
+          "snippet": "<script id=\"shared-script\" src=\"../shared.js\" defer></script>",
+          "rule": "script-src", "confidence": "high"
+        },
+        {
+          "id": "ev-load-b", "kind": "dom", "actor": "unknown",
+          "contextPageId": "page-b", "resourceId": null,
+          "raw": "../shared.js", "locator": {"selector": "script#shared-script"},
+          "snippet": "<script id=\"shared-script\" src=\"../shared.js\" defer></script>",
+          "rule": "script-src", "confidence": "high"
+        },
+        {
+          "id": "ev-ref-a", "kind": "syntax", "actor": "unknown",
+          "contextPageId": "page-a", "resourceId": "shared",
+          "raw": "items.json?tag=B&tag=A&q=%2F", "locator": {"line": 6, "column": 34, "offset": 194},
+          "snippet": "fetch(\"items.json?tag=B&tag=A&q=%2F\", { method: \"GET\" })",
+          "rule": "fetch-literal", "confidence": "high", "method": "GET"
+        },
+        {
+          "id": "ev-ref-b", "kind": "syntax", "actor": "unknown",
+          "contextPageId": "page-b", "resourceId": "shared",
+          "raw": "items.json?tag=B&tag=A&q=%2F", "locator": {"line": 6, "column": 34, "offset": 194},
+          "snippet": "fetch(\"items.json?tag=B&tag=A&q=%2F\", { method: \"GET\" })",
+          "rule": "fetch-literal", "confidence": "high", "method": "GET"
+        },
+        {
+          "id": "ev-call-a", "kind": "runtime", "actor": "application",
+          "contextPageId": "page-a", "resourceId": null,
+          "raw": "items.json?tag=B&tag=A&q=%2F", "locator": null, "snippet": null,
+          "rule": "fetch-attempt", "confidence": "high", "method": "GET", "status": null,
+          "phase": "attempt", "observedAt": "2000-01-01T00:00:02Z"
+        },
+        {
+          "id": "ev-read-js", "kind": "collector", "actor": "collector",
+          "contextPageId": "page-a", "resourceId": null,
+          "raw": "https://fixture.invalid/shared.js", "locator": null, "snippet": null,
+          "rule": "collector-script-refetch", "confidence": "high", "method": "GET", "status": null,
+          "phase": "attempt", "observedAt": "2000-01-01T00:00:01Z"
+        },
+        {
+          "id": "ev-link-b", "kind": "dom", "actor": "unknown",
+          "contextPageId": "page-a", "resourceId": null,
+          "raw": "../b/", "locator": {"selector": "a#go-b"},
+          "snippet": "<a id=\"go-b\" href=\"../b/\">문서 B</a>",
+          "rule": "anchor-href", "confidence": "high"
+        }
+      ],
+      "edges": [
+        {"id": "load-a", "type": "references_script", "fromId": "page-a", "toId": "shared", "contextPageId": "page-a", "actor": "unknown", "evidenceIds": ["ev-load-a"]},
+        {"id": "load-b", "type": "references_script", "fromId": "page-b", "toId": "shared", "contextPageId": "page-b", "actor": "unknown", "evidenceIds": ["ev-load-b"]},
+        {"id": "ref-a", "type": "references_endpoint", "fromId": "shared", "toId": "ep-a", "contextPageId": "page-a", "actor": "unknown", "evidenceIds": ["ev-ref-a"]},
+        {"id": "ref-b", "type": "references_endpoint", "fromId": "shared", "toId": "ep-b", "contextPageId": "page-b", "actor": "unknown", "evidenceIds": ["ev-ref-b"]},
+        {"id": "call-a", "type": "invokes_request", "fromId": "page-a", "toId": "ep-a", "contextPageId": "page-a", "actor": "application", "evidenceIds": ["ev-call-a"]},
+        {"id": "read-js", "type": "collector_fetches", "fromId": "page-a", "toId": "shared", "contextPageId": "page-a", "actor": "collector", "evidenceIds": ["ev-read-js"]},
+        {"id": "link-b", "type": "links_to", "fromId": "page-a", "toId": "page-b", "contextPageId": "page-a", "actor": "unknown", "evidenceIds": ["ev-link-b"]}
+      ],
+      "urls": [
+        "https://fixture.invalid/a/",
+        "https://fixture.invalid/b/",
+        "https://fixture.invalid/shared.js",
+        "https://fixture.invalid/a/items.json?tag=B&tag=A&q=%2F",
+        "https://fixture.invalid/b/items.json?tag=B&tag=A&q=%2F"
+      ],
+      "pageMap": {"pageIds": ["page-a", "page-b"], "edgeIds": ["link-b"]},
+      "issues": [],
+      "coverage": {
+        "counts": {"sites": 1, "pages": 2, "resources": 1, "endpoints": 2, "evidence": 7, "edges": 7},
+        "limitations": [
+          "계약에서 대조할 사실만 담은 수작업 입력이다. 빈 인라인 코드 등 fixture 전체의 목록은 생략했다.",
+          "B의 참조는 정적 근거만 있다. A의 호출자는 문서까지만 식별하며 응답 상태는 미확인이다."
+        ]
+      }
+    }
+  ]
+}

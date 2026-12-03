@@ -1,0 +1,12 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><title>WEM 도구 점검</title>
+<output id="probe">pending</output><script>
+(async () => {
+  const file = new File([JSON.stringify({value: "한글"})], "sample.json", {type: "application/json"});
+  const data = JSON.parse(await file.text());
+  const output = document.querySelector("#probe");
+  if (location.protocol === "file:" && data.value === "한글") {
+    output.dataset.result = "pass";
+    output.textContent = location.protocol + " " + data.value + " " + navigator.userAgent;
+  }
+})();
+</script></html>

@@ -1,0 +1,455 @@
+{
+  "kind": "wem.analysis",
+  "analysisVersion": "1.0",
+  "normalization": {
+    "rulesVersion": "1",
+    "options": {
+      "groups": [
+        "origin"
+      ],
+      "derive": [
+        "page-script-endpoint/v1"
+      ]
+    },
+    "generatedAt": "2000-01-01T00:00:04Z"
+  },
+  "sourceRuns": [
+    {
+      "runId": "sample",
+      "inputSha256s": [
+        "e055c2168f6fb9d656d4a1f4523333a258fcd923d283adae25dfd1f8c283c4bd"
+      ]
+    }
+  ],
+  "source": {
+    "kind": "wem.scan",
+    "schemaVersion": "1.0",
+    "runs": [
+      {
+        "id": "sample",
+        "seedUrl": "https://fixture.invalid/a/",
+        "mode": "crawl",
+        "settings": {"allowedOrigins": ["https://fixture.invalid"]},
+        "startedAt": "2000-01-01T00:00:00Z",
+        "endedAt": "2000-01-01T00:00:03Z",
+        "stopReason": "fixture-end",
+        "provenance": {
+          "kind": "fixture",
+          "source": "tests/browser/fixtures/shared-script",
+          "description": "손으로 작성한 계약 기대값. 로컬 파일을 가상 origin에 대응시키고 문서 A에서만 버튼을 누르는 경우를 모델링했다. 실행 시각과 이벤트는 합성값이다."
+        },
+        "sites": [
+          {"id": "site", "origin": "https://fixture.invalid", "ip": null}
+        ],
+        "pages": [
+          {"id": "page-a", "siteId": "site", "kind": "document", "url": "https://fixture.invalid/a/", "baseUrl": "https://fixture.invalid/a/"},
+          {"id": "page-b", "siteId": "site", "kind": "document", "url": "https://fixture.invalid/b/", "baseUrl": "https://fixture.invalid/b/"}
+        ],
+        "resources": [
+          {
+            "id": "shared",
+            "kind": "script",
+            "url": "https://fixture.invalid/shared.js",
+            "acquisition": "refetch",
+            "acquiredAt": null,
+            "parseStatus": "parsed",
+            "byteLength": 407,
+            "sha256": "c7808b847ae63855ff1733b34d3b5ddb5c9b5aee92c4654104a7bd5be5cf84d8"
+          }
+        ],
+        "endpoints": [
+          {
+            "id": "ep-a",
+            "raw": "items.json?tag=B&tag=A&q=%2F",
+            "resolution": "resolved",
+            "resolvedUrl": "https://fixture.invalid/a/items.json?tag=B&tag=A&q=%2F",
+            "requestUrl": "https://fixture.invalid/a/items.json?tag=B&tag=A&q=%2F",
+            "contextPageId": "page-a",
+            "baseUrl": "https://fixture.invalid/a/",
+            "rule": "window-fetch-document-base",
+            "scope": "in"
+          },
+          {
+            "id": "ep-b",
+            "raw": "items.json?tag=B&tag=A&q=%2F",
+            "resolution": "resolved",
+            "resolvedUrl": "https://fixture.invalid/b/items.json?tag=B&tag=A&q=%2F",
+            "requestUrl": "https://fixture.invalid/b/items.json?tag=B&tag=A&q=%2F",
+            "contextPageId": "page-b",
+            "baseUrl": "https://fixture.invalid/b/",
+            "rule": "window-fetch-document-base",
+            "scope": "in"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "ev-load-a", "kind": "dom", "actor": "unknown",
+            "contextPageId": "page-a", "resourceId": null,
+            "raw": "../shared.js", "locator": {"selector": "script#shared-script"},
+            "snippet": "<script id=\"shared-script\" src=\"../shared.js\" defer></script>",
+            "rule": "script-src", "confidence": "high"
+          },
+          {
+            "id": "ev-load-b", "kind": "dom", "actor": "unknown",
+            "contextPageId": "page-b", "resourceId": null,
+            "raw": "../shared.js", "locator": {"selector": "script#shared-script"},
+            "snippet": "<script id=\"shared-script\" src=\"../shared.js\" defer></script>",
+            "rule": "script-src", "confidence": "high"
+          },
+          {
+            "id": "ev-ref-a", "kind": "syntax", "actor": "unknown",
+            "contextPageId": "page-a", "resourceId": "shared",
+            "raw": "items.json?tag=B&tag=A&q=%2F", "locator": {"line": 6, "column": 34, "offset": 194},
+            "snippet": "fetch(\"items.json?tag=B&tag=A&q=%2F\", { method: \"GET\" })",
+            "rule": "fetch-literal", "confidence": "high", "method": "GET"
+          },
+          {
+            "id": "ev-ref-b", "kind": "syntax", "actor": "unknown",
+            "contextPageId": "page-b", "resourceId": "shared",
+            "raw": "items.json?tag=B&tag=A&q=%2F", "locator": {"line": 6, "column": 34, "offset": 194},
+            "snippet": "fetch(\"items.json?tag=B&tag=A&q=%2F\", { method: \"GET\" })",
+            "rule": "fetch-literal", "confidence": "high", "method": "GET"
+          },
+          {
+            "id": "ev-call-a", "kind": "runtime", "actor": "application",
+            "contextPageId": "page-a", "resourceId": null,
+            "raw": "items.json?tag=B&tag=A&q=%2F", "locator": null, "snippet": null,
+            "rule": "fetch-attempt", "confidence": "high", "method": "GET", "status": null,
+            "phase": "attempt", "observedAt": "2000-01-01T00:00:02Z"
+          },
+          {
+            "id": "ev-read-js", "kind": "collector", "actor": "collector",
+            "contextPageId": "page-a", "resourceId": null,
+            "raw": "https://fixture.invalid/shared.js", "locator": null, "snippet": null,
+            "rule": "collector-script-refetch", "confidence": "high", "method": "GET", "status": null,
+            "phase": "attempt", "observedAt": "2000-01-01T00:00:01Z"
+          },
+          {
+            "id": "ev-link-b", "kind": "dom", "actor": "unknown",
+            "contextPageId": "page-a", "resourceId": null,
+            "raw": "../b/", "locator": {"selector": "a#go-b"},
+            "snippet": "<a id=\"go-b\" href=\"../b/\">문서 B</a>",
+            "rule": "anchor-href", "confidence": "high"
+          }
+        ],
+        "edges": [
+          {"id": "load-a", "type": "references_script", "fromId": "page-a", "toId": "shared", "contextPageId": "page-a", "actor": "unknown", "evidenceIds": ["ev-load-a"]},
+          {"id": "load-b", "type": "references_script", "fromId": "page-b", "toId": "shared", "contextPageId": "page-b", "actor": "unknown", "evidenceIds": ["ev-load-b"]},
+          {"id": "ref-a", "type": "references_endpoint", "fromId": "shared", "toId": "ep-a", "contextPageId": "page-a", "actor": "unknown", "evidenceIds": ["ev-ref-a"]},
+          {"id": "ref-b", "type": "references_endpoint", "fromId": "shared", "toId": "ep-b", "contextPageId": "page-b", "actor": "unknown", "evidenceIds": ["ev-ref-b"]},
+          {"id": "call-a", "type": "invokes_request", "fromId": "page-a", "toId": "ep-a", "contextPageId": "page-a", "actor": "application", "evidenceIds": ["ev-call-a"]},
+          {"id": "read-js", "type": "collector_fetches", "fromId": "page-a", "toId": "shared", "contextPageId": "page-a", "actor": "collector", "evidenceIds": ["ev-read-js"]},
+          {"id": "link-b", "type": "links_to", "fromId": "page-a", "toId": "page-b", "contextPageId": "page-a", "actor": "unknown", "evidenceIds": ["ev-link-b"]}
+        ],
+        "urls": [
+          "https://fixture.invalid/a/",
+          "https://fixture.invalid/b/",
+          "https://fixture.invalid/shared.js",
+          "https://fixture.invalid/a/items.json?tag=B&tag=A&q=%2F",
+          "https://fixture.invalid/b/items.json?tag=B&tag=A&q=%2F"
+        ],
+        "pageMap": {"pageIds": ["page-a", "page-b"], "edgeIds": ["link-b"]},
+        "issues": [],
+        "coverage": {
+          "counts": {"sites": 1, "pages": 2, "resources": 1, "endpoints": 2, "evidence": 7, "edges": 7},
+          "limitations": [
+            "계약에서 대조할 사실만 담은 수작업 입력이다. 빈 인라인 코드 등 fixture 전체의 목록은 생략했다.",
+            "B의 참조는 정적 근거만 있다. A의 호출자는 문서까지만 식별하며 응답 상태는 미확인이다."
+          ]
+        }
+      }
+    ]
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "n-37dd652ef487f2c1c1a0ea1526947ee284fb040843e927eb84aea6cfba136d97",
+        "type": "site",
+        "label": "https://fixture.invalid",
+        "identityKey": [
+          "site",
+          "https://fixture.invalid"
+        ],
+        "sourceRefs": [
+          {
+            "runId": "sample",
+            "id": "site"
+          }
+        ]
+      },
+      {
+        "id": "n-4d242d8a526a9c059f8fc101f1124a9035e3b5d04d0a3fb883f01f2ab4a09966",
+        "type": "endpoint",
+        "label": "https://fixture.invalid/a/items.json?tag=B&tag=A&q=%2F",
+        "identityKey": [
+          "endpoint",
+          "https://fixture.invalid/a/items.json?tag=B&tag=A&q=%2F"
+        ],
+        "sourceRefs": [
+          {
+            "runId": "sample",
+            "id": "ep-a"
+          }
+        ]
+      },
+      {
+        "id": "n-5d7eb4cdca3c47d0d8d4c6bd7f026fdf8da285edc728960e9e2720bc1161078b",
+        "type": "endpoint",
+        "label": "https://fixture.invalid/b/items.json?tag=B&tag=A&q=%2F",
+        "identityKey": [
+          "endpoint",
+          "https://fixture.invalid/b/items.json?tag=B&tag=A&q=%2F"
+        ],
+        "sourceRefs": [
+          {
+            "runId": "sample",
+            "id": "ep-b"
+          }
+        ]
+      },
+      {
+        "id": "n-5ebf4d0ddcacf573185027bf1c4205fc2bf87b3b38af03405502a217c81ae2a7",
+        "type": "script",
+        "label": "https://fixture.invalid/shared.js",
+        "identityKey": [
+          "script",
+          "https://fixture.invalid/shared.js"
+        ],
+        "sourceRefs": [
+          {
+            "runId": "sample",
+            "id": "shared"
+          }
+        ]
+      },
+      {
+        "id": "n-6b898b2c0bd469191f9def195356efb7c5f99388ce5f857e3f35174fad476933",
+        "type": "page",
+        "label": "https://fixture.invalid/a/",
+        "identityKey": [
+          "page",
+          "https://fixture.invalid/a/"
+        ],
+        "sourceRefs": [
+          {
+            "runId": "sample",
+            "id": "page-a"
+          }
+        ]
+      },
+      {
+        "id": "n-a765242aca827a02682c7a11a4acdda5a19d54f9bdf6655a30e459c9420c758b",
+        "type": "page",
+        "label": "https://fixture.invalid/b/",
+        "identityKey": [
+          "page",
+          "https://fixture.invalid/b/"
+        ],
+        "sourceRefs": [
+          {
+            "runId": "sample",
+            "id": "page-b"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "id": "e-0383624df7a0d7aea3fcbbe86e14e12448391bfc854b90fb5a75c63ced769787",
+        "type": "references_script",
+        "sourceId": "n-a765242aca827a02682c7a11a4acdda5a19d54f9bdf6655a30e459c9420c758b",
+        "targetId": "n-5ebf4d0ddcacf573185027bf1c4205fc2bf87b3b38af03405502a217c81ae2a7",
+        "contextPageId": "n-a765242aca827a02682c7a11a4acdda5a19d54f9bdf6655a30e459c9420c758b",
+        "actor": "unknown",
+        "derived": false,
+        "sourceEdgeRefs": [
+          {
+            "runId": "sample",
+            "id": "load-b"
+          }
+        ],
+        "evidenceRefs": [
+          {
+            "runId": "sample",
+            "id": "ev-load-b"
+          }
+        ]
+      },
+      {
+        "id": "e-133a943fcafbbe148e4e0e7d2156f6a15862f2b789e327640b74648c196c3fb8",
+        "type": "references_endpoint",
+        "sourceId": "n-5ebf4d0ddcacf573185027bf1c4205fc2bf87b3b38af03405502a217c81ae2a7",
+        "targetId": "n-4d242d8a526a9c059f8fc101f1124a9035e3b5d04d0a3fb883f01f2ab4a09966",
+        "contextPageId": "n-6b898b2c0bd469191f9def195356efb7c5f99388ce5f857e3f35174fad476933",
+        "actor": "unknown",
+        "derived": false,
+        "sourceEdgeRefs": [
+          {
+            "runId": "sample",
+            "id": "ref-a"
+          }
+        ],
+        "evidenceRefs": [
+          {
+            "runId": "sample",
+            "id": "ev-ref-a"
+          }
+        ]
+      },
+      {
+        "id": "e-26a36ea749677e0ad838f02620a5a2d57cbc7c57c206f9da4438ddbacb6d8a43",
+        "type": "links_to",
+        "sourceId": "n-6b898b2c0bd469191f9def195356efb7c5f99388ce5f857e3f35174fad476933",
+        "targetId": "n-a765242aca827a02682c7a11a4acdda5a19d54f9bdf6655a30e459c9420c758b",
+        "contextPageId": "n-6b898b2c0bd469191f9def195356efb7c5f99388ce5f857e3f35174fad476933",
+        "actor": "unknown",
+        "derived": false,
+        "sourceEdgeRefs": [
+          {
+            "runId": "sample",
+            "id": "link-b"
+          }
+        ],
+        "evidenceRefs": [
+          {
+            "runId": "sample",
+            "id": "ev-link-b"
+          }
+        ]
+      },
+      {
+        "id": "e-4a7aa9cbd3481b3ca100c7271c0ddf28e647443edd788703eb04bf42ad579c42",
+        "type": "invokes_request",
+        "sourceId": "n-6b898b2c0bd469191f9def195356efb7c5f99388ce5f857e3f35174fad476933",
+        "targetId": "n-4d242d8a526a9c059f8fc101f1124a9035e3b5d04d0a3fb883f01f2ab4a09966",
+        "contextPageId": "n-6b898b2c0bd469191f9def195356efb7c5f99388ce5f857e3f35174fad476933",
+        "actor": "application",
+        "derived": false,
+        "sourceEdgeRefs": [
+          {
+            "runId": "sample",
+            "id": "call-a"
+          }
+        ],
+        "evidenceRefs": [
+          {
+            "runId": "sample",
+            "id": "ev-call-a"
+          }
+        ]
+      },
+      {
+        "id": "e-4fd41a6d10ec52a12b80239b5441f2d55c20b293e56cc1c7ffbff9ddcd449797",
+        "type": "references_script",
+        "sourceId": "n-6b898b2c0bd469191f9def195356efb7c5f99388ce5f857e3f35174fad476933",
+        "targetId": "n-5ebf4d0ddcacf573185027bf1c4205fc2bf87b3b38af03405502a217c81ae2a7",
+        "contextPageId": "n-6b898b2c0bd469191f9def195356efb7c5f99388ce5f857e3f35174fad476933",
+        "actor": "unknown",
+        "derived": false,
+        "sourceEdgeRefs": [
+          {
+            "runId": "sample",
+            "id": "load-a"
+          }
+        ],
+        "evidenceRefs": [
+          {
+            "runId": "sample",
+            "id": "ev-load-a"
+          }
+        ]
+      },
+      {
+        "id": "e-6805b00b794311f5d577b5880c03004c0a7320044028d444c29bad573a7900b6",
+        "type": "references_endpoint",
+        "sourceId": "n-5ebf4d0ddcacf573185027bf1c4205fc2bf87b3b38af03405502a217c81ae2a7",
+        "targetId": "n-5d7eb4cdca3c47d0d8d4c6bd7f026fdf8da285edc728960e9e2720bc1161078b",
+        "contextPageId": "n-a765242aca827a02682c7a11a4acdda5a19d54f9bdf6655a30e459c9420c758b",
+        "actor": "unknown",
+        "derived": false,
+        "sourceEdgeRefs": [
+          {
+            "runId": "sample",
+            "id": "ref-b"
+          }
+        ],
+        "evidenceRefs": [
+          {
+            "runId": "sample",
+            "id": "ev-ref-b"
+          }
+        ]
+      },
+      {
+        "id": "e-73aa2952554a6c54df13b11f1ab48ba4bae8dd01ab2e036fd3e382d756c491b4",
+        "type": "page_endpoint_candidate",
+        "sourceId": "n-a765242aca827a02682c7a11a4acdda5a19d54f9bdf6655a30e459c9420c758b",
+        "targetId": "n-5d7eb4cdca3c47d0d8d4c6bd7f026fdf8da285edc728960e9e2720bc1161078b",
+        "contextPageId": "n-a765242aca827a02682c7a11a4acdda5a19d54f9bdf6655a30e459c9420c758b",
+        "actor": "unknown",
+        "derived": true,
+        "sourceEdgeRefs": [],
+        "evidenceRefs": [
+          {
+            "runId": "sample",
+            "id": "ev-load-b"
+          },
+          {
+            "runId": "sample",
+            "id": "ev-ref-b"
+          }
+        ],
+        "basisEdgeIds": [
+          "e-0383624df7a0d7aea3fcbbe86e14e12448391bfc854b90fb5a75c63ced769787",
+          "e-6805b00b794311f5d577b5880c03004c0a7320044028d444c29bad573a7900b6"
+        ],
+        "derivationRule": "page-script-endpoint/v1"
+      },
+      {
+        "id": "e-c571995a27ac5d5c21285456d79d5e960bd865007c15a4ca8cb3a6cd0ef098bd",
+        "type": "collector_fetches",
+        "sourceId": "n-6b898b2c0bd469191f9def195356efb7c5f99388ce5f857e3f35174fad476933",
+        "targetId": "n-5ebf4d0ddcacf573185027bf1c4205fc2bf87b3b38af03405502a217c81ae2a7",
+        "contextPageId": "n-6b898b2c0bd469191f9def195356efb7c5f99388ce5f857e3f35174fad476933",
+        "actor": "collector",
+        "derived": false,
+        "sourceEdgeRefs": [
+          {
+            "runId": "sample",
+            "id": "read-js"
+          }
+        ],
+        "evidenceRefs": [
+          {
+            "runId": "sample",
+            "id": "ev-read-js"
+          }
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "id": "g-beecdeaee540047f3dec10059b1ae7604c78bc2e950185a99b1e5745061bef98",
+        "label": "https://fixture.invalid",
+        "rule": "origin",
+        "candidate": false,
+        "memberIds": [
+          "n-4d242d8a526a9c059f8fc101f1124a9035e3b5d04d0a3fb883f01f2ab4a09966",
+          "n-5d7eb4cdca3c47d0d8d4c6bd7f026fdf8da285edc728960e9e2720bc1161078b",
+          "n-5ebf4d0ddcacf573185027bf1c4205fc2bf87b3b38af03405502a217c81ae2a7",
+          "n-6b898b2c0bd469191f9def195356efb7c5f99388ce5f857e3f35174fad476933",
+          "n-a765242aca827a02682c7a11a4acdda5a19d54f9bdf6655a30e459c9420c758b"
+        ]
+      }
+    ]
+  },
+  "issues": [],
+  "stats": {
+    "nodes": 6,
+    "edges": 8,
+    "directEdges": 7,
+    "derivedEdges": 1,
+    "evidence": 7,
+    "groups": 1
+  }
+}

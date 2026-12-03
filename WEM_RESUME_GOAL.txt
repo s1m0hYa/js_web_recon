@@ -1,0 +1,12 @@
+같은 활성 Goal 세션에서 계속할 때:
+플랫폼의 Goal 상태를 확인하고 필요한 경우 해당 제품이 제공하는 재개 동작을 사용한다.
+Codex CLI의 일시 중단된 Goal이라면 /goal resume를 사용할 수 있다.
+아래 긴 문안은 기존 Goal을 가진 같은 세션의 단순 재개 명령이 아니라, 새 에이전트 세션으로 작업을 인계할 때 사용할 문안이다.
+
+새 에이전트 세션 인계:
+
+/goal 이 프로젝트의 WEM_BUILD_BRIEF.txt, GOAL.md, PROGRESS.md, docs/reference-audit.md, docs/validation.md와 실제 소스·배포물 상태를 먼저 읽고 Web Endpoint Mapper v1의 남은 완료조건을 달성하라. 이미 완료된 작업을 처음부터 다시 만들지 말라. 문서와 실제 코드·실행 결과가 다르면 증거를 확인해 기록을 수정하라.
+
+목표는 단일 콘솔 JS 수집기, 서버·CDN 없는 단일 HTML 관계 그래프 뷰어, Python stdlib 기반 summary/validate/merge/normalize/report CLI를 관심사별 소스와 함께 제공하는 것이다. WebGraph의 중앙 그래프·좌측 레이어·우측 Inspector와 어두운 사이버펑크·도트 방향을 반영하라. 정규화된 analysis.json에서 원본 근거를 추적하고 정적·관측·collector·파생 관계를 구분해야 한다. 최종 배포물의 실제 Chromium·오프라인·Python 검증과 JSON·근거·병합·정규화 무결성을 충족해야 한다.
+
+현재 blocker의 원인을 확인하고 가장 작은 실행 가능한 작업부터 이어가라. 완료된 검증을 이유 없이 반복하거나 범위를 무단 축소·확대하지 말라. 필수 기능·검증이 남으면 완료로 보고하지 말고, 목표를 충족하면 실제 제공 파일·사용 명령·검증 증거·한계를 정리하라.

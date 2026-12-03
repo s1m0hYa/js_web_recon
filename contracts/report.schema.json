@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wem.invalid/contracts/report.schema.json",
+  "title": "WEM scan (one or more runs)",
+  "type": "object",
+  "required": ["kind", "schemaVersion", "runs"],
+  "properties": {
+    "kind": {"const": "wem.scan"},
+    "schemaVersion": {"const": "1.0"},
+    "runs": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/run"}},
+    "inputs": {"type": "array", "items": {"$ref": "#/$defs/input"}}
+  },
+  "$defs": {
+    "id": {"type": "string", "minLength": 1},
+    "nullableId": {"anyOf": [{"$ref": "#/$defs/id"}, {"type": "null"}]},
+    "ids": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/id"}},
+    "textOrNull": {"type": ["string", "null"]},
+    "time": {"type": "string", "format": "date-time"},
+    "digest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "actor": {"enum": ["application", "collector", "unknown"]},
+    "relation": {"enum": ["links_to", "references_script", "imports", "references_endpoint", "invokes_request", "collector_fetches", "has_route"]},
+    "input": {
+      "type": "object",
+      "required": ["sha256", "runIds"],
+      "properties": {
+        "sha256": {"$ref": "#/$defs/digest"},
+        "runIds": {"$ref": "#/$defs/ids", "minItems": 1},
+        "label": {"type": "string"}
+      }
+    },
+    "run": {
+      "type": "object",
+      "required": ["id", "seedUrl", "mode", "settings", "startedAt", "endedAt", "stopReason", "provenance", "sites", "pages", "resources", "endpoints", "evidence", "edges", "urls", "pageMap", "issues", "coverage"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "seedUrl": {"type": "string"},
+        "mode": {"enum": ["snapshot", "observe", "crawl"]},
+        "settings": {"type": "object"},
+        "startedAt": {"$ref": "#/$defs/time"},
+        "endedAt": {"anyOf": [{"$ref": "#/$defs/time"}, {"type": "null"}]},
+        "stopReason": {"$ref": "#/$defs/textOrNull"},
+        "provenance": {
+          "type": "object", "required": ["kind"],
+          "properties": {"kind": {"enum": ["browser", "fixture"]}}
+        },
+        "sites": {"type": "array", "items": {"$ref": "#/$defs/site"}},
+        "pages": {"type": "array", "items": {"$ref": "#/$defs/page"}},
+        "resources": {"type": "array", "items": {"$ref": "#/$defs/resource"}},
+        "endpoints": {"type": "array", "items": {"$ref": "#/$defs/endpoint"}},
+        "evidence": {"type": "array", "items": {"$ref": "#/$defs/evidence"}},
+        "edges": {"type": "array", "items": {"$ref": "#/$defs/edge"}},
+        "urls": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+        "pageMap": {
+          "type": "object", "required": ["pageIds", "edgeIds"],
+          "properties": {"pageIds": {"$ref": "#/$defs/ids"}, "edgeIds": {"$ref": "#/$defs/ids"}}
+        },
+        "issues": {"type": "array", "items": {"$ref": "#/$defs/issue"}},
+        "coverage": {
+          "type": "object", "required": ["counts", "limitations"],
+          "properties": {
+            "counts": {"$ref": "#/$defs/counts"},
+            "limitations": {"type": "array", "items": {"type": "string"}}
+          }
+        }
+      }
+    },
+    "counts": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}},
+    "issue": {
+      "type": "object", "required": ["code", "message"],
+      "properties": {"code": {"$ref": "#/$defs/id"}, "message": {"type": "string"}}
+    },
+    "site": {
+      "type": "object", "required": ["id", "origin", "ip"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"}, "origin": {"type": "string"},
+        "ip": {"$ref": "#/$defs/textOrNull"}, "title": {"$ref": "#/$defs/textOrNull"}
+      }
+    },
+    "page": {
+      "type": "object", "required": ["id", "siteId", "kind", "url", "baseUrl"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"}, "siteId": {"$ref": "#/$defs/id"},
+        "kind": {"enum": ["document", "discovered", "route", "fragment"]},
+        "url": {"type": "string"}, "baseUrl": {"$ref": "#/$defs/textOrNull"}
+      }
+    },
+    "resource": {
+      "type": "object", "required": ["id", "kind", "url", "acquisition", "parseStatus"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"}, "kind": {"enum": ["html", "script", "inline", "other"]},
+        "url": {"$ref": "#/$defs/textOrNull"}, "acquisition": {"type": "string"},
+        "parseStatus": {"enum": ["parsed", "partial", "failed", "unread"]},
+        "acquiredAt": {"anyOf": [{"$ref": "#/$defs/time"}, {"type": "null"}]},
+        "byteLength": {"type": ["integer", "null"], "minimum": 0},
+        "sha256": {"anyOf": [{"$ref": "#/$defs/digest"}, {"type": "null"}]}
+      }
+    },
+    "endpoint": {
+      "type": "object",
+      "required": ["id", "raw", "resolution", "resolvedUrl", "requestUrl", "contextPageId", "baseUrl", "rule"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"}, "raw": {"type": "string"},
+        "resolution": {"enum": ["resolved", "unresolved"]},
+        "resolvedUrl": {"$ref": "#/$defs/textOrNull"}, "requestUrl": {"$ref": "#/$defs/textOrNull"},
+        "template": {"$ref": "#/$defs/textOrNull"}, "reason": {"$ref": "#/$defs/textOrNull"},
+        "contextPageId": {"$ref": "#/$defs/nullableId"}, "baseUrl": {"$ref": "#/$defs/textOrNull"},
+        "rule": {"$ref": "#/$defs/id"}, "scope": {"enum": ["in", "out", "unknown"]}
+      },
+      "if": {"properties": {"resolution": {"const": "unresolved"}}},
+      "then": {"required": ["reason"], "properties": {"resolvedUrl": {"type": "null"}, "requestUrl": {"type": "null"}, "reason": {"$ref": "#/$defs/id"}}},
+      "else": {"properties": {"resolvedUrl": {"type": "string", "minLength": 1}}}
+    },
+    "locator": {
+      "type": "object", "minProperties": 1,
+      "properties": {
+        "selector": {"type": "string"}, "line": {"type": "integer", "minimum": 1},
+        "column": {"type": "integer", "minimum": 0}, "offset": {"type": "integer", "minimum": 0}
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "required": ["id", "kind", "actor", "contextPageId", "resourceId", "raw", "locator", "rule", "confidence"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "kind": {"enum": ["dom", "syntax", "string", "runtime", "timing", "collector"]},
+        "actor": {"$ref": "#/$defs/actor"}, "contextPageId": {"$ref": "#/$defs/nullableId"},
+        "resourceId": {"$ref": "#/$defs/nullableId"}, "raw": {"$ref": "#/$defs/textOrNull"},
+        "locator": {"anyOf": [{"$ref": "#/$defs/locator"}, {"type": "null"}]},
+        "snippet": {"$ref": "#/$defs/textOrNull"}, "rule": {"$ref": "#/$defs/id"},
+        "confidence": {"enum": ["high", "medium", "low", "unknown"]},
+        "method": {"$ref": "#/$defs/textOrNull"}, "status": {"type": ["integer", "null"], "minimum": 100, "maximum": 599},
+        "phase": {"enum": ["attempt", "response", "failure"]}, "observedAt": {"$ref": "#/$defs/time"}
+      }
+    },
+    "edge": {
+      "type": "object", "required": ["id", "type", "fromId", "toId", "contextPageId", "actor", "evidenceIds"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"}, "type": {"$ref": "#/$defs/relation"},
+        "fromId": {"$ref": "#/$defs/id"}, "toId": {"$ref": "#/$defs/id"},
+        "contextPageId": {"$ref": "#/$defs/nullableId"}, "actor": {"$ref": "#/$defs/actor"},
+        "evidenceIds": {"$ref": "#/$defs/ids", "minItems": 1}, "derived": {"const": false}
+      },
+      "allOf": [
+        {"if": {"properties": {"type": {"const": "invokes_request"}}}, "then": {"properties": {"actor": {"const": "application"}}}},
+        {"if": {"properties": {"type": {"const": "collector_fetches"}}}, "then": {"properties": {"actor": {"const": "collector"}}}}
+      ]
+    }
+  }
+}
