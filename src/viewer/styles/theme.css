@@ -281,7 +281,6 @@ details[open] > summary::before { transform: rotate(45deg) translateY(-1px); }
   .view-switch .icon { display: none; }
   .stage-name p { max-width: 110px; }
   .brand > svg { display: none; }
-  .fixture { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }

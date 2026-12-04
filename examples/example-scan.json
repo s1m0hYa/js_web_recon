@@ -1,0 +1,2235 @@
+{
+  "kind": "wem.scan",
+  "schemaVersion": "1.0",
+  "runs": [
+    {
+      "id": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+      "seedUrl": "http://127.0.0.1:35063/a/",
+      "mode": "crawl",
+      "settings": {
+        "mode": "crawl",
+        "minIntervalMs": 8,
+        "jitterMs": 0,
+        "maxPageDepth": 3,
+        "maxScriptDepth": 5,
+        "maxRequests": 150,
+        "maxDurationMs": 9000,
+        "observeMs": 1200,
+        "requestTimeoutMs": 3000,
+        "maxResponseBytes": 5242880,
+        "maxTotalBytes": 25165824,
+        "maxCandidates": 12000,
+        "maxEvidence": 25000,
+        "maxDomNodes": 40000,
+        "maxQueryVariants": 5,
+        "maxFrameDepth": 2,
+        "maxShadowDepth": 8,
+        "allowedOrigins": [
+          "http://127.0.0.1:35063"
+        ],
+        "includePaths": [],
+        "excludePaths": [],
+        "mask": false,
+        "autoDownload": false
+      },
+      "startedAt": "2026-12-03T14:31:24.496Z",
+      "endedAt": "2026-12-03T14:31:25.697Z",
+      "stopReason": "completed",
+      "provenance": {
+        "kind": "browser",
+        "collectorVersion": "1.0",
+        "context": "page-console"
+      },
+      "sites": [
+        {
+          "id": "s1",
+          "origin": "http://127.0.0.1:35063",
+          "hostname": "127.0.0.1",
+          "scheme": "http",
+          "port": "35063",
+          "title": "관계 검증 · 문서 A",
+          "ip": null,
+          "ipReason": "not-exposed-to-page",
+          "technologies": []
+        },
+        {
+          "id": "s29",
+          "origin": "http://127.0.0.1:41645",
+          "hostname": "127.0.0.1",
+          "scheme": "http",
+          "port": "41645",
+          "title": null,
+          "ip": null,
+          "ipReason": "not-exposed-to-page",
+          "technologies": []
+        }
+      ],
+      "pages": [
+        {
+          "id": "p2",
+          "url": "http://127.0.0.1:35063/a/",
+          "kind": "document",
+          "baseUrl": "http://127.0.0.1:35063/a/",
+          "siteId": "s1"
+        },
+        {
+          "id": "p20",
+          "url": "http://127.0.0.1:35063/b/",
+          "kind": "document",
+          "baseUrl": "http://127.0.0.1:35063/b/",
+          "siteId": "s1"
+        },
+        {
+          "id": "p23",
+          "url": "http://127.0.0.1:35063/base-case/",
+          "kind": "document",
+          "baseUrl": "http://127.0.0.1:35063/changed/base/",
+          "siteId": "s1"
+        },
+        {
+          "id": "p26",
+          "url": "http://127.0.0.1:35063/go-out/",
+          "kind": "discovered",
+          "baseUrl": null,
+          "siteId": "s1"
+        },
+        {
+          "id": "p30",
+          "url": "http://127.0.0.1:41645/outside/",
+          "kind": "discovered",
+          "baseUrl": null,
+          "siteId": "s29"
+        },
+        {
+          "id": "p33",
+          "url": "http://127.0.0.1:35063/a/#overview",
+          "kind": "fragment",
+          "baseUrl": null,
+          "siteId": "s1"
+        },
+        {
+          "id": "p112",
+          "url": "http://127.0.0.1:35063/markers/parsed-frame",
+          "kind": "discovered",
+          "baseUrl": null,
+          "siteId": "s1"
+        }
+      ],
+      "resources": [
+        {
+          "id": "r3",
+          "kind": "script",
+          "url": "http://127.0.0.1:35063/shared.js",
+          "acquisition": "refetch",
+          "parseStatus": "parsed",
+          "acquiredAt": "2026-12-03T14:31:24.518Z",
+          "byteLength": 407,
+          "sha256": "c7808b847ae63855ff1733b34d3b5ddb5c9b5aee92c4654104a7bd5be5cf84d8",
+          "requestUrl": "http://127.0.0.1:35063/shared.js",
+          "textEncoding": "utf-8",
+          "encodingSource": "http-content-type"
+        },
+        {
+          "id": "r5",
+          "kind": "script",
+          "url": "http://127.0.0.1:35063/patterns.js",
+          "acquisition": "refetch",
+          "parseStatus": "parsed",
+          "acquiredAt": "2026-12-03T14:31:24.529Z",
+          "byteLength": 532,
+          "sha256": "8c93c4e367a4aeb293fdf6f2f1426c1dd5a256c2acb8bf8e04744cc6c1cde03f",
+          "requestUrl": "http://127.0.0.1:35063/patterns.js",
+          "textEncoding": "utf-8",
+          "encodingSource": "http-content-type",
+          "sourceMapEvidenceIds": [
+            "v88"
+          ]
+        },
+        {
+          "id": "r7",
+          "kind": "script",
+          "url": "http://127.0.0.1:35063/modules/start.js",
+          "acquisition": "refetch",
+          "parseStatus": "parsed",
+          "acquiredAt": "2026-12-03T14:31:24.535Z",
+          "byteLength": 143,
+          "sha256": "e03bc6f6024ff96095b0471bbf7b2a4de0727f81deca6932ae738e5aba6bbfb1",
+          "requestUrl": "http://127.0.0.1:35063/modules/start.js",
+          "textEncoding": "utf-8",
+          "encodingSource": "http-content-type"
+        },
+        {
+          "id": "r9",
+          "kind": "script",
+          "url": "http://127.0.0.1:35063/modules/leaf.js",
+          "acquisition": "refetch",
+          "parseStatus": "parsed",
+          "acquiredAt": "2026-12-03T14:31:24.583Z",
+          "byteLength": 38,
+          "sha256": "4916c3f35f28fa6ff2dfa8e3e00a54282e6dcd0b9e123728f370fb0975d2fa82",
+          "requestUrl": "http://127.0.0.1:35063/modules/leaf.js",
+          "textEncoding": "utf-8",
+          "encodingSource": "http-content-type"
+        },
+        {
+          "id": "r17",
+          "kind": "inline",
+          "url": null,
+          "acquisition": "live-dom",
+          "parseStatus": "parsed",
+          "acquiredAt": "2026-12-03T14:31:24.499Z",
+          "byteLength": 64,
+          "sha256": null,
+          "contextPageId": "p2",
+          "locator": {
+            "selector": "html:nth-child(1) > head:nth-child(1) > script:nth-child(8)"
+          },
+          "resourceId": null,
+          "revision": 1
+        },
+        {
+          "id": "r49",
+          "kind": "other",
+          "url": "http://127.0.0.1:35063/shared.js",
+          "acquisition": "resource-timing",
+          "parseStatus": "unread",
+          "acquiredAt": null,
+          "byteLength": null,
+          "sha256": null
+        },
+        {
+          "id": "r87",
+          "kind": "other",
+          "url": "http://127.0.0.1:35063/patterns.js.map",
+          "acquisition": "source-map-reference",
+          "parseStatus": "unread",
+          "acquiredAt": null,
+          "byteLength": null,
+          "sha256": null,
+          "requestUrl": "http://127.0.0.1:35063/patterns.js.map"
+        },
+        {
+          "id": "r91",
+          "kind": "other",
+          "url": "http://127.0.0.1:35063/patterns.js",
+          "acquisition": "resource-timing",
+          "parseStatus": "unread",
+          "acquiredAt": null,
+          "byteLength": null,
+          "sha256": null
+        },
+        {
+          "id": "r99",
+          "kind": "other",
+          "url": "http://127.0.0.1:35063/modules/start.js",
+          "acquisition": "resource-timing",
+          "parseStatus": "unread",
+          "acquiredAt": null,
+          "byteLength": null,
+          "sha256": null
+        },
+        {
+          "id": "r104",
+          "kind": "html",
+          "url": "http://127.0.0.1:35063/b/",
+          "acquisition": "refetch",
+          "parseStatus": "parsed",
+          "acquiredAt": "2026-12-03T14:31:24.544Z",
+          "byteLength": 501,
+          "sha256": "ed83ecf0629dc4ecdda2b2652a1e723c8b61af490c61e889477ae78f50e936b0",
+          "textEncoding": "utf-8",
+          "encodingSource": "http-content-type"
+        },
+        {
+          "id": "r107",
+          "kind": "inline",
+          "url": null,
+          "acquisition": "static-html",
+          "parseStatus": "parsed",
+          "acquiredAt": "2026-12-03T14:31:24.548Z",
+          "byteLength": 66,
+          "sha256": null,
+          "contextPageId": "p20",
+          "locator": {
+            "line": 6,
+            "column": 2,
+            "offset": 147
+          },
+          "resourceId": "r104",
+          "revision": 1
+        },
+        {
+          "id": "r120",
+          "kind": "other",
+          "url": "http://127.0.0.1:35063/b/",
+          "acquisition": "resource-timing",
+          "parseStatus": "unread",
+          "acquiredAt": null,
+          "byteLength": null,
+          "sha256": null
+        },
+        {
+          "id": "r123",
+          "kind": "html",
+          "url": "http://127.0.0.1:35063/base-case/",
+          "acquisition": "refetch",
+          "parseStatus": "parsed",
+          "acquiredAt": "2026-12-03T14:31:24.553Z",
+          "byteLength": 246,
+          "sha256": "eeb9b79aa85fa0fd2e3e820c7d962bd67e6f29633caa22bcf4f1d528a8c0e6e0",
+          "textEncoding": "utf-8",
+          "encodingSource": "http-content-type"
+        },
+        {
+          "id": "r124",
+          "kind": "inline",
+          "url": null,
+          "acquisition": "static-html",
+          "parseStatus": "parsed",
+          "acquiredAt": "2026-12-03T14:31:24.554Z",
+          "byteLength": 56,
+          "sha256": null,
+          "contextPageId": "p23",
+          "locator": {
+            "line": 1,
+            "column": 151,
+            "offset": 151
+          },
+          "resourceId": "r123",
+          "revision": 1
+        },
+        {
+          "id": "r130",
+          "kind": "other",
+          "url": "http://127.0.0.1:35063/base-case/",
+          "acquisition": "resource-timing",
+          "parseStatus": "unread",
+          "acquiredAt": null,
+          "byteLength": null,
+          "sha256": null
+        },
+        {
+          "id": "r135",
+          "kind": "other",
+          "url": "http://127.0.0.1:35063/go-out/",
+          "acquisition": "resource-timing",
+          "parseStatus": "unread",
+          "acquiredAt": null,
+          "byteLength": null,
+          "sha256": null
+        },
+        {
+          "id": "r143",
+          "kind": "other",
+          "url": "http://127.0.0.1:35063/a/items.json?tag=B&tag=A&q=%2F",
+          "acquisition": "resource-timing",
+          "parseStatus": "unread",
+          "acquiredAt": null,
+          "byteLength": null,
+          "sha256": null
+        },
+        {
+          "id": "r149",
+          "kind": "other",
+          "url": "http://127.0.0.1:35063/modules/leaf.js",
+          "acquisition": "resource-timing",
+          "parseStatus": "unread",
+          "acquiredAt": null,
+          "byteLength": null,
+          "sha256": null
+        }
+      ],
+      "endpoints": [
+        {
+          "id": "u36",
+          "raw": "form-target",
+          "resolution": "resolved",
+          "resolvedUrl": "http://127.0.0.1:35063/a/form-target",
+          "requestUrl": "http://127.0.0.1:35063/a/form-target",
+          "template": null,
+          "reason": null,
+          "contextPageId": "p2",
+          "baseUrl": "http://127.0.0.1:35063/a/",
+          "rule": "form-action",
+          "referenceKind": "endpoint",
+          "scope": "in"
+        },
+        {
+          "id": "u39",
+          "raw": "only-inline.json",
+          "resolution": "resolved",
+          "resolvedUrl": "http://127.0.0.1:35063/a/only-inline.json",
+          "requestUrl": "http://127.0.0.1:35063/a/only-inline.json",
+          "template": null,
+          "reason": null,
+          "contextPageId": "p2",
+          "baseUrl": "http://127.0.0.1:35063/a/",
+          "rule": "fetch",
+          "referenceKind": "endpoint",
+          "scope": "in"
+        },
+        {
+          "id": "u45",
+          "raw": "../shared.js",
+          "resolution": "resolved",
+          "resolvedUrl": "http://127.0.0.1:35063/shared.js",
+          "requestUrl": "http://127.0.0.1:35063/shared.js",
+          "template": null,
+          "reason": null,
+          "contextPageId": "p2",
+          "baseUrl": "http://127.0.0.1:35063/a/",
+          "rule": "window-request-base",
+          "referenceKind": "endpoint",
+          "scope": "in"
+        },
+        {
+          "id": "u52",
+          "raw": "items.json?tag=B&tag=A&q=%2F",
+          "resolution": "resolved",
+          "resolvedUrl": "http://127.0.0.1:35063/a/items.json?tag=B&tag=A&q=%2F",
+          "requestUrl": "http://127.0.0.1:35063/a/items.json?tag=B&tag=A&q=%2F",
+          "template": null,
+          "reason": null,
+          "contextPageId": "p2",
+          "baseUrl": "http://127.0.0.1:35063/a/",
+          "rule": "fetch",
+          "referenceKind": "endpoint",
+          "scope": "in"
+        },
+        {
+          "id": "u59",
+          "raw": "twice.json",
+          "resolution": "resolved",
+          "resolvedUrl": "http://127.0.0.1:35063/a/twice.json",
+          "requestUrl": "http://127.0.0.1:35063/a/twice.json",
+          "template": null,
+          "reason": null,
+          "contextPageId": "p2",
+          "baseUrl": "http://127.0.0.1:35063/a/",
+          "rule": "fetch",
+          "referenceKind": "endpoint",
+          "scope": "in"
+        },
+        {
+          "id": "u63",
+          "raw": "/concrete?key=B&key=A&q=%2F",
+          "resolution": "resolved",
+          "resolvedUrl": "http://127.0.0.1:35063/concrete?key=B&key=A&q=%2F",
+          "requestUrl": "http://127.0.0.1:35063/concrete?key=B&key=A&q=%2F",
+          "template": null,
+          "reason": null,
+          "contextPageId": "p2",
+          "baseUrl": "http://127.0.0.1:35063/a/",
+          "rule": "fetch",
+          "referenceKind": "endpoint",
+          "scope": "in"
+        },
+        {
+          "id": "u66",
+          "raw": "/concrete?key=A&key=B&q=%2F",
+          "resolution": "resolved",
+          "resolvedUrl": "http://127.0.0.1:35063/concrete?key=A&key=B&q=%2F",
+          "requestUrl": "http://127.0.0.1:35063/concrete?key=A&key=B&q=%2F",
+          "template": null,
+          "reason": null,
+          "contextPageId": "p2",
+          "baseUrl": "http://127.0.0.1:35063/a/",
+          "rule": "fetch",
+          "referenceKind": "endpoint",
+          "scope": "in"
+        },
+        {
+          "id": "u69",
+          "raw": "/concrete?key=B&key=A&q=%2f",
+          "resolution": "resolved",
+          "resolvedUrl": "http://127.0.0.1:35063/concrete?key=B&key=A&q=%2f",
+          "requestUrl": "http://127.0.0.1:35063/concrete?key=B&key=A&q=%2f",
+          "template": null,
+          "reason": null,
+          "contextPageId": "p2",
+          "baseUrl": "http://127.0.0.1:35063/a/",
+          "rule": "fetch",
+          "referenceKind": "endpoint",
+          "scope": "in"
+        },
+        {
+          "id": "u72",
+          "raw": "/unique-segment",
+          "resolution": "resolved",
+          "resolvedUrl": "http://127.0.0.1:35063/unique-segment",
+          "requestUrl": "http://127.0.0.1:35063/unique-segment",
+          "template": null,
+          "reason": null,
+          "contextPageId": "p2",
+          "baseUrl": "http://127.0.0.1:35063/a/",
+          "rule": "fetch",
+          "referenceKind": "endpoint",
+          "scope": "in"
+        },
+        {
+          "id": "u75",
+          "raw": "/unique-segment/",
+          "resolution": "resolved",
+          "resolvedUrl": "http://127.0.0.1:35063/unique-segment/",
+          "requestUrl": "http://127.0.0.1:35063/unique-segment/",
+          "template": null,
+          "reason": null,
+          "contextPageId": "p2",
+          "baseUrl": "http://127.0.0.1:35063/a/",
+          "rule": "fetch",
+          "referenceKind": "endpoint",
+          "scope": "in"
+        },
+        {
+          "id": "u78",
+          "raw": "\"pending/\" + sku",
+          "resolution": "unresolved",
+          "resolvedUrl": null,
+          "requestUrl": null,
+          "template": "\"pending/\" + sku",
+          "reason": "dynamic-expression",
+          "contextPageId": "p2",
+          "baseUrl": "http://127.0.0.1:35063/a/",
+          "rule": "fetch",
+          "referenceKind": "endpoint",
+          "scope": "unknown"
+        },
+        {
+          "id": "u81",
+          "raw": "entries?lang=ko",
+          "resolution": "resolved",
+          "resolvedUrl": "http://127.0.0.1:35063/catalog/entries?lang=ko",
+          "requestUrl": "http://127.0.0.1:35063/catalog/entries?lang=ko",
+          "template": null,
+          "reason": null,
+          "contextPageId": "p2",
+          "baseUrl": "http://127.0.0.1:35063/catalog/",
+          "rule": "axios-request",
+          "referenceKind": "endpoint",
+          "scope": "in"
+        },
+        {
+          "id": "u84",
+          "raw": "/catalog/",
+          "resolution": "resolved",
+          "resolvedUrl": "http://127.0.0.1:35063/catalog/",
+          "requestUrl": "http://127.0.0.1:35063/catalog/",
+          "template": null,
+          "reason": null,
+          "contextPageId": "p2",
+          "baseUrl": "http://127.0.0.1:35063/a/",
+          "rule": "url-string",
+          "referenceKind": "endpoint",
+          "scope": "in"
+        },
+        {
+          "id": "u96",
+          "raw": "module-window.json",
+          "resolution": "resolved",
+          "resolvedUrl": "http://127.0.0.1:35063/a/module-window.json",
+          "requestUrl": "http://127.0.0.1:35063/a/module-window.json",
+          "template": null,
+          "reason": null,
+          "contextPageId": "p2",
+          "baseUrl": "http://127.0.0.1:35063/a/",
+          "rule": "fetch",
+          "referenceKind": "endpoint",
+          "scope": "in"
+        },
+        {
+          "id": "u115",
+          "raw": "/markers/parsed-code",
+          "resolution": "resolved",
+          "resolvedUrl": "http://127.0.0.1:35063/markers/parsed-code",
+          "requestUrl": "http://127.0.0.1:35063/markers/parsed-code",
+          "template": null,
+          "reason": null,
+          "contextPageId": "p20",
+          "baseUrl": "http://127.0.0.1:35063/b/",
+          "rule": "fetch",
+          "referenceKind": "endpoint",
+          "scope": "in"
+        },
+        {
+          "id": "u127",
+          "raw": "base-proof.json",
+          "resolution": "resolved",
+          "resolvedUrl": "http://127.0.0.1:35063/changed/base/base-proof.json",
+          "requestUrl": "http://127.0.0.1:35063/changed/base/base-proof.json",
+          "template": null,
+          "reason": null,
+          "contextPageId": "p23",
+          "baseUrl": "http://127.0.0.1:35063/changed/base/",
+          "rule": "fetch",
+          "referenceKind": "endpoint",
+          "scope": "in"
+        },
+        {
+          "id": "u146",
+          "raw": "items.json?tag=B&tag=A&q=%2F",
+          "resolution": "resolved",
+          "resolvedUrl": "http://127.0.0.1:35063/b/items.json?tag=B&tag=A&q=%2F",
+          "requestUrl": "http://127.0.0.1:35063/b/items.json?tag=B&tag=A&q=%2F",
+          "template": null,
+          "reason": null,
+          "contextPageId": "p20",
+          "baseUrl": "http://127.0.0.1:35063/b/",
+          "rule": "fetch",
+          "referenceKind": "endpoint",
+          "scope": "in"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "v4",
+          "resourceId": "r3",
+          "raw": "http://127.0.0.1:35063/shared.js",
+          "locator": null,
+          "snippet": null,
+          "confidence": "high",
+          "kind": "timing",
+          "actor": "unknown",
+          "contextPageId": "p2",
+          "rule": "resource-timing-entry",
+          "status": 200,
+          "initiatorType": "script",
+          "nextHopProtocol": "http/1.1",
+          "startTime": 6.4000000059604645
+        },
+        {
+          "id": "v6",
+          "resourceId": "r5",
+          "raw": "http://127.0.0.1:35063/patterns.js",
+          "locator": null,
+          "snippet": null,
+          "confidence": "high",
+          "kind": "timing",
+          "actor": "unknown",
+          "contextPageId": "p2",
+          "rule": "resource-timing-entry",
+          "status": 200,
+          "initiatorType": "script",
+          "nextHopProtocol": "http/1.1",
+          "startTime": 6.5
+        },
+        {
+          "id": "v8",
+          "resourceId": "r7",
+          "raw": "http://127.0.0.1:35063/modules/start.js",
+          "locator": null,
+          "snippet": null,
+          "confidence": "high",
+          "kind": "timing",
+          "actor": "unknown",
+          "contextPageId": "p2",
+          "rule": "resource-timing-entry",
+          "status": 200,
+          "initiatorType": "script",
+          "nextHopProtocol": "http/1.1",
+          "startTime": 6.699999988079071
+        },
+        {
+          "id": "v10",
+          "resourceId": "r9",
+          "raw": "http://127.0.0.1:35063/modules/leaf.js",
+          "locator": null,
+          "snippet": null,
+          "confidence": "high",
+          "kind": "timing",
+          "actor": "unknown",
+          "contextPageId": "p2",
+          "rule": "resource-timing-entry",
+          "status": 200,
+          "initiatorType": "script",
+          "nextHopProtocol": "http/1.1",
+          "startTime": 22.099999994039536
+        },
+        {
+          "id": "v11",
+          "resourceId": null,
+          "raw": "../shared.js",
+          "locator": {
+            "selector": "html:nth-child(1) > head:nth-child(1) > script:nth-child(5)"
+          },
+          "snippet": "../shared.js",
+          "confidence": "high",
+          "kind": "dom",
+          "actor": "unknown",
+          "contextPageId": "p2",
+          "rule": "script-src",
+          "attribute": "src",
+          "propertyUrl": "http://127.0.0.1:35063/shared.js",
+          "snippetKind": "dom-attribute-value"
+        },
+        {
+          "id": "v13",
+          "resourceId": null,
+          "raw": "../patterns.js",
+          "locator": {
+            "selector": "html:nth-child(1) > head:nth-child(1) > script:nth-child(6)"
+          },
+          "snippet": "../patterns.js",
+          "confidence": "high",
+          "kind": "dom",
+          "actor": "unknown",
+          "contextPageId": "p2",
+          "rule": "script-src",
+          "attribute": "src",
+          "propertyUrl": "http://127.0.0.1:35063/patterns.js",
+          "snippetKind": "dom-attribute-value"
+        },
+        {
+          "id": "v15",
+          "resourceId": null,
+          "raw": "../modules/start.js",
+          "locator": {
+            "selector": "html:nth-child(1) > head:nth-child(1) > script:nth-child(7)"
+          },
+          "snippet": "../modules/start.js",
+          "confidence": "high",
+          "kind": "dom",
+          "actor": "unknown",
+          "contextPageId": "p2",
+          "rule": "script-src",
+          "attribute": "src",
+          "propertyUrl": "http://127.0.0.1:35063/modules/start.js",
+          "snippetKind": "dom-attribute-value"
+        },
+        {
+          "id": "v18",
+          "resourceId": null,
+          "raw": null,
+          "locator": {
+            "selector": "html:nth-child(1) > head:nth-child(1) > script:nth-child(8)"
+          },
+          "snippet": null,
+          "confidence": "high",
+          "kind": "dom",
+          "actor": "unknown",
+          "contextPageId": "p2",
+          "rule": "inline-script"
+        },
+        {
+          "id": "v21",
+          "resourceId": null,
+          "raw": "../b/",
+          "locator": {
+            "selector": "a#to-b",
+            "domPath": "html:nth-child(1) > body:nth-child(2) > nav:nth-child(2) > a:nth-child(1)"
+          },
+          "snippet": "../b/",
+          "confidence": "high",
+          "kind": "dom",
+          "actor": "unknown",
+          "contextPageId": "p2",
+          "rule": "a-href",
+          "attribute": "href",
+          "propertyUrl": "http://127.0.0.1:35063/b/",
+          "snippetKind": "dom-attribute-value"
+        },
+        {
+          "id": "v24",
+          "resourceId": null,
+          "raw": "../base-case/",
+          "locator": {
+            "selector": "html:nth-child(1) > body:nth-child(2) > nav:nth-child(2) > a:nth-child(2)"
+          },
+          "snippet": "../base-case/",
+          "confidence": "high",
+          "kind": "dom",
+          "actor": "unknown",
+          "contextPageId": "p2",
+          "rule": "a-href",
+          "attribute": "href",
+          "propertyUrl": "http://127.0.0.1:35063/base-case/",
+          "snippetKind": "dom-attribute-value"
+        },
+        {
+          "id": "v27",
+          "resourceId": null,
+          "raw": "../go-out/",
+          "locator": {
+            "selector": "html:nth-child(1) > body:nth-child(2) > nav:nth-child(2) > a:nth-child(3)"
+          },
+          "snippet": "../go-out/",
+          "confidence": "high",
+          "kind": "dom",
+          "actor": "unknown",
+          "contextPageId": "p2",
+          "rule": "a-href",
+          "attribute": "href",
+          "propertyUrl": "http://127.0.0.1:35063/go-out/",
+          "snippetKind": "dom-attribute-value"
+        },
+        {
+          "id": "v31",
+          "resourceId": null,
+          "raw": "http://127.0.0.1:41645/outside/",
+          "locator": {
+            "selector": "html:nth-child(1) > body:nth-child(2) > nav:nth-child(2) > a:nth-child(4)"
+          },
+          "snippet": "http://127.0.0.1:41645/outside/",
+          "confidence": "high",
+          "kind": "dom",
+          "actor": "unknown",
+          "contextPageId": "p2",
+          "rule": "a-href",
+          "attribute": "href",
+          "propertyUrl": "http://127.0.0.1:41645/outside/",
+          "snippetKind": "dom-attribute-value"
+        },
+        {
+          "id": "v34",
+          "resourceId": null,
+          "raw": "#overview",
+          "locator": {
+            "selector": "a#fragment",
+            "domPath": "html:nth-child(1) > body:nth-child(2) > nav:nth-child(2) > a:nth-child(5)"
+          },
+          "snippet": "#overview",
+          "confidence": "high",
+          "kind": "dom",
+          "actor": "unknown",
+          "contextPageId": "p2",
+          "rule": "a-href",
+          "attribute": "href",
+          "propertyUrl": "http://127.0.0.1:35063/a/#overview",
+          "snippetKind": "dom-attribute-value"
+        },
+        {
+          "id": "v37",
+          "resourceId": null,
+          "raw": "form-target",
+          "locator": {
+            "selector": "form#review-form",
+            "domPath": "html:nth-child(1) > body:nth-child(2) > form:nth-child(3)"
+          },
+          "snippet": "form-target",
+          "confidence": "high",
+          "kind": "dom",
+          "actor": "unknown",
+          "contextPageId": "p2",
+          "rule": "form-action",
+          "attribute": "action",
+          "propertyUrl": "http://127.0.0.1:35063/a/form-target",
+          "snippetKind": "dom-attribute-value",
+          "method": "POST",
+          "fieldNames": [
+            "topic"
+          ],
+          "serverRequired": null
+        },
+        {
+          "id": "v40",
+          "resourceId": "r17",
+          "raw": "only-inline.json",
+          "locator": {
+            "line": 1,
+            "column": 42,
+            "offset": 42
+          },
+          "snippet": "\"only-inline.json\"",
+          "confidence": "high",
+          "kind": "syntax",
+          "actor": "unknown",
+          "contextPageId": "p2",
+          "rule": "fetch",
+          "method": "GET"
+        },
+        {
+          "id": "v42",
+          "resourceId": null,
+          "raw": "http://127.0.0.1:35063/shared.js",
+          "locator": null,
+          "snippet": null,
+          "confidence": "high",
+          "kind": "collector",
+          "actor": "collector",
+          "phase": "attempt",
+          "method": "GET",
+          "contextPageId": "p2",
+          "rule": "bounded-script-read",
+          "observedAt": "2026-12-03T14:31:24.504Z"
+        },
+        {
+          "id": "v46",
+          "resourceId": null,
+          "raw": "../shared.js",
+          "locator": null,
+          "snippet": null,
+          "confidence": "high",
+          "kind": "runtime",
+          "actor": "application",
+          "contextPageId": "p2",
+          "rule": "fetch-attempt",
+          "phase": "attempt",
+          "status": null,
+          "method": "GET",
+          "observedAt": "2026-12-03T14:31:24.509Z",
+          "observationId": "call-44",
+          "callerReason": "script-not-observed"
+        },
+        {
+          "id": "v48",
+          "resourceId": null,
+          "raw": "../shared.js",
+          "locator": null,
+          "snippet": null,
+          "confidence": "high",
+          "kind": "runtime",
+          "actor": "application",
+          "contextPageId": "p2",
+          "rule": "fetch-response",
+          "phase": "response",
+          "status": 200,
+          "method": "GET",
+          "observedAt": "2026-12-03T14:31:24.513Z",
+          "observationId": "call-44",
+          "callerReason": "script-not-observed"
+        },
+        {
+          "id": "v50",
+          "resourceId": "r49",
+          "raw": "http://127.0.0.1:35063/shared.js",
+          "locator": null,
+          "snippet": null,
+          "confidence": "high",
+          "kind": "timing",
+          "actor": "unknown",
+          "contextPageId": "p2",
+          "rule": "resource-timing-entry",
+          "status": 200,
+          "initiatorType": "fetch",
+          "nextHopProtocol": "http/1.1",
+          "startTime": 566.6999999880791
+        },
+        {
+          "id": "v51",
+          "resourceId": null,
+          "raw": "http://127.0.0.1:35063/shared.js",
+          "locator": null,
+          "snippet": null,
+          "confidence": "high",
+          "kind": "collector",
+          "actor": "collector",
+          "phase": "response",
+          "method": "GET",
+          "contextPageId": "p2",
+          "rule": "bounded-script-read",
+          "observedAt": "2026-12-03T14:31:24.517Z",
+          "status": 200
+        },
+        {
+          "id": "v53",
+          "resourceId": "r3",
+          "raw": "items.json?tag=B&tag=A&q=%2F",
+          "locator": {
+            "line": 6,
+            "column": 33,
+            "offset": 193
+          },
+          "snippet": "\"items.json?tag=B&tag=A&q=%2F\"",
+          "confidence": "high",
+          "kind": "syntax",
+          "actor": "unknown",
+          "contextPageId": "p2",
+          "rule": "fetch",
+          "method": "GET",
+          "queryNames": [
+            "tag",
+            "tag",
+            "q"
+          ]
+        },
+        {
+          "id": "v55",
+          "resourceId": null,
+          "raw": "http://127.0.0.1:35063/patterns.js",
+          "locator": null,
+          "snippet": null,
+          "confidence": "high",
+          "kind": "collector",
+          "actor": "collector",
+          "phase": "attempt",
+          "method": "GET",
+          "contextPageId": "p2",
+          "rule": "bounded-script-read",
+          "observedAt": "2026-12-03T14:31:24.521Z"
+        },
+        {
+          "id": "v57",
+          "resourceId": "r49",
+          "raw": "http://127.0.0.1:35063/shared.js",
+          "locator": null,
+          "snippet": null,
+          "confidence": "high",
+          "kind": "timing",
+          "actor": "unknown",
+          "contextPageId": "p2",
+          "rule": "resource-timing-entry",
+          "status": null,
+          "initiatorType": "fetch",
+          "nextHopProtocol": "http/1.1",
+          "startTime": 562.5
+        },
+        {
+          "id": "v58",
+          "resourceId": null,
+          "raw": "http://127.0.0.1:35063/patterns.js",
+          "locator": null,
+          "snippet": null,
+          "confidence": "high",
+          "kind": "collector",
+          "actor": "collector",
+          "phase": "response",
+          "method": "GET",
+          "contextPageId": "p2",
+          "rule": "bounded-script-read",
+          "observedAt": "2026-12-03T14:31:24.528Z",
+          "status": 200
+        },
+        {
+          "id": "v60",
+          "resourceId": "r5",
+          "raw": "twice.json",
+          "locator": {
+            "line": 2,
+            "column": 8,
+            "offset": 41
+          },
+          "snippet": "\"twice.json\"",
+          "confidence": "high",
+          "kind": "syntax",
+          "actor": "unknown",
+          "contextPageId": "p2",
+          "rule": "fetch",
+          "method": "GET"
+        },
+        {
+          "id": "v62",
+          "resourceId": "r5",
+          "raw": "twice.json",
+          "locator": {
+            "line": 3,
+            "column": 8,
+            "offset": 64
+          },
+          "snippet": "\"twice.json\"",
+          "confidence": "high",
+          "kind": "syntax",
+          "actor": "unknown",
+          "contextPageId": "p2",
+          "rule": "fetch",
+          "method": "GET"
+        },
+        {
+          "id": "v64",
+          "resourceId": "r5",
+          "raw": "/concrete?key=B&key=A&q=%2F",
+          "locator": {
+            "line": 7,
+            "column": 8,
+            "offset": 122
+          },
+          "snippet": "\"/concrete?key=B&key=A&q=%2F\"",
+          "confidence": "high",
+          "kind": "syntax",
+          "actor": "unknown",
+          "contextPageId": "p2",
+          "rule": "fetch",
+          "method": "GET",
+          "queryNames": [
+            "key",
+            "key",
+            "q"
+          ]
+        },
+        {
+          "id": "v67",
+          "resourceId": "r5",
+          "raw": "/concrete?key=A&key=B&q=%2F",
+          "locator": {
+            "line": 8,
+            "column": 8,
+            "offset": 162
+          },
+          "snippet": "\"/concrete?key=A&key=B&q=%2F\"",
+          "confidence": "high",
+          "kind": "syntax",
+          "actor": "unknown",
+          "contextPageId": "p2",
+          "rule": "fetch",
+          "method": "GET",
+          "queryNames": [
+            "key",
+            "key",
+            "q"
+          ]
+        },
+        {
+          "id": "v70",
+          "resourceId": "r5",
+          "raw": "/concrete?key=B&key=A&q=%2f",
+          "locator": {
+            "line": 9,
+            "column": 8,
+            "offset": 202
+          },
+          "snippet": "\"/concrete?key=B&key=A&q=%2f\"",
+          "confidence": "high",
+          "kind": "syntax",
+          "actor": "unknown",
+          "contextPageId": "p2",
+          "rule": "fetch",
+          "method": "GET",
+          "queryNames": [
+            "key",
+            "key",
+            "q"
+          ]
+        },
+        {
+          "id": "v73",
+          "resourceId": "r5",
+          "raw": "/unique-segment",
+          "locator": {
+            "line": 10,
+            "column": 8,
+            "offset": 242
+          },
+          "snippet": "\"/unique-segment\"",
+          "confidence": "high",
+          "kind": "syntax",
+          "actor": "unknown",
+          "contextPageId": "p2",
+          "rule": "fetch",
+          "method": "GET"
+        },
+        {
+          "id": "v76",
+          "resourceId": "r5",
+          "raw": "/unique-segment/",
+          "locator": {
+            "line": 11,
+            "column": 8,
+            "offset": 270
+          },
+          "snippet": "\"/unique-segment/\"",
+          "confidence": "high",
+          "kind": "syntax",
+          "actor": "unknown",
+          "contextPageId": "p2",
+          "rule": "fetch",
+          "method": "GET"
+        },
+        {
+          "id": "v79",
+          "resourceId": "r5",
+          "raw": "\"pending/\" + sku",
+          "locator": {
+            "line": 15,
+            "column": 15,
+            "offset": 345
+          },
+          "snippet": "\"pending/\" + sku",
+          "confidence": "high",
+          "kind": "syntax",
+          "actor": "unknown",
+          "contextPageId": "p2",
+          "rule": "fetch",
+          "method": null,
+          "methodReason": "not-explicit-in-evidence"
+        },
+        {
+          "id": "v82",
+          "resourceId": "r5",
+          "raw": "entries?lang=ko",
+          "locator": {
+            "line": 20,
+            "column": 20,
+            "offset": 473
+          },
+          "snippet": "\"entries?lang=ko\"",
+          "confidence": "high",
+          "kind": "syntax",
+          "actor": "unknown",
+          "contextPageId": "p2",
+          "rule": "axios-request",
+          "method": "GET",
+          "queryNames": [
+            "lang"
+          ]
+        },
+        {
+          "id": "v85",
+          "resourceId": "r5",
+          "raw": "/catalog/",
+          "locator": {
+            "line": 19,
+            "column": 40,
+            "offset": 438
+          },
+          "snippet": "\"/catalog/\"",
+          "confidence": "low",
+          "kind": "string",
+          "actor": "unknown",
+          "contextPageId": "p2",
+          "rule": "url-string",
+          "method": null,
+          "methodReason": "not-explicit-in-evidence"
+        },
+        {
+          "id": "v88",
+          "resourceId": "r5",
+          "raw": "patterns.js.map",
+          "locator": {
+            "line": 22,
+            "column": 0,
+            "offset": 495
+          },
+          "snippet": "//# sourceMappingURL=patterns.js.map",
+          "confidence": "high",
+          "kind": "string",
+          "actor": "unknown",
+          "contextPageId": "p2",
+          "rule": "source-map-comment",
+          "method": null,
+          "sourceMapResourceId": "r87",
+          "reason": null
+        },
+        {
+          "id": "v89",
+          "resourceId": null,
+          "raw": "http://127.0.0.1:35063/modules/start.js",
+          "locator": null,
+          "snippet": null,
+          "confidence": "high",
+          "kind": "collector",
+          "actor": "collector",
+          "phase": "attempt",
+          "method": "GET",
+          "contextPageId": "p2",
+          "rule": "bounded-script-read",
+          "observedAt": "2026-12-03T14:31:24.531Z"
+        },
+        {
+          "id": "v92",
+          "resourceId": "r91",
+          "raw": "http://127.0.0.1:35063/patterns.js",
+          "locator": null,
+          "snippet": null,
+          "confidence": "high",
+          "kind": "timing",
+          "actor": "unknown",
+          "contextPageId": "p2",
+          "rule": "resource-timing-entry",
+          "status": null,
+          "initiatorType": "fetch",
+          "nextHopProtocol": "http/1.1",
+          "startTime": 578.7999999821186
+        },
+        {
+          "id": "v93",
+          "resourceId": null,
+          "raw": "http://127.0.0.1:35063/modules/start.js",
+          "locator": null,
+          "snippet": null,
+          "confidence": "high",
+          "kind": "collector",
+          "actor": "collector",
+          "phase": "response",
+          "method": "GET",
+          "contextPageId": "p2",
+          "rule": "bounded-script-read",
+          "observedAt": "2026-12-03T14:31:24.534Z",
+          "status": 200
+        },
+        {
+          "id": "v94",
+          "resourceId": "r7",
+          "raw": "./leaf.js",
+          "locator": {
+            "line": 1,
+            "column": 20,
+            "offset": 20
+          },
+          "snippet": "\"./leaf.js\"",
+          "confidence": "high",
+          "kind": "syntax",
+          "actor": "unknown",
+          "contextPageId": "p2",
+          "rule": "module-import",
+          "method": null
+        },
+        {
+          "id": "v97",
+          "resourceId": "r7",
+          "raw": "module-window.json",
+          "locator": {
+            "line": 4,
+            "column": 15,
+            "offset": 83
+          },
+          "snippet": "\"module-window.json\"",
+          "confidence": "high",
+          "kind": "syntax",
+          "actor": "unknown",
+          "contextPageId": "p2",
+          "rule": "fetch",
+          "method": "GET"
+        },
+        {
+          "id": "v100",
+          "resourceId": "r99",
+          "raw": "http://127.0.0.1:35063/modules/start.js",
+          "locator": null,
+          "snippet": null,
+          "confidence": "high",
+          "kind": "timing",
+          "actor": "unknown",
+          "contextPageId": "p2",
+          "rule": "resource-timing-entry",
+          "status": null,
+          "initiatorType": "fetch",
+          "nextHopProtocol": "http/1.1",
+          "startTime": 588.5999999940395
+        },
+        {
+          "id": "v101",
+          "resourceId": null,
+          "raw": "http://127.0.0.1:35063/b/",
+          "locator": null,
+          "snippet": null,
+          "confidence": "high",
+          "kind": "collector",
+          "actor": "collector",
+          "phase": "attempt",
+          "method": "GET",
+          "contextPageId": "p2",
+          "rule": "bounded-document-read",
+          "observedAt": "2026-12-03T14:31:24.539Z"
+        },
+        {
+          "id": "v103",
+          "resourceId": null,
+          "raw": "http://127.0.0.1:35063/b/",
+          "locator": null,
+          "snippet": null,
+          "confidence": "high",
+          "kind": "collector",
+          "actor": "collector",
+          "phase": "response",
+          "method": "GET",
+          "contextPageId": "p2",
+          "rule": "bounded-document-read",
+          "observedAt": "2026-12-03T14:31:24.544Z",
+          "status": 200
+        },
+        {
+          "id": "v105",
+          "resourceId": "r104",
+          "raw": "../shared.js",
+          "locator": {
+            "line": 5,
+            "column": 10,
+            "offset": 110
+          },
+          "snippet": "src=\"../shared.js\"",
+          "confidence": "high",
+          "kind": "dom",
+          "actor": "unknown",
+          "contextPageId": "p20",
+          "rule": "script-src",
+          "attribute": "src",
+          "propertyUrl": null,
+          "snippetKind": "html-source"
+        },
+        {
+          "id": "v108",
+          "resourceId": "r104",
+          "raw": null,
+          "locator": {
+            "line": 6,
+            "column": 2,
+            "offset": 147
+          },
+          "snippet": null,
+          "confidence": "high",
+          "kind": "dom",
+          "actor": "unknown",
+          "contextPageId": "p20",
+          "rule": "inline-script"
+        },
+        {
+          "id": "v110",
+          "resourceId": "r104",
+          "raw": "../a/",
+          "locator": {
+            "line": 9,
+            "column": 5,
+            "offset": 251
+          },
+          "snippet": "href=\"../a/\"",
+          "confidence": "high",
+          "kind": "dom",
+          "actor": "unknown",
+          "contextPageId": "p20",
+          "rule": "a-href",
+          "attribute": "href",
+          "propertyUrl": null,
+          "snippetKind": "html-source"
+        },
+        {
+          "id": "v113",
+          "resourceId": "r104",
+          "raw": "/markers/parsed-frame",
+          "locator": {
+            "line": 11,
+            "column": 10,
+            "offset": 326
+          },
+          "snippet": "src=\"/markers/parsed-frame\"",
+          "confidence": "high",
+          "kind": "dom",
+          "actor": "unknown",
+          "contextPageId": "p20",
+          "rule": "iframe-src",
+          "attribute": "src",
+          "propertyUrl": null,
+          "snippetKind": "html-source"
+        },
+        {
+          "id": "v116",
+          "resourceId": "r107",
+          "raw": "/markers/parsed-code",
+          "locator": {
+            "line": 1,
+            "column": 42,
+            "offset": 42
+          },
+          "snippet": "\"/markers/parsed-code\"",
+          "confidence": "high",
+          "kind": "syntax",
+          "actor": "unknown",
+          "contextPageId": "p20",
+          "rule": "fetch",
+          "method": "GET"
+        },
+        {
+          "id": "v118",
+          "resourceId": null,
+          "raw": "http://127.0.0.1:35063/base-case/",
+          "locator": null,
+          "snippet": null,
+          "confidence": "high",
+          "kind": "collector",
+          "actor": "collector",
+          "phase": "attempt",
+          "method": "GET",
+          "contextPageId": "p2",
+          "rule": "bounded-document-read",
+          "observedAt": "2026-12-03T14:31:24.548Z"
+        },
+        {
+          "id": "v121",
+          "resourceId": "r120",
+          "raw": "http://127.0.0.1:35063/b/",
+          "locator": null,
+          "snippet": null,
+          "confidence": "high",
+          "kind": "timing",
+          "actor": "unknown",
+          "contextPageId": "p2",
+          "rule": "resource-timing-entry",
+          "status": null,
+          "initiatorType": "fetch",
+          "nextHopProtocol": "http/1.1",
+          "startTime": 597.4000000059605
+        },
+        {
+          "id": "v122",
+          "resourceId": null,
+          "raw": "http://127.0.0.1:35063/base-case/",
+          "locator": null,
+          "snippet": null,
+          "confidence": "high",
+          "kind": "collector",
+          "actor": "collector",
+          "phase": "response",
+          "method": "GET",
+          "contextPageId": "p2",
+          "rule": "bounded-document-read",
+          "observedAt": "2026-12-03T14:31:24.553Z",
+          "status": 200
+        },
+        {
+          "id": "v125",
+          "resourceId": "r123",
+          "raw": null,
+          "locator": {
+            "line": 1,
+            "column": 151,
+            "offset": 151
+          },
+          "snippet": null,
+          "confidence": "high",
+          "kind": "dom",
+          "actor": "unknown",
+          "contextPageId": "p23",
+          "rule": "inline-script"
+        },
+        {
+          "id": "v128",
+          "resourceId": "r124",
+          "raw": "base-proof.json",
+          "locator": {
+            "line": 1,
+            "column": 35,
+            "offset": 35
+          },
+          "snippet": "\"base-proof.json\"",
+          "confidence": "high",
+          "kind": "syntax",
+          "actor": "unknown",
+          "contextPageId": "p23",
+          "rule": "fetch",
+          "method": "GET"
+        },
+        {
+          "id": "v131",
+          "resourceId": "r130",
+          "raw": "http://127.0.0.1:35063/base-case/",
+          "locator": null,
+          "snippet": null,
+          "confidence": "high",
+          "kind": "timing",
+          "actor": "unknown",
+          "contextPageId": "p2",
+          "rule": "resource-timing-entry",
+          "status": null,
+          "initiatorType": "fetch",
+          "nextHopProtocol": "http/1.1",
+          "startTime": 606.1999999880791
+        },
+        {
+          "id": "v132",
+          "resourceId": null,
+          "raw": "http://127.0.0.1:35063/go-out/",
+          "locator": null,
+          "snippet": null,
+          "confidence": "high",
+          "kind": "collector",
+          "actor": "collector",
+          "phase": "attempt",
+          "method": "GET",
+          "contextPageId": "p2",
+          "rule": "bounded-document-read",
+          "observedAt": "2026-12-03T14:31:24.556Z"
+        },
+        {
+          "id": "v134",
+          "resourceId": null,
+          "raw": "http://127.0.0.1:35063/go-out/",
+          "locator": null,
+          "snippet": null,
+          "confidence": "high",
+          "kind": "collector",
+          "actor": "collector",
+          "phase": "failure",
+          "method": "GET",
+          "contextPageId": "p2",
+          "rule": "bounded-document-read",
+          "observedAt": "2026-12-03T14:31:24.561Z",
+          "status": null,
+          "reason": "read-failed"
+        },
+        {
+          "id": "v136",
+          "resourceId": "r135",
+          "raw": "http://127.0.0.1:35063/go-out/",
+          "locator": null,
+          "snippet": null,
+          "confidence": "high",
+          "kind": "timing",
+          "actor": "unknown",
+          "contextPageId": "p2",
+          "rule": "resource-timing-entry",
+          "status": null,
+          "initiatorType": "fetch",
+          "nextHopProtocol": null,
+          "startTime": 614.0999999940395
+        },
+        {
+          "id": "v138",
+          "resourceId": null,
+          "raw": "items.json?tag=B&tag=A&q=%2F",
+          "locator": null,
+          "snippet": null,
+          "confidence": "high",
+          "kind": "runtime",
+          "actor": "application",
+          "contextPageId": "p2",
+          "rule": "fetch-attempt",
+          "phase": "attempt",
+          "status": null,
+          "method": "GET",
+          "observedAt": "2026-12-03T14:31:24.563Z",
+          "observationId": "call-137",
+          "callerReason": "script-not-observed",
+          "queryNames": [
+            "tag",
+            "tag",
+            "q"
+          ]
+        },
+        {
+          "id": "v140",
+          "resourceId": null,
+          "raw": "items.json?tag=B&tag=A&q=%2F",
+          "locator": null,
+          "snippet": null,
+          "confidence": "high",
+          "kind": "runtime",
+          "actor": "application",
+          "contextPageId": "p2",
+          "rule": "fetch-response",
+          "phase": "response",
+          "status": 200,
+          "method": "GET",
+          "observedAt": "2026-12-03T14:31:24.577Z",
+          "observationId": "call-137",
+          "callerReason": "script-not-observed",
+          "queryNames": [
+            "tag",
+            "tag",
+            "q"
+          ]
+        },
+        {
+          "id": "v141",
+          "resourceId": null,
+          "raw": "http://127.0.0.1:35063/modules/leaf.js",
+          "locator": null,
+          "snippet": null,
+          "confidence": "high",
+          "kind": "collector",
+          "actor": "collector",
+          "phase": "attempt",
+          "method": "GET",
+          "contextPageId": "p2",
+          "rule": "bounded-script-read",
+          "observedAt": "2026-12-03T14:31:24.578Z"
+        },
+        {
+          "id": "v144",
+          "resourceId": "r143",
+          "raw": "http://127.0.0.1:35063/a/items.json?tag=B&tag=A&q=%2F",
+          "locator": null,
+          "snippet": null,
+          "confidence": "high",
+          "kind": "timing",
+          "actor": "unknown",
+          "contextPageId": "p2",
+          "rule": "resource-timing-entry",
+          "status": 200,
+          "initiatorType": "fetch",
+          "nextHopProtocol": "http/1.1",
+          "startTime": 621.4000000059605
+        },
+        {
+          "id": "v145",
+          "resourceId": null,
+          "raw": "http://127.0.0.1:35063/modules/leaf.js",
+          "locator": null,
+          "snippet": null,
+          "confidence": "high",
+          "kind": "collector",
+          "actor": "collector",
+          "phase": "response",
+          "method": "GET",
+          "contextPageId": "p2",
+          "rule": "bounded-script-read",
+          "observedAt": "2026-12-03T14:31:24.582Z",
+          "status": 200
+        },
+        {
+          "id": "v147",
+          "resourceId": "r3",
+          "raw": "items.json?tag=B&tag=A&q=%2F",
+          "locator": {
+            "line": 6,
+            "column": 33,
+            "offset": 193
+          },
+          "snippet": "\"items.json?tag=B&tag=A&q=%2F\"",
+          "confidence": "high",
+          "kind": "syntax",
+          "actor": "unknown",
+          "contextPageId": "p20",
+          "rule": "fetch",
+          "method": "GET",
+          "queryNames": [
+            "tag",
+            "tag",
+            "q"
+          ]
+        },
+        {
+          "id": "v150",
+          "resourceId": "r149",
+          "raw": "http://127.0.0.1:35063/modules/leaf.js",
+          "locator": null,
+          "snippet": null,
+          "confidence": "high",
+          "kind": "timing",
+          "actor": "unknown",
+          "contextPageId": "p2",
+          "rule": "resource-timing-entry",
+          "status": null,
+          "initiatorType": "fetch",
+          "nextHopProtocol": "http/1.1",
+          "startTime": 635.5
+        }
+      ],
+      "edges": [
+        {
+          "id": "e12",
+          "type": "references_script",
+          "fromId": "p2",
+          "toId": "r3",
+          "contextPageId": "p2",
+          "actor": "unknown",
+          "evidenceIds": [
+            "v11"
+          ]
+        },
+        {
+          "id": "e14",
+          "type": "references_script",
+          "fromId": "p2",
+          "toId": "r5",
+          "contextPageId": "p2",
+          "actor": "unknown",
+          "evidenceIds": [
+            "v13"
+          ]
+        },
+        {
+          "id": "e16",
+          "type": "references_script",
+          "fromId": "p2",
+          "toId": "r7",
+          "contextPageId": "p2",
+          "actor": "unknown",
+          "evidenceIds": [
+            "v15"
+          ]
+        },
+        {
+          "id": "e19",
+          "type": "references_script",
+          "fromId": "p2",
+          "toId": "r17",
+          "contextPageId": "p2",
+          "actor": "unknown",
+          "evidenceIds": [
+            "v18"
+          ]
+        },
+        {
+          "id": "e22",
+          "type": "links_to",
+          "fromId": "p2",
+          "toId": "p20",
+          "contextPageId": "p2",
+          "actor": "unknown",
+          "evidenceIds": [
+            "v21"
+          ]
+        },
+        {
+          "id": "e25",
+          "type": "links_to",
+          "fromId": "p2",
+          "toId": "p23",
+          "contextPageId": "p2",
+          "actor": "unknown",
+          "evidenceIds": [
+            "v24"
+          ]
+        },
+        {
+          "id": "e28",
+          "type": "links_to",
+          "fromId": "p2",
+          "toId": "p26",
+          "contextPageId": "p2",
+          "actor": "unknown",
+          "evidenceIds": [
+            "v27"
+          ]
+        },
+        {
+          "id": "e32",
+          "type": "links_to",
+          "fromId": "p2",
+          "toId": "p30",
+          "contextPageId": "p2",
+          "actor": "unknown",
+          "evidenceIds": [
+            "v31"
+          ]
+        },
+        {
+          "id": "e35",
+          "type": "has_route",
+          "fromId": "p2",
+          "toId": "p33",
+          "contextPageId": "p2",
+          "actor": "unknown",
+          "evidenceIds": [
+            "v34"
+          ]
+        },
+        {
+          "id": "e38",
+          "type": "references_endpoint",
+          "fromId": "p2",
+          "toId": "u36",
+          "contextPageId": "p2",
+          "actor": "unknown",
+          "evidenceIds": [
+            "v37"
+          ]
+        },
+        {
+          "id": "e41",
+          "type": "references_endpoint",
+          "fromId": "r17",
+          "toId": "u39",
+          "contextPageId": "p2",
+          "actor": "unknown",
+          "evidenceIds": [
+            "v40"
+          ]
+        },
+        {
+          "id": "e43",
+          "type": "collector_fetches",
+          "fromId": "p2",
+          "toId": "r3",
+          "contextPageId": "p2",
+          "actor": "collector",
+          "evidenceIds": [
+            "v42",
+            "v51"
+          ]
+        },
+        {
+          "id": "e47",
+          "type": "invokes_request",
+          "fromId": "p2",
+          "toId": "u45",
+          "contextPageId": "p2",
+          "actor": "application",
+          "evidenceIds": [
+            "v46",
+            "v48"
+          ]
+        },
+        {
+          "id": "e54",
+          "type": "references_endpoint",
+          "fromId": "r3",
+          "toId": "u52",
+          "contextPageId": "p2",
+          "actor": "unknown",
+          "evidenceIds": [
+            "v53"
+          ]
+        },
+        {
+          "id": "e56",
+          "type": "collector_fetches",
+          "fromId": "p2",
+          "toId": "r5",
+          "contextPageId": "p2",
+          "actor": "collector",
+          "evidenceIds": [
+            "v55",
+            "v58"
+          ]
+        },
+        {
+          "id": "e61",
+          "type": "references_endpoint",
+          "fromId": "r5",
+          "toId": "u59",
+          "contextPageId": "p2",
+          "actor": "unknown",
+          "evidenceIds": [
+            "v60",
+            "v62"
+          ]
+        },
+        {
+          "id": "e65",
+          "type": "references_endpoint",
+          "fromId": "r5",
+          "toId": "u63",
+          "contextPageId": "p2",
+          "actor": "unknown",
+          "evidenceIds": [
+            "v64"
+          ]
+        },
+        {
+          "id": "e68",
+          "type": "references_endpoint",
+          "fromId": "r5",
+          "toId": "u66",
+          "contextPageId": "p2",
+          "actor": "unknown",
+          "evidenceIds": [
+            "v67"
+          ]
+        },
+        {
+          "id": "e71",
+          "type": "references_endpoint",
+          "fromId": "r5",
+          "toId": "u69",
+          "contextPageId": "p2",
+          "actor": "unknown",
+          "evidenceIds": [
+            "v70"
+          ]
+        },
+        {
+          "id": "e74",
+          "type": "references_endpoint",
+          "fromId": "r5",
+          "toId": "u72",
+          "contextPageId": "p2",
+          "actor": "unknown",
+          "evidenceIds": [
+            "v73"
+          ]
+        },
+        {
+          "id": "e77",
+          "type": "references_endpoint",
+          "fromId": "r5",
+          "toId": "u75",
+          "contextPageId": "p2",
+          "actor": "unknown",
+          "evidenceIds": [
+            "v76"
+          ]
+        },
+        {
+          "id": "e80",
+          "type": "references_endpoint",
+          "fromId": "r5",
+          "toId": "u78",
+          "contextPageId": "p2",
+          "actor": "unknown",
+          "evidenceIds": [
+            "v79"
+          ]
+        },
+        {
+          "id": "e83",
+          "type": "references_endpoint",
+          "fromId": "r5",
+          "toId": "u81",
+          "contextPageId": "p2",
+          "actor": "unknown",
+          "evidenceIds": [
+            "v82"
+          ]
+        },
+        {
+          "id": "e86",
+          "type": "references_endpoint",
+          "fromId": "r5",
+          "toId": "u84",
+          "contextPageId": "p2",
+          "actor": "unknown",
+          "evidenceIds": [
+            "v85"
+          ]
+        },
+        {
+          "id": "e90",
+          "type": "collector_fetches",
+          "fromId": "p2",
+          "toId": "r7",
+          "contextPageId": "p2",
+          "actor": "collector",
+          "evidenceIds": [
+            "v89",
+            "v93"
+          ]
+        },
+        {
+          "id": "e95",
+          "type": "imports",
+          "fromId": "r7",
+          "toId": "r9",
+          "contextPageId": "p2",
+          "actor": "unknown",
+          "evidenceIds": [
+            "v94"
+          ]
+        },
+        {
+          "id": "e98",
+          "type": "references_endpoint",
+          "fromId": "r7",
+          "toId": "u96",
+          "contextPageId": "p2",
+          "actor": "unknown",
+          "evidenceIds": [
+            "v97"
+          ]
+        },
+        {
+          "id": "e102",
+          "type": "collector_fetches",
+          "fromId": "p2",
+          "toId": "p20",
+          "contextPageId": "p2",
+          "actor": "collector",
+          "evidenceIds": [
+            "v101",
+            "v103"
+          ]
+        },
+        {
+          "id": "e106",
+          "type": "references_script",
+          "fromId": "p20",
+          "toId": "r3",
+          "contextPageId": "p20",
+          "actor": "unknown",
+          "evidenceIds": [
+            "v105"
+          ]
+        },
+        {
+          "id": "e109",
+          "type": "references_script",
+          "fromId": "p20",
+          "toId": "r107",
+          "contextPageId": "p20",
+          "actor": "unknown",
+          "evidenceIds": [
+            "v108"
+          ]
+        },
+        {
+          "id": "e111",
+          "type": "links_to",
+          "fromId": "p20",
+          "toId": "p2",
+          "contextPageId": "p20",
+          "actor": "unknown",
+          "evidenceIds": [
+            "v110"
+          ]
+        },
+        {
+          "id": "e114",
+          "type": "links_to",
+          "fromId": "p20",
+          "toId": "p112",
+          "contextPageId": "p20",
+          "actor": "unknown",
+          "evidenceIds": [
+            "v113"
+          ]
+        },
+        {
+          "id": "e117",
+          "type": "references_endpoint",
+          "fromId": "r107",
+          "toId": "u115",
+          "contextPageId": "p20",
+          "actor": "unknown",
+          "evidenceIds": [
+            "v116"
+          ]
+        },
+        {
+          "id": "e119",
+          "type": "collector_fetches",
+          "fromId": "p2",
+          "toId": "p23",
+          "contextPageId": "p2",
+          "actor": "collector",
+          "evidenceIds": [
+            "v118",
+            "v122"
+          ]
+        },
+        {
+          "id": "e126",
+          "type": "references_script",
+          "fromId": "p23",
+          "toId": "r124",
+          "contextPageId": "p23",
+          "actor": "unknown",
+          "evidenceIds": [
+            "v125"
+          ]
+        },
+        {
+          "id": "e129",
+          "type": "references_endpoint",
+          "fromId": "r124",
+          "toId": "u127",
+          "contextPageId": "p23",
+          "actor": "unknown",
+          "evidenceIds": [
+            "v128"
+          ]
+        },
+        {
+          "id": "e133",
+          "type": "collector_fetches",
+          "fromId": "p2",
+          "toId": "p26",
+          "contextPageId": "p2",
+          "actor": "collector",
+          "evidenceIds": [
+            "v132",
+            "v134"
+          ]
+        },
+        {
+          "id": "e139",
+          "type": "invokes_request",
+          "fromId": "p2",
+          "toId": "u52",
+          "contextPageId": "p2",
+          "actor": "application",
+          "evidenceIds": [
+            "v138",
+            "v140"
+          ]
+        },
+        {
+          "id": "e142",
+          "type": "collector_fetches",
+          "fromId": "p2",
+          "toId": "r9",
+          "contextPageId": "p2",
+          "actor": "collector",
+          "evidenceIds": [
+            "v141",
+            "v145"
+          ]
+        },
+        {
+          "id": "e148",
+          "type": "references_endpoint",
+          "fromId": "r3",
+          "toId": "u146",
+          "contextPageId": "p20",
+          "actor": "unknown",
+          "evidenceIds": [
+            "v147"
+          ]
+        }
+      ],
+      "urls": [
+        "http://127.0.0.1:35063/a/",
+        "http://127.0.0.1:35063/shared.js",
+        "http://127.0.0.1:35063/patterns.js",
+        "http://127.0.0.1:35063/modules/start.js",
+        "http://127.0.0.1:35063/modules/leaf.js",
+        "http://127.0.0.1:35063/b/",
+        "http://127.0.0.1:35063/base-case/",
+        "http://127.0.0.1:35063/go-out/",
+        "http://127.0.0.1:41645/outside/",
+        "http://127.0.0.1:35063/a/#overview",
+        "http://127.0.0.1:35063/a/form-target",
+        "http://127.0.0.1:35063/a/only-inline.json",
+        "http://127.0.0.1:35063/a/items.json?tag=B&tag=A&q=%2F",
+        "http://127.0.0.1:35063/a/twice.json",
+        "http://127.0.0.1:35063/concrete?key=B&key=A&q=%2F",
+        "http://127.0.0.1:35063/concrete?key=A&key=B&q=%2F",
+        "http://127.0.0.1:35063/concrete?key=B&key=A&q=%2f",
+        "http://127.0.0.1:35063/unique-segment",
+        "http://127.0.0.1:35063/unique-segment/",
+        "http://127.0.0.1:35063/catalog/entries?lang=ko",
+        "http://127.0.0.1:35063/catalog/",
+        "http://127.0.0.1:35063/patterns.js.map",
+        "http://127.0.0.1:35063/a/module-window.json",
+        "http://127.0.0.1:35063/markers/parsed-frame",
+        "http://127.0.0.1:35063/markers/parsed-code",
+        "http://127.0.0.1:35063/changed/base/base-proof.json",
+        "http://127.0.0.1:35063/b/items.json?tag=B&tag=A&q=%2F"
+      ],
+      "pageMap": {
+        "pageIds": [
+          "p2",
+          "p20",
+          "p23",
+          "p26",
+          "p30",
+          "p33",
+          "p112"
+        ],
+        "edgeIds": [
+          "e22",
+          "e25",
+          "e28",
+          "e32",
+          "e35",
+          "e111",
+          "e114"
+        ]
+      },
+      "issues": [
+        {
+          "code": "outside-origin",
+          "message": "자료 읽기 범위에서 제외했다.",
+          "url": "http://127.0.0.1:41645/outside/",
+          "contextPageId": "p2"
+        },
+        {
+          "code": "read-failed",
+          "message": "자료를 읽거나 해석하지 못했다. 브라우저가 공개하지 않은 네트워크 원인은 미확정이다.",
+          "url": "http://127.0.0.1:35063/go-out/",
+          "contextPageId": "p2"
+        }
+      ],
+      "coverage": {
+        "counts": {
+          "domNodes": 45,
+          "collectorRequests": 7,
+          "responseBytesRead": 1867,
+          "bytesRetained": 1867,
+          "applicationAttempts": 2,
+          "evidenceDropped": 0,
+          "candidatesDropped": 0,
+          "inlineBytes": 186,
+          "sites": 2,
+          "pages": 7,
+          "resources": 18,
+          "endpoints": 17,
+          "edges": 40,
+          "evidence": 64,
+          "issues": 2
+        },
+        "limitations": [
+          "Resource Timing은 공개된 버퍼의 기록이다. initiatorType은 호출 파일이나 actor를 식별하지 않는다.",
+          "설치 전 호출·저장된 원본 함수·닫힌 shadow root·접근 불가 frame·Worker 내부에서 발생한 동작은 빠질 수 있다.",
+          "호출 시도만으로 서버 도달과 성공을 알 수 없다. 페이지 문맥에서 IP·서버 필수 파라미터 여부는 미확정이다."
+        ]
+      }
+    }
+  ]
+}

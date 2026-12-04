@@ -34,8 +34,10 @@ def _record(name, row):
     elif name == "resources":
         result.update(_copy(row, ("kind", "acquiredAt", "byteLength", "sha256", "parseStatus")))
         result.update(url=_address(row["url"]), acquisition=token("acquisition", row["acquisition"]))
+        if "sourceMapEvidenceIds" in row:
+            result["sourceMapEvidenceIds"] = [token("item", eid) for eid in row["sourceMapEvidenceIds"]]
     elif name == "endpoints":
-        result.update(_copy(row, ("resolution", "scope")))
+        result.update(_copy(row, ("resolution", "scope", "referenceKind")))
         for key in ("baseUrl", "requestUrl", "resolvedUrl"):
             result[key] = _address(row[key])
         for key in ("rule", "reason", "raw", "template"):
@@ -56,7 +58,7 @@ def _record(name, row):
     else:
         result.update(_copy(row, ("type", "actor", "derived")))
         result["evidenceIds"] = [token("item", eid) for eid in row["evidenceIds"]]
-    for key in ("contextPageId", "resourceId", "fromId", "toId"):
+    for key in ("contextPageId", "resourceId", "sourceMapResourceId", "fromId", "toId"):
         if key in row:
             result[key] = token("item", row[key])
     return result

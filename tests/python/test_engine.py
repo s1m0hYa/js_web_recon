@@ -84,6 +84,49 @@ class EngineTests(unittest.TestCase):
             self.run[key].reverse()
         self.assertEqual(normalize(sample(self.scan), derive=True)["graph"], original)
 
+    def test_unresolved_target_retains_its_relation_kind_through_masking(self):
+        kinds = {"imports": "script", "references_script": "script", "links_to": "page",
+                 "has_route": "route", "references_endpoint": "endpoint"}
+        for relation, kind in kinds.items():
+            with self.subTest(relation=relation):
+                data = deepcopy(self.scan)
+                run = data["runs"][0]
+                candidate = {**run["endpoints"][1], "id": "expression", "referenceKind": kind,
+                             "resolution": "unresolved", "resolvedUrl": None, "requestUrl": None,
+                             "raw": "dynamicReference", "reason": "unresolved expression"}
+                run["endpoints"].append(candidate)
+                run["edges"].append({"id": "expression-ref", "type": relation, "actor": "unknown",
+                                     "fromId": "page-b", "toId": "expression", "contextPageId": "page-b",
+                                     "evidenceIds": ["ev-ref-b"]})
+                validate(data)
+                for mask in (False, True):
+                    out = normalize(sample(data), mask=mask)
+                    validate(out)
+                    endpoint = out["source"]["runs"][0]["endpoints"][-1]
+                    self.assertEqual((endpoint["referenceKind"], endpoint["resolvedUrl"]), (kind, None))
+                    unresolved, = [n for n in out["graph"]["nodes"] if n["type"] == "unresolved"]
+                    edge, = [e for e in out["graph"]["edges"] if e["targetId"] == unresolved["id"]]
+                    self.assertEqual((edge["type"], edge["derived"]), (relation, False))
+                if relation in ("links_to", "has_route"):
+                    run["pageMap"]["edgeIds"].append("expression-ref")
+                    with self.assertRaisesRegex(WEMError, "pageMap"):
+                        validate(data)
+                    run["pageMap"]["edgeIds"].pop()
+                for other in set(kinds.values()) - {kind}:
+                    candidate["referenceKind"] = other
+                    with self.assertRaises(WEMError):
+                        validate(data)
+                candidate.pop("referenceKind")
+                if kind == "endpoint":
+                    validate(data)
+                else:
+                    with self.assertRaises(WEMError):
+                        validate(data)
+                    candidate.update(referenceKind=kind, resolution="resolved",
+                                     resolvedUrl=run["pages"][0]["url"], requestUrl=run["pages"][0]["url"])
+                    with self.assertRaises(WEMError):
+                        validate(data)
+
     def test_concrete_urls_route_groups_and_unresolved_occurrences(self):
         paths = ["/A/17", "/A/18", "/a/17", "/A/17/", "/%41/17",
                  "/A/17?q=x&q=y", "/A/17?q=y&q=x", "/A/17?q=%2F", "/A/17?q=%2f"]
@@ -153,6 +196,8 @@ class EngineTests(unittest.TestCase):
             lambda s: s["runs"][0]["edges"][4].update(evidenceIds=["ev-ref-a"]),
             lambda s: s["runs"][0]["edges"][3].update(evidenceIds=["ev-ref-a"]),
             lambda s: s["runs"][0]["evidence"][0].update(status=True),
+            lambda s: s["runs"][0]["resources"][0].update(sourceMapEvidenceIds=["missing"]),
+            lambda s: s["runs"][0]["evidence"][0].update(sourceMapResourceId="missing"),
         ):
             data = deepcopy(self.scan)
             change(data)

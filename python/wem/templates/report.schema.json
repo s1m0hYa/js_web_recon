@@ -89,6 +89,8 @@
       "properties": {
         "id": {"$ref": "#/$defs/id"}, "kind": {"enum": ["html", "script", "inline", "other"]},
         "url": {"$ref": "#/$defs/textOrNull"}, "acquisition": {"type": "string"},
+        "resourceId": {"$ref": "#/$defs/nullableId"}, "contextPageId": {"$ref": "#/$defs/nullableId"},
+        "sourceMapEvidenceIds": {"$ref": "#/$defs/ids"},
         "parseStatus": {"enum": ["parsed", "partial", "failed", "unread"]},
         "acquiredAt": {"anyOf": [{"$ref": "#/$defs/time"}, {"type": "null"}]},
         "byteLength": {"type": ["integer", "null"], "minimum": 0},
@@ -101,6 +103,7 @@
       "properties": {
         "id": {"$ref": "#/$defs/id"}, "raw": {"type": "string"},
         "resolution": {"enum": ["resolved", "unresolved"]},
+        "referenceKind": {"enum": ["endpoint", "script", "page", "route"], "description": "The intended target when a reference cannot be resolved. Older endpoint records may omit this field."},
         "resolvedUrl": {"$ref": "#/$defs/textOrNull"}, "requestUrl": {"$ref": "#/$defs/textOrNull"},
         "template": {"$ref": "#/$defs/textOrNull"}, "reason": {"$ref": "#/$defs/textOrNull"},
         "contextPageId": {"$ref": "#/$defs/nullableId"}, "baseUrl": {"$ref": "#/$defs/textOrNull"},
@@ -108,7 +111,7 @@
       },
       "if": {"properties": {"resolution": {"const": "unresolved"}}},
       "then": {"required": ["reason"], "properties": {"resolvedUrl": {"type": "null"}, "requestUrl": {"type": "null"}, "reason": {"$ref": "#/$defs/id"}}},
-      "else": {"properties": {"resolvedUrl": {"type": "string", "minLength": 1}}}
+      "else": {"properties": {"resolvedUrl": {"type": "string", "minLength": 1}, "referenceKind": {"const": "endpoint"}}}
     },
     "locator": {
       "type": "object", "minProperties": 1,
@@ -124,6 +127,7 @@
         "id": {"$ref": "#/$defs/id"},
         "kind": {"enum": ["dom", "syntax", "string", "runtime", "timing", "collector"]},
         "actor": {"$ref": "#/$defs/actor"}, "contextPageId": {"$ref": "#/$defs/nullableId"},
+        "sourceMapResourceId": {"$ref": "#/$defs/nullableId"},
         "resourceId": {"$ref": "#/$defs/nullableId"}, "raw": {"$ref": "#/$defs/textOrNull"},
         "locator": {"anyOf": [{"$ref": "#/$defs/locator"}, {"type": "null"}]},
         "snippet": {"$ref": "#/$defs/textOrNull"}, "rule": {"$ref": "#/$defs/id"},

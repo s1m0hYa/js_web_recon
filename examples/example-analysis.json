@@ -1,0 +1,4203 @@
+{
+  "kind": "wem.analysis",
+  "analysisVersion": "1.0",
+  "normalization": {
+    "engine": "wem-python",
+    "engineVersion": "1.0",
+    "rulesVersion": "1",
+    "options": {
+      "derive": [
+        "page-script-endpoint/v1"
+      ],
+      "groups": [
+        "origin",
+        "numeric-or-uuid-path"
+      ],
+      "masking": null
+    },
+    "inputSha256": "a01f9a0c005c03ba94c0b42c45f57bbd57a14f73f653b56a66304c999d946a30",
+    "generatedAt": "2026-12-03T14:32:27.848327Z"
+  },
+  "sourceRuns": [
+    {
+      "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+      "inputSha256s": [
+        "a01f9a0c005c03ba94c0b42c45f57bbd57a14f73f653b56a66304c999d946a30"
+      ]
+    }
+  ],
+  "source": {
+    "kind": "wem.scan",
+    "schemaVersion": "1.0",
+    "runs": [
+      {
+        "id": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+        "seedUrl": "http://127.0.0.1:35063/a/",
+        "mode": "crawl",
+        "settings": {
+          "mode": "crawl",
+          "minIntervalMs": 8,
+          "jitterMs": 0,
+          "maxPageDepth": 3,
+          "maxScriptDepth": 5,
+          "maxRequests": 150,
+          "maxDurationMs": 9000,
+          "observeMs": 1200,
+          "requestTimeoutMs": 3000,
+          "maxResponseBytes": 5242880,
+          "maxTotalBytes": 25165824,
+          "maxCandidates": 12000,
+          "maxEvidence": 25000,
+          "maxDomNodes": 40000,
+          "maxQueryVariants": 5,
+          "maxFrameDepth": 2,
+          "maxShadowDepth": 8,
+          "allowedOrigins": [
+            "http://127.0.0.1:35063"
+          ],
+          "includePaths": [],
+          "excludePaths": [],
+          "mask": false,
+          "autoDownload": false
+        },
+        "startedAt": "2026-12-03T14:31:24.496Z",
+        "endedAt": "2026-12-03T14:31:25.697Z",
+        "stopReason": "completed",
+        "provenance": {
+          "kind": "browser",
+          "collectorVersion": "1.0",
+          "context": "page-console"
+        },
+        "sites": [
+          {
+            "id": "s1",
+            "origin": "http://127.0.0.1:35063",
+            "hostname": "127.0.0.1",
+            "scheme": "http",
+            "port": "35063",
+            "title": "관계 검증 · 문서 A",
+            "ip": null,
+            "ipReason": "not-exposed-to-page",
+            "technologies": []
+          },
+          {
+            "id": "s29",
+            "origin": "http://127.0.0.1:41645",
+            "hostname": "127.0.0.1",
+            "scheme": "http",
+            "port": "41645",
+            "title": null,
+            "ip": null,
+            "ipReason": "not-exposed-to-page",
+            "technologies": []
+          }
+        ],
+        "pages": [
+          {
+            "id": "p2",
+            "url": "http://127.0.0.1:35063/a/",
+            "kind": "document",
+            "baseUrl": "http://127.0.0.1:35063/a/",
+            "siteId": "s1"
+          },
+          {
+            "id": "p20",
+            "url": "http://127.0.0.1:35063/b/",
+            "kind": "document",
+            "baseUrl": "http://127.0.0.1:35063/b/",
+            "siteId": "s1"
+          },
+          {
+            "id": "p23",
+            "url": "http://127.0.0.1:35063/base-case/",
+            "kind": "document",
+            "baseUrl": "http://127.0.0.1:35063/changed/base/",
+            "siteId": "s1"
+          },
+          {
+            "id": "p26",
+            "url": "http://127.0.0.1:35063/go-out/",
+            "kind": "discovered",
+            "baseUrl": null,
+            "siteId": "s1"
+          },
+          {
+            "id": "p30",
+            "url": "http://127.0.0.1:41645/outside/",
+            "kind": "discovered",
+            "baseUrl": null,
+            "siteId": "s29"
+          },
+          {
+            "id": "p33",
+            "url": "http://127.0.0.1:35063/a/#overview",
+            "kind": "fragment",
+            "baseUrl": null,
+            "siteId": "s1"
+          },
+          {
+            "id": "p112",
+            "url": "http://127.0.0.1:35063/markers/parsed-frame",
+            "kind": "discovered",
+            "baseUrl": null,
+            "siteId": "s1"
+          }
+        ],
+        "resources": [
+          {
+            "id": "r3",
+            "kind": "script",
+            "url": "http://127.0.0.1:35063/shared.js",
+            "acquisition": "refetch",
+            "parseStatus": "parsed",
+            "acquiredAt": "2026-12-03T14:31:24.518Z",
+            "byteLength": 407,
+            "sha256": "c7808b847ae63855ff1733b34d3b5ddb5c9b5aee92c4654104a7bd5be5cf84d8",
+            "requestUrl": "http://127.0.0.1:35063/shared.js",
+            "textEncoding": "utf-8",
+            "encodingSource": "http-content-type"
+          },
+          {
+            "id": "r5",
+            "kind": "script",
+            "url": "http://127.0.0.1:35063/patterns.js",
+            "acquisition": "refetch",
+            "parseStatus": "parsed",
+            "acquiredAt": "2026-12-03T14:31:24.529Z",
+            "byteLength": 532,
+            "sha256": "8c93c4e367a4aeb293fdf6f2f1426c1dd5a256c2acb8bf8e04744cc6c1cde03f",
+            "requestUrl": "http://127.0.0.1:35063/patterns.js",
+            "textEncoding": "utf-8",
+            "encodingSource": "http-content-type",
+            "sourceMapEvidenceIds": [
+              "v88"
+            ]
+          },
+          {
+            "id": "r7",
+            "kind": "script",
+            "url": "http://127.0.0.1:35063/modules/start.js",
+            "acquisition": "refetch",
+            "parseStatus": "parsed",
+            "acquiredAt": "2026-12-03T14:31:24.535Z",
+            "byteLength": 143,
+            "sha256": "e03bc6f6024ff96095b0471bbf7b2a4de0727f81deca6932ae738e5aba6bbfb1",
+            "requestUrl": "http://127.0.0.1:35063/modules/start.js",
+            "textEncoding": "utf-8",
+            "encodingSource": "http-content-type"
+          },
+          {
+            "id": "r9",
+            "kind": "script",
+            "url": "http://127.0.0.1:35063/modules/leaf.js",
+            "acquisition": "refetch",
+            "parseStatus": "parsed",
+            "acquiredAt": "2026-12-03T14:31:24.583Z",
+            "byteLength": 38,
+            "sha256": "4916c3f35f28fa6ff2dfa8e3e00a54282e6dcd0b9e123728f370fb0975d2fa82",
+            "requestUrl": "http://127.0.0.1:35063/modules/leaf.js",
+            "textEncoding": "utf-8",
+            "encodingSource": "http-content-type"
+          },
+          {
+            "id": "r17",
+            "kind": "inline",
+            "url": null,
+            "acquisition": "live-dom",
+            "parseStatus": "parsed",
+            "acquiredAt": "2026-12-03T14:31:24.499Z",
+            "byteLength": 64,
+            "sha256": null,
+            "contextPageId": "p2",
+            "locator": {
+              "selector": "html:nth-child(1) > head:nth-child(1) > script:nth-child(8)"
+            },
+            "resourceId": null,
+            "revision": 1
+          },
+          {
+            "id": "r49",
+            "kind": "other",
+            "url": "http://127.0.0.1:35063/shared.js",
+            "acquisition": "resource-timing",
+            "parseStatus": "unread",
+            "acquiredAt": null,
+            "byteLength": null,
+            "sha256": null
+          },
+          {
+            "id": "r87",
+            "kind": "other",
+            "url": "http://127.0.0.1:35063/patterns.js.map",
+            "acquisition": "source-map-reference",
+            "parseStatus": "unread",
+            "acquiredAt": null,
+            "byteLength": null,
+            "sha256": null,
+            "requestUrl": "http://127.0.0.1:35063/patterns.js.map"
+          },
+          {
+            "id": "r91",
+            "kind": "other",
+            "url": "http://127.0.0.1:35063/patterns.js",
+            "acquisition": "resource-timing",
+            "parseStatus": "unread",
+            "acquiredAt": null,
+            "byteLength": null,
+            "sha256": null
+          },
+          {
+            "id": "r99",
+            "kind": "other",
+            "url": "http://127.0.0.1:35063/modules/start.js",
+            "acquisition": "resource-timing",
+            "parseStatus": "unread",
+            "acquiredAt": null,
+            "byteLength": null,
+            "sha256": null
+          },
+          {
+            "id": "r104",
+            "kind": "html",
+            "url": "http://127.0.0.1:35063/b/",
+            "acquisition": "refetch",
+            "parseStatus": "parsed",
+            "acquiredAt": "2026-12-03T14:31:24.544Z",
+            "byteLength": 501,
+            "sha256": "ed83ecf0629dc4ecdda2b2652a1e723c8b61af490c61e889477ae78f50e936b0",
+            "textEncoding": "utf-8",
+            "encodingSource": "http-content-type"
+          },
+          {
+            "id": "r107",
+            "kind": "inline",
+            "url": null,
+            "acquisition": "static-html",
+            "parseStatus": "parsed",
+            "acquiredAt": "2026-12-03T14:31:24.548Z",
+            "byteLength": 66,
+            "sha256": null,
+            "contextPageId": "p20",
+            "locator": {
+              "line": 6,
+              "column": 2,
+              "offset": 147
+            },
+            "resourceId": "r104",
+            "revision": 1
+          },
+          {
+            "id": "r120",
+            "kind": "other",
+            "url": "http://127.0.0.1:35063/b/",
+            "acquisition": "resource-timing",
+            "parseStatus": "unread",
+            "acquiredAt": null,
+            "byteLength": null,
+            "sha256": null
+          },
+          {
+            "id": "r123",
+            "kind": "html",
+            "url": "http://127.0.0.1:35063/base-case/",
+            "acquisition": "refetch",
+            "parseStatus": "parsed",
+            "acquiredAt": "2026-12-03T14:31:24.553Z",
+            "byteLength": 246,
+            "sha256": "eeb9b79aa85fa0fd2e3e820c7d962bd67e6f29633caa22bcf4f1d528a8c0e6e0",
+            "textEncoding": "utf-8",
+            "encodingSource": "http-content-type"
+          },
+          {
+            "id": "r124",
+            "kind": "inline",
+            "url": null,
+            "acquisition": "static-html",
+            "parseStatus": "parsed",
+            "acquiredAt": "2026-12-03T14:31:24.554Z",
+            "byteLength": 56,
+            "sha256": null,
+            "contextPageId": "p23",
+            "locator": {
+              "line": 1,
+              "column": 151,
+              "offset": 151
+            },
+            "resourceId": "r123",
+            "revision": 1
+          },
+          {
+            "id": "r130",
+            "kind": "other",
+            "url": "http://127.0.0.1:35063/base-case/",
+            "acquisition": "resource-timing",
+            "parseStatus": "unread",
+            "acquiredAt": null,
+            "byteLength": null,
+            "sha256": null
+          },
+          {
+            "id": "r135",
+            "kind": "other",
+            "url": "http://127.0.0.1:35063/go-out/",
+            "acquisition": "resource-timing",
+            "parseStatus": "unread",
+            "acquiredAt": null,
+            "byteLength": null,
+            "sha256": null
+          },
+          {
+            "id": "r143",
+            "kind": "other",
+            "url": "http://127.0.0.1:35063/a/items.json?tag=B&tag=A&q=%2F",
+            "acquisition": "resource-timing",
+            "parseStatus": "unread",
+            "acquiredAt": null,
+            "byteLength": null,
+            "sha256": null
+          },
+          {
+            "id": "r149",
+            "kind": "other",
+            "url": "http://127.0.0.1:35063/modules/leaf.js",
+            "acquisition": "resource-timing",
+            "parseStatus": "unread",
+            "acquiredAt": null,
+            "byteLength": null,
+            "sha256": null
+          }
+        ],
+        "endpoints": [
+          {
+            "id": "u36",
+            "raw": "form-target",
+            "resolution": "resolved",
+            "resolvedUrl": "http://127.0.0.1:35063/a/form-target",
+            "requestUrl": "http://127.0.0.1:35063/a/form-target",
+            "template": null,
+            "reason": null,
+            "contextPageId": "p2",
+            "baseUrl": "http://127.0.0.1:35063/a/",
+            "rule": "form-action",
+            "referenceKind": "endpoint",
+            "scope": "in"
+          },
+          {
+            "id": "u39",
+            "raw": "only-inline.json",
+            "resolution": "resolved",
+            "resolvedUrl": "http://127.0.0.1:35063/a/only-inline.json",
+            "requestUrl": "http://127.0.0.1:35063/a/only-inline.json",
+            "template": null,
+            "reason": null,
+            "contextPageId": "p2",
+            "baseUrl": "http://127.0.0.1:35063/a/",
+            "rule": "fetch",
+            "referenceKind": "endpoint",
+            "scope": "in"
+          },
+          {
+            "id": "u45",
+            "raw": "../shared.js",
+            "resolution": "resolved",
+            "resolvedUrl": "http://127.0.0.1:35063/shared.js",
+            "requestUrl": "http://127.0.0.1:35063/shared.js",
+            "template": null,
+            "reason": null,
+            "contextPageId": "p2",
+            "baseUrl": "http://127.0.0.1:35063/a/",
+            "rule": "window-request-base",
+            "referenceKind": "endpoint",
+            "scope": "in"
+          },
+          {
+            "id": "u52",
+            "raw": "items.json?tag=B&tag=A&q=%2F",
+            "resolution": "resolved",
+            "resolvedUrl": "http://127.0.0.1:35063/a/items.json?tag=B&tag=A&q=%2F",
+            "requestUrl": "http://127.0.0.1:35063/a/items.json?tag=B&tag=A&q=%2F",
+            "template": null,
+            "reason": null,
+            "contextPageId": "p2",
+            "baseUrl": "http://127.0.0.1:35063/a/",
+            "rule": "fetch",
+            "referenceKind": "endpoint",
+            "scope": "in"
+          },
+          {
+            "id": "u59",
+            "raw": "twice.json",
+            "resolution": "resolved",
+            "resolvedUrl": "http://127.0.0.1:35063/a/twice.json",
+            "requestUrl": "http://127.0.0.1:35063/a/twice.json",
+            "template": null,
+            "reason": null,
+            "contextPageId": "p2",
+            "baseUrl": "http://127.0.0.1:35063/a/",
+            "rule": "fetch",
+            "referenceKind": "endpoint",
+            "scope": "in"
+          },
+          {
+            "id": "u63",
+            "raw": "/concrete?key=B&key=A&q=%2F",
+            "resolution": "resolved",
+            "resolvedUrl": "http://127.0.0.1:35063/concrete?key=B&key=A&q=%2F",
+            "requestUrl": "http://127.0.0.1:35063/concrete?key=B&key=A&q=%2F",
+            "template": null,
+            "reason": null,
+            "contextPageId": "p2",
+            "baseUrl": "http://127.0.0.1:35063/a/",
+            "rule": "fetch",
+            "referenceKind": "endpoint",
+            "scope": "in"
+          },
+          {
+            "id": "u66",
+            "raw": "/concrete?key=A&key=B&q=%2F",
+            "resolution": "resolved",
+            "resolvedUrl": "http://127.0.0.1:35063/concrete?key=A&key=B&q=%2F",
+            "requestUrl": "http://127.0.0.1:35063/concrete?key=A&key=B&q=%2F",
+            "template": null,
+            "reason": null,
+            "contextPageId": "p2",
+            "baseUrl": "http://127.0.0.1:35063/a/",
+            "rule": "fetch",
+            "referenceKind": "endpoint",
+            "scope": "in"
+          },
+          {
+            "id": "u69",
+            "raw": "/concrete?key=B&key=A&q=%2f",
+            "resolution": "resolved",
+            "resolvedUrl": "http://127.0.0.1:35063/concrete?key=B&key=A&q=%2f",
+            "requestUrl": "http://127.0.0.1:35063/concrete?key=B&key=A&q=%2f",
+            "template": null,
+            "reason": null,
+            "contextPageId": "p2",
+            "baseUrl": "http://127.0.0.1:35063/a/",
+            "rule": "fetch",
+            "referenceKind": "endpoint",
+            "scope": "in"
+          },
+          {
+            "id": "u72",
+            "raw": "/unique-segment",
+            "resolution": "resolved",
+            "resolvedUrl": "http://127.0.0.1:35063/unique-segment",
+            "requestUrl": "http://127.0.0.1:35063/unique-segment",
+            "template": null,
+            "reason": null,
+            "contextPageId": "p2",
+            "baseUrl": "http://127.0.0.1:35063/a/",
+            "rule": "fetch",
+            "referenceKind": "endpoint",
+            "scope": "in"
+          },
+          {
+            "id": "u75",
+            "raw": "/unique-segment/",
+            "resolution": "resolved",
+            "resolvedUrl": "http://127.0.0.1:35063/unique-segment/",
+            "requestUrl": "http://127.0.0.1:35063/unique-segment/",
+            "template": null,
+            "reason": null,
+            "contextPageId": "p2",
+            "baseUrl": "http://127.0.0.1:35063/a/",
+            "rule": "fetch",
+            "referenceKind": "endpoint",
+            "scope": "in"
+          },
+          {
+            "id": "u78",
+            "raw": "\"pending/\" + sku",
+            "resolution": "unresolved",
+            "resolvedUrl": null,
+            "requestUrl": null,
+            "template": "\"pending/\" + sku",
+            "reason": "dynamic-expression",
+            "contextPageId": "p2",
+            "baseUrl": "http://127.0.0.1:35063/a/",
+            "rule": "fetch",
+            "referenceKind": "endpoint",
+            "scope": "unknown"
+          },
+          {
+            "id": "u81",
+            "raw": "entries?lang=ko",
+            "resolution": "resolved",
+            "resolvedUrl": "http://127.0.0.1:35063/catalog/entries?lang=ko",
+            "requestUrl": "http://127.0.0.1:35063/catalog/entries?lang=ko",
+            "template": null,
+            "reason": null,
+            "contextPageId": "p2",
+            "baseUrl": "http://127.0.0.1:35063/catalog/",
+            "rule": "axios-request",
+            "referenceKind": "endpoint",
+            "scope": "in"
+          },
+          {
+            "id": "u84",
+            "raw": "/catalog/",
+            "resolution": "resolved",
+            "resolvedUrl": "http://127.0.0.1:35063/catalog/",
+            "requestUrl": "http://127.0.0.1:35063/catalog/",
+            "template": null,
+            "reason": null,
+            "contextPageId": "p2",
+            "baseUrl": "http://127.0.0.1:35063/a/",
+            "rule": "url-string",
+            "referenceKind": "endpoint",
+            "scope": "in"
+          },
+          {
+            "id": "u96",
+            "raw": "module-window.json",
+            "resolution": "resolved",
+            "resolvedUrl": "http://127.0.0.1:35063/a/module-window.json",
+            "requestUrl": "http://127.0.0.1:35063/a/module-window.json",
+            "template": null,
+            "reason": null,
+            "contextPageId": "p2",
+            "baseUrl": "http://127.0.0.1:35063/a/",
+            "rule": "fetch",
+            "referenceKind": "endpoint",
+            "scope": "in"
+          },
+          {
+            "id": "u115",
+            "raw": "/markers/parsed-code",
+            "resolution": "resolved",
+            "resolvedUrl": "http://127.0.0.1:35063/markers/parsed-code",
+            "requestUrl": "http://127.0.0.1:35063/markers/parsed-code",
+            "template": null,
+            "reason": null,
+            "contextPageId": "p20",
+            "baseUrl": "http://127.0.0.1:35063/b/",
+            "rule": "fetch",
+            "referenceKind": "endpoint",
+            "scope": "in"
+          },
+          {
+            "id": "u127",
+            "raw": "base-proof.json",
+            "resolution": "resolved",
+            "resolvedUrl": "http://127.0.0.1:35063/changed/base/base-proof.json",
+            "requestUrl": "http://127.0.0.1:35063/changed/base/base-proof.json",
+            "template": null,
+            "reason": null,
+            "contextPageId": "p23",
+            "baseUrl": "http://127.0.0.1:35063/changed/base/",
+            "rule": "fetch",
+            "referenceKind": "endpoint",
+            "scope": "in"
+          },
+          {
+            "id": "u146",
+            "raw": "items.json?tag=B&tag=A&q=%2F",
+            "resolution": "resolved",
+            "resolvedUrl": "http://127.0.0.1:35063/b/items.json?tag=B&tag=A&q=%2F",
+            "requestUrl": "http://127.0.0.1:35063/b/items.json?tag=B&tag=A&q=%2F",
+            "template": null,
+            "reason": null,
+            "contextPageId": "p20",
+            "baseUrl": "http://127.0.0.1:35063/b/",
+            "rule": "fetch",
+            "referenceKind": "endpoint",
+            "scope": "in"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "v4",
+            "resourceId": "r3",
+            "raw": "http://127.0.0.1:35063/shared.js",
+            "locator": null,
+            "snippet": null,
+            "confidence": "high",
+            "kind": "timing",
+            "actor": "unknown",
+            "contextPageId": "p2",
+            "rule": "resource-timing-entry",
+            "status": 200,
+            "initiatorType": "script",
+            "nextHopProtocol": "http/1.1",
+            "startTime": 6.4000000059604645
+          },
+          {
+            "id": "v6",
+            "resourceId": "r5",
+            "raw": "http://127.0.0.1:35063/patterns.js",
+            "locator": null,
+            "snippet": null,
+            "confidence": "high",
+            "kind": "timing",
+            "actor": "unknown",
+            "contextPageId": "p2",
+            "rule": "resource-timing-entry",
+            "status": 200,
+            "initiatorType": "script",
+            "nextHopProtocol": "http/1.1",
+            "startTime": 6.5
+          },
+          {
+            "id": "v8",
+            "resourceId": "r7",
+            "raw": "http://127.0.0.1:35063/modules/start.js",
+            "locator": null,
+            "snippet": null,
+            "confidence": "high",
+            "kind": "timing",
+            "actor": "unknown",
+            "contextPageId": "p2",
+            "rule": "resource-timing-entry",
+            "status": 200,
+            "initiatorType": "script",
+            "nextHopProtocol": "http/1.1",
+            "startTime": 6.699999988079071
+          },
+          {
+            "id": "v10",
+            "resourceId": "r9",
+            "raw": "http://127.0.0.1:35063/modules/leaf.js",
+            "locator": null,
+            "snippet": null,
+            "confidence": "high",
+            "kind": "timing",
+            "actor": "unknown",
+            "contextPageId": "p2",
+            "rule": "resource-timing-entry",
+            "status": 200,
+            "initiatorType": "script",
+            "nextHopProtocol": "http/1.1",
+            "startTime": 22.099999994039536
+          },
+          {
+            "id": "v11",
+            "resourceId": null,
+            "raw": "../shared.js",
+            "locator": {
+              "selector": "html:nth-child(1) > head:nth-child(1) > script:nth-child(5)"
+            },
+            "snippet": "../shared.js",
+            "confidence": "high",
+            "kind": "dom",
+            "actor": "unknown",
+            "contextPageId": "p2",
+            "rule": "script-src",
+            "attribute": "src",
+            "propertyUrl": "http://127.0.0.1:35063/shared.js",
+            "snippetKind": "dom-attribute-value"
+          },
+          {
+            "id": "v13",
+            "resourceId": null,
+            "raw": "../patterns.js",
+            "locator": {
+              "selector": "html:nth-child(1) > head:nth-child(1) > script:nth-child(6)"
+            },
+            "snippet": "../patterns.js",
+            "confidence": "high",
+            "kind": "dom",
+            "actor": "unknown",
+            "contextPageId": "p2",
+            "rule": "script-src",
+            "attribute": "src",
+            "propertyUrl": "http://127.0.0.1:35063/patterns.js",
+            "snippetKind": "dom-attribute-value"
+          },
+          {
+            "id": "v15",
+            "resourceId": null,
+            "raw": "../modules/start.js",
+            "locator": {
+              "selector": "html:nth-child(1) > head:nth-child(1) > script:nth-child(7)"
+            },
+            "snippet": "../modules/start.js",
+            "confidence": "high",
+            "kind": "dom",
+            "actor": "unknown",
+            "contextPageId": "p2",
+            "rule": "script-src",
+            "attribute": "src",
+            "propertyUrl": "http://127.0.0.1:35063/modules/start.js",
+            "snippetKind": "dom-attribute-value"
+          },
+          {
+            "id": "v18",
+            "resourceId": null,
+            "raw": null,
+            "locator": {
+              "selector": "html:nth-child(1) > head:nth-child(1) > script:nth-child(8)"
+            },
+            "snippet": null,
+            "confidence": "high",
+            "kind": "dom",
+            "actor": "unknown",
+            "contextPageId": "p2",
+            "rule": "inline-script"
+          },
+          {
+            "id": "v21",
+            "resourceId": null,
+            "raw": "../b/",
+            "locator": {
+              "selector": "a#to-b",
+              "domPath": "html:nth-child(1) > body:nth-child(2) > nav:nth-child(2) > a:nth-child(1)"
+            },
+            "snippet": "../b/",
+            "confidence": "high",
+            "kind": "dom",
+            "actor": "unknown",
+            "contextPageId": "p2",
+            "rule": "a-href",
+            "attribute": "href",
+            "propertyUrl": "http://127.0.0.1:35063/b/",
+            "snippetKind": "dom-attribute-value"
+          },
+          {
+            "id": "v24",
+            "resourceId": null,
+            "raw": "../base-case/",
+            "locator": {
+              "selector": "html:nth-child(1) > body:nth-child(2) > nav:nth-child(2) > a:nth-child(2)"
+            },
+            "snippet": "../base-case/",
+            "confidence": "high",
+            "kind": "dom",
+            "actor": "unknown",
+            "contextPageId": "p2",
+            "rule": "a-href",
+            "attribute": "href",
+            "propertyUrl": "http://127.0.0.1:35063/base-case/",
+            "snippetKind": "dom-attribute-value"
+          },
+          {
+            "id": "v27",
+            "resourceId": null,
+            "raw": "../go-out/",
+            "locator": {
+              "selector": "html:nth-child(1) > body:nth-child(2) > nav:nth-child(2) > a:nth-child(3)"
+            },
+            "snippet": "../go-out/",
+            "confidence": "high",
+            "kind": "dom",
+            "actor": "unknown",
+            "contextPageId": "p2",
+            "rule": "a-href",
+            "attribute": "href",
+            "propertyUrl": "http://127.0.0.1:35063/go-out/",
+            "snippetKind": "dom-attribute-value"
+          },
+          {
+            "id": "v31",
+            "resourceId": null,
+            "raw": "http://127.0.0.1:41645/outside/",
+            "locator": {
+              "selector": "html:nth-child(1) > body:nth-child(2) > nav:nth-child(2) > a:nth-child(4)"
+            },
+            "snippet": "http://127.0.0.1:41645/outside/",
+            "confidence": "high",
+            "kind": "dom",
+            "actor": "unknown",
+            "contextPageId": "p2",
+            "rule": "a-href",
+            "attribute": "href",
+            "propertyUrl": "http://127.0.0.1:41645/outside/",
+            "snippetKind": "dom-attribute-value"
+          },
+          {
+            "id": "v34",
+            "resourceId": null,
+            "raw": "#overview",
+            "locator": {
+              "selector": "a#fragment",
+              "domPath": "html:nth-child(1) > body:nth-child(2) > nav:nth-child(2) > a:nth-child(5)"
+            },
+            "snippet": "#overview",
+            "confidence": "high",
+            "kind": "dom",
+            "actor": "unknown",
+            "contextPageId": "p2",
+            "rule": "a-href",
+            "attribute": "href",
+            "propertyUrl": "http://127.0.0.1:35063/a/#overview",
+            "snippetKind": "dom-attribute-value"
+          },
+          {
+            "id": "v37",
+            "resourceId": null,
+            "raw": "form-target",
+            "locator": {
+              "selector": "form#review-form",
+              "domPath": "html:nth-child(1) > body:nth-child(2) > form:nth-child(3)"
+            },
+            "snippet": "form-target",
+            "confidence": "high",
+            "kind": "dom",
+            "actor": "unknown",
+            "contextPageId": "p2",
+            "rule": "form-action",
+            "attribute": "action",
+            "propertyUrl": "http://127.0.0.1:35063/a/form-target",
+            "snippetKind": "dom-attribute-value",
+            "method": "POST",
+            "fieldNames": [
+              "topic"
+            ],
+            "serverRequired": null
+          },
+          {
+            "id": "v40",
+            "resourceId": "r17",
+            "raw": "only-inline.json",
+            "locator": {
+              "line": 1,
+              "column": 42,
+              "offset": 42
+            },
+            "snippet": "\"only-inline.json\"",
+            "confidence": "high",
+            "kind": "syntax",
+            "actor": "unknown",
+            "contextPageId": "p2",
+            "rule": "fetch",
+            "method": "GET"
+          },
+          {
+            "id": "v42",
+            "resourceId": null,
+            "raw": "http://127.0.0.1:35063/shared.js",
+            "locator": null,
+            "snippet": null,
+            "confidence": "high",
+            "kind": "collector",
+            "actor": "collector",
+            "phase": "attempt",
+            "method": "GET",
+            "contextPageId": "p2",
+            "rule": "bounded-script-read",
+            "observedAt": "2026-12-03T14:31:24.504Z"
+          },
+          {
+            "id": "v46",
+            "resourceId": null,
+            "raw": "../shared.js",
+            "locator": null,
+            "snippet": null,
+            "confidence": "high",
+            "kind": "runtime",
+            "actor": "application",
+            "contextPageId": "p2",
+            "rule": "fetch-attempt",
+            "phase": "attempt",
+            "status": null,
+            "method": "GET",
+            "observedAt": "2026-12-03T14:31:24.509Z",
+            "observationId": "call-44",
+            "callerReason": "script-not-observed"
+          },
+          {
+            "id": "v48",
+            "resourceId": null,
+            "raw": "../shared.js",
+            "locator": null,
+            "snippet": null,
+            "confidence": "high",
+            "kind": "runtime",
+            "actor": "application",
+            "contextPageId": "p2",
+            "rule": "fetch-response",
+            "phase": "response",
+            "status": 200,
+            "method": "GET",
+            "observedAt": "2026-12-03T14:31:24.513Z",
+            "observationId": "call-44",
+            "callerReason": "script-not-observed"
+          },
+          {
+            "id": "v50",
+            "resourceId": "r49",
+            "raw": "http://127.0.0.1:35063/shared.js",
+            "locator": null,
+            "snippet": null,
+            "confidence": "high",
+            "kind": "timing",
+            "actor": "unknown",
+            "contextPageId": "p2",
+            "rule": "resource-timing-entry",
+            "status": 200,
+            "initiatorType": "fetch",
+            "nextHopProtocol": "http/1.1",
+            "startTime": 566.6999999880791
+          },
+          {
+            "id": "v51",
+            "resourceId": null,
+            "raw": "http://127.0.0.1:35063/shared.js",
+            "locator": null,
+            "snippet": null,
+            "confidence": "high",
+            "kind": "collector",
+            "actor": "collector",
+            "phase": "response",
+            "method": "GET",
+            "contextPageId": "p2",
+            "rule": "bounded-script-read",
+            "observedAt": "2026-12-03T14:31:24.517Z",
+            "status": 200
+          },
+          {
+            "id": "v53",
+            "resourceId": "r3",
+            "raw": "items.json?tag=B&tag=A&q=%2F",
+            "locator": {
+              "line": 6,
+              "column": 33,
+              "offset": 193
+            },
+            "snippet": "\"items.json?tag=B&tag=A&q=%2F\"",
+            "confidence": "high",
+            "kind": "syntax",
+            "actor": "unknown",
+            "contextPageId": "p2",
+            "rule": "fetch",
+            "method": "GET",
+            "queryNames": [
+              "tag",
+              "tag",
+              "q"
+            ]
+          },
+          {
+            "id": "v55",
+            "resourceId": null,
+            "raw": "http://127.0.0.1:35063/patterns.js",
+            "locator": null,
+            "snippet": null,
+            "confidence": "high",
+            "kind": "collector",
+            "actor": "collector",
+            "phase": "attempt",
+            "method": "GET",
+            "contextPageId": "p2",
+            "rule": "bounded-script-read",
+            "observedAt": "2026-12-03T14:31:24.521Z"
+          },
+          {
+            "id": "v57",
+            "resourceId": "r49",
+            "raw": "http://127.0.0.1:35063/shared.js",
+            "locator": null,
+            "snippet": null,
+            "confidence": "high",
+            "kind": "timing",
+            "actor": "unknown",
+            "contextPageId": "p2",
+            "rule": "resource-timing-entry",
+            "status": null,
+            "initiatorType": "fetch",
+            "nextHopProtocol": "http/1.1",
+            "startTime": 562.5
+          },
+          {
+            "id": "v58",
+            "resourceId": null,
+            "raw": "http://127.0.0.1:35063/patterns.js",
+            "locator": null,
+            "snippet": null,
+            "confidence": "high",
+            "kind": "collector",
+            "actor": "collector",
+            "phase": "response",
+            "method": "GET",
+            "contextPageId": "p2",
+            "rule": "bounded-script-read",
+            "observedAt": "2026-12-03T14:31:24.528Z",
+            "status": 200
+          },
+          {
+            "id": "v60",
+            "resourceId": "r5",
+            "raw": "twice.json",
+            "locator": {
+              "line": 2,
+              "column": 8,
+              "offset": 41
+            },
+            "snippet": "\"twice.json\"",
+            "confidence": "high",
+            "kind": "syntax",
+            "actor": "unknown",
+            "contextPageId": "p2",
+            "rule": "fetch",
+            "method": "GET"
+          },
+          {
+            "id": "v62",
+            "resourceId": "r5",
+            "raw": "twice.json",
+            "locator": {
+              "line": 3,
+              "column": 8,
+              "offset": 64
+            },
+            "snippet": "\"twice.json\"",
+            "confidence": "high",
+            "kind": "syntax",
+            "actor": "unknown",
+            "contextPageId": "p2",
+            "rule": "fetch",
+            "method": "GET"
+          },
+          {
+            "id": "v64",
+            "resourceId": "r5",
+            "raw": "/concrete?key=B&key=A&q=%2F",
+            "locator": {
+              "line": 7,
+              "column": 8,
+              "offset": 122
+            },
+            "snippet": "\"/concrete?key=B&key=A&q=%2F\"",
+            "confidence": "high",
+            "kind": "syntax",
+            "actor": "unknown",
+            "contextPageId": "p2",
+            "rule": "fetch",
+            "method": "GET",
+            "queryNames": [
+              "key",
+              "key",
+              "q"
+            ]
+          },
+          {
+            "id": "v67",
+            "resourceId": "r5",
+            "raw": "/concrete?key=A&key=B&q=%2F",
+            "locator": {
+              "line": 8,
+              "column": 8,
+              "offset": 162
+            },
+            "snippet": "\"/concrete?key=A&key=B&q=%2F\"",
+            "confidence": "high",
+            "kind": "syntax",
+            "actor": "unknown",
+            "contextPageId": "p2",
+            "rule": "fetch",
+            "method": "GET",
+            "queryNames": [
+              "key",
+              "key",
+              "q"
+            ]
+          },
+          {
+            "id": "v70",
+            "resourceId": "r5",
+            "raw": "/concrete?key=B&key=A&q=%2f",
+            "locator": {
+              "line": 9,
+              "column": 8,
+              "offset": 202
+            },
+            "snippet": "\"/concrete?key=B&key=A&q=%2f\"",
+            "confidence": "high",
+            "kind": "syntax",
+            "actor": "unknown",
+            "contextPageId": "p2",
+            "rule": "fetch",
+            "method": "GET",
+            "queryNames": [
+              "key",
+              "key",
+              "q"
+            ]
+          },
+          {
+            "id": "v73",
+            "resourceId": "r5",
+            "raw": "/unique-segment",
+            "locator": {
+              "line": 10,
+              "column": 8,
+              "offset": 242
+            },
+            "snippet": "\"/unique-segment\"",
+            "confidence": "high",
+            "kind": "syntax",
+            "actor": "unknown",
+            "contextPageId": "p2",
+            "rule": "fetch",
+            "method": "GET"
+          },
+          {
+            "id": "v76",
+            "resourceId": "r5",
+            "raw": "/unique-segment/",
+            "locator": {
+              "line": 11,
+              "column": 8,
+              "offset": 270
+            },
+            "snippet": "\"/unique-segment/\"",
+            "confidence": "high",
+            "kind": "syntax",
+            "actor": "unknown",
+            "contextPageId": "p2",
+            "rule": "fetch",
+            "method": "GET"
+          },
+          {
+            "id": "v79",
+            "resourceId": "r5",
+            "raw": "\"pending/\" + sku",
+            "locator": {
+              "line": 15,
+              "column": 15,
+              "offset": 345
+            },
+            "snippet": "\"pending/\" + sku",
+            "confidence": "high",
+            "kind": "syntax",
+            "actor": "unknown",
+            "contextPageId": "p2",
+            "rule": "fetch",
+            "method": null,
+            "methodReason": "not-explicit-in-evidence"
+          },
+          {
+            "id": "v82",
+            "resourceId": "r5",
+            "raw": "entries?lang=ko",
+            "locator": {
+              "line": 20,
+              "column": 20,
+              "offset": 473
+            },
+            "snippet": "\"entries?lang=ko\"",
+            "confidence": "high",
+            "kind": "syntax",
+            "actor": "unknown",
+            "contextPageId": "p2",
+            "rule": "axios-request",
+            "method": "GET",
+            "queryNames": [
+              "lang"
+            ]
+          },
+          {
+            "id": "v85",
+            "resourceId": "r5",
+            "raw": "/catalog/",
+            "locator": {
+              "line": 19,
+              "column": 40,
+              "offset": 438
+            },
+            "snippet": "\"/catalog/\"",
+            "confidence": "low",
+            "kind": "string",
+            "actor": "unknown",
+            "contextPageId": "p2",
+            "rule": "url-string",
+            "method": null,
+            "methodReason": "not-explicit-in-evidence"
+          },
+          {
+            "id": "v88",
+            "resourceId": "r5",
+            "raw": "patterns.js.map",
+            "locator": {
+              "line": 22,
+              "column": 0,
+              "offset": 495
+            },
+            "snippet": "//# sourceMappingURL=patterns.js.map",
+            "confidence": "high",
+            "kind": "string",
+            "actor": "unknown",
+            "contextPageId": "p2",
+            "rule": "source-map-comment",
+            "method": null,
+            "sourceMapResourceId": "r87",
+            "reason": null
+          },
+          {
+            "id": "v89",
+            "resourceId": null,
+            "raw": "http://127.0.0.1:35063/modules/start.js",
+            "locator": null,
+            "snippet": null,
+            "confidence": "high",
+            "kind": "collector",
+            "actor": "collector",
+            "phase": "attempt",
+            "method": "GET",
+            "contextPageId": "p2",
+            "rule": "bounded-script-read",
+            "observedAt": "2026-12-03T14:31:24.531Z"
+          },
+          {
+            "id": "v92",
+            "resourceId": "r91",
+            "raw": "http://127.0.0.1:35063/patterns.js",
+            "locator": null,
+            "snippet": null,
+            "confidence": "high",
+            "kind": "timing",
+            "actor": "unknown",
+            "contextPageId": "p2",
+            "rule": "resource-timing-entry",
+            "status": null,
+            "initiatorType": "fetch",
+            "nextHopProtocol": "http/1.1",
+            "startTime": 578.7999999821186
+          },
+          {
+            "id": "v93",
+            "resourceId": null,
+            "raw": "http://127.0.0.1:35063/modules/start.js",
+            "locator": null,
+            "snippet": null,
+            "confidence": "high",
+            "kind": "collector",
+            "actor": "collector",
+            "phase": "response",
+            "method": "GET",
+            "contextPageId": "p2",
+            "rule": "bounded-script-read",
+            "observedAt": "2026-12-03T14:31:24.534Z",
+            "status": 200
+          },
+          {
+            "id": "v94",
+            "resourceId": "r7",
+            "raw": "./leaf.js",
+            "locator": {
+              "line": 1,
+              "column": 20,
+              "offset": 20
+            },
+            "snippet": "\"./leaf.js\"",
+            "confidence": "high",
+            "kind": "syntax",
+            "actor": "unknown",
+            "contextPageId": "p2",
+            "rule": "module-import",
+            "method": null
+          },
+          {
+            "id": "v97",
+            "resourceId": "r7",
+            "raw": "module-window.json",
+            "locator": {
+              "line": 4,
+              "column": 15,
+              "offset": 83
+            },
+            "snippet": "\"module-window.json\"",
+            "confidence": "high",
+            "kind": "syntax",
+            "actor": "unknown",
+            "contextPageId": "p2",
+            "rule": "fetch",
+            "method": "GET"
+          },
+          {
+            "id": "v100",
+            "resourceId": "r99",
+            "raw": "http://127.0.0.1:35063/modules/start.js",
+            "locator": null,
+            "snippet": null,
+            "confidence": "high",
+            "kind": "timing",
+            "actor": "unknown",
+            "contextPageId": "p2",
+            "rule": "resource-timing-entry",
+            "status": null,
+            "initiatorType": "fetch",
+            "nextHopProtocol": "http/1.1",
+            "startTime": 588.5999999940395
+          },
+          {
+            "id": "v101",
+            "resourceId": null,
+            "raw": "http://127.0.0.1:35063/b/",
+            "locator": null,
+            "snippet": null,
+            "confidence": "high",
+            "kind": "collector",
+            "actor": "collector",
+            "phase": "attempt",
+            "method": "GET",
+            "contextPageId": "p2",
+            "rule": "bounded-document-read",
+            "observedAt": "2026-12-03T14:31:24.539Z"
+          },
+          {
+            "id": "v103",
+            "resourceId": null,
+            "raw": "http://127.0.0.1:35063/b/",
+            "locator": null,
+            "snippet": null,
+            "confidence": "high",
+            "kind": "collector",
+            "actor": "collector",
+            "phase": "response",
+            "method": "GET",
+            "contextPageId": "p2",
+            "rule": "bounded-document-read",
+            "observedAt": "2026-12-03T14:31:24.544Z",
+            "status": 200
+          },
+          {
+            "id": "v105",
+            "resourceId": "r104",
+            "raw": "../shared.js",
+            "locator": {
+              "line": 5,
+              "column": 10,
+              "offset": 110
+            },
+            "snippet": "src=\"../shared.js\"",
+            "confidence": "high",
+            "kind": "dom",
+            "actor": "unknown",
+            "contextPageId": "p20",
+            "rule": "script-src",
+            "attribute": "src",
+            "propertyUrl": null,
+            "snippetKind": "html-source"
+          },
+          {
+            "id": "v108",
+            "resourceId": "r104",
+            "raw": null,
+            "locator": {
+              "line": 6,
+              "column": 2,
+              "offset": 147
+            },
+            "snippet": null,
+            "confidence": "high",
+            "kind": "dom",
+            "actor": "unknown",
+            "contextPageId": "p20",
+            "rule": "inline-script"
+          },
+          {
+            "id": "v110",
+            "resourceId": "r104",
+            "raw": "../a/",
+            "locator": {
+              "line": 9,
+              "column": 5,
+              "offset": 251
+            },
+            "snippet": "href=\"../a/\"",
+            "confidence": "high",
+            "kind": "dom",
+            "actor": "unknown",
+            "contextPageId": "p20",
+            "rule": "a-href",
+            "attribute": "href",
+            "propertyUrl": null,
+            "snippetKind": "html-source"
+          },
+          {
+            "id": "v113",
+            "resourceId": "r104",
+            "raw": "/markers/parsed-frame",
+            "locator": {
+              "line": 11,
+              "column": 10,
+              "offset": 326
+            },
+            "snippet": "src=\"/markers/parsed-frame\"",
+            "confidence": "high",
+            "kind": "dom",
+            "actor": "unknown",
+            "contextPageId": "p20",
+            "rule": "iframe-src",
+            "attribute": "src",
+            "propertyUrl": null,
+            "snippetKind": "html-source"
+          },
+          {
+            "id": "v116",
+            "resourceId": "r107",
+            "raw": "/markers/parsed-code",
+            "locator": {
+              "line": 1,
+              "column": 42,
+              "offset": 42
+            },
+            "snippet": "\"/markers/parsed-code\"",
+            "confidence": "high",
+            "kind": "syntax",
+            "actor": "unknown",
+            "contextPageId": "p20",
+            "rule": "fetch",
+            "method": "GET"
+          },
+          {
+            "id": "v118",
+            "resourceId": null,
+            "raw": "http://127.0.0.1:35063/base-case/",
+            "locator": null,
+            "snippet": null,
+            "confidence": "high",
+            "kind": "collector",
+            "actor": "collector",
+            "phase": "attempt",
+            "method": "GET",
+            "contextPageId": "p2",
+            "rule": "bounded-document-read",
+            "observedAt": "2026-12-03T14:31:24.548Z"
+          },
+          {
+            "id": "v121",
+            "resourceId": "r120",
+            "raw": "http://127.0.0.1:35063/b/",
+            "locator": null,
+            "snippet": null,
+            "confidence": "high",
+            "kind": "timing",
+            "actor": "unknown",
+            "contextPageId": "p2",
+            "rule": "resource-timing-entry",
+            "status": null,
+            "initiatorType": "fetch",
+            "nextHopProtocol": "http/1.1",
+            "startTime": 597.4000000059605
+          },
+          {
+            "id": "v122",
+            "resourceId": null,
+            "raw": "http://127.0.0.1:35063/base-case/",
+            "locator": null,
+            "snippet": null,
+            "confidence": "high",
+            "kind": "collector",
+            "actor": "collector",
+            "phase": "response",
+            "method": "GET",
+            "contextPageId": "p2",
+            "rule": "bounded-document-read",
+            "observedAt": "2026-12-03T14:31:24.553Z",
+            "status": 200
+          },
+          {
+            "id": "v125",
+            "resourceId": "r123",
+            "raw": null,
+            "locator": {
+              "line": 1,
+              "column": 151,
+              "offset": 151
+            },
+            "snippet": null,
+            "confidence": "high",
+            "kind": "dom",
+            "actor": "unknown",
+            "contextPageId": "p23",
+            "rule": "inline-script"
+          },
+          {
+            "id": "v128",
+            "resourceId": "r124",
+            "raw": "base-proof.json",
+            "locator": {
+              "line": 1,
+              "column": 35,
+              "offset": 35
+            },
+            "snippet": "\"base-proof.json\"",
+            "confidence": "high",
+            "kind": "syntax",
+            "actor": "unknown",
+            "contextPageId": "p23",
+            "rule": "fetch",
+            "method": "GET"
+          },
+          {
+            "id": "v131",
+            "resourceId": "r130",
+            "raw": "http://127.0.0.1:35063/base-case/",
+            "locator": null,
+            "snippet": null,
+            "confidence": "high",
+            "kind": "timing",
+            "actor": "unknown",
+            "contextPageId": "p2",
+            "rule": "resource-timing-entry",
+            "status": null,
+            "initiatorType": "fetch",
+            "nextHopProtocol": "http/1.1",
+            "startTime": 606.1999999880791
+          },
+          {
+            "id": "v132",
+            "resourceId": null,
+            "raw": "http://127.0.0.1:35063/go-out/",
+            "locator": null,
+            "snippet": null,
+            "confidence": "high",
+            "kind": "collector",
+            "actor": "collector",
+            "phase": "attempt",
+            "method": "GET",
+            "contextPageId": "p2",
+            "rule": "bounded-document-read",
+            "observedAt": "2026-12-03T14:31:24.556Z"
+          },
+          {
+            "id": "v134",
+            "resourceId": null,
+            "raw": "http://127.0.0.1:35063/go-out/",
+            "locator": null,
+            "snippet": null,
+            "confidence": "high",
+            "kind": "collector",
+            "actor": "collector",
+            "phase": "failure",
+            "method": "GET",
+            "contextPageId": "p2",
+            "rule": "bounded-document-read",
+            "observedAt": "2026-12-03T14:31:24.561Z",
+            "status": null,
+            "reason": "read-failed"
+          },
+          {
+            "id": "v136",
+            "resourceId": "r135",
+            "raw": "http://127.0.0.1:35063/go-out/",
+            "locator": null,
+            "snippet": null,
+            "confidence": "high",
+            "kind": "timing",
+            "actor": "unknown",
+            "contextPageId": "p2",
+            "rule": "resource-timing-entry",
+            "status": null,
+            "initiatorType": "fetch",
+            "nextHopProtocol": null,
+            "startTime": 614.0999999940395
+          },
+          {
+            "id": "v138",
+            "resourceId": null,
+            "raw": "items.json?tag=B&tag=A&q=%2F",
+            "locator": null,
+            "snippet": null,
+            "confidence": "high",
+            "kind": "runtime",
+            "actor": "application",
+            "contextPageId": "p2",
+            "rule": "fetch-attempt",
+            "phase": "attempt",
+            "status": null,
+            "method": "GET",
+            "observedAt": "2026-12-03T14:31:24.563Z",
+            "observationId": "call-137",
+            "callerReason": "script-not-observed",
+            "queryNames": [
+              "tag",
+              "tag",
+              "q"
+            ]
+          },
+          {
+            "id": "v140",
+            "resourceId": null,
+            "raw": "items.json?tag=B&tag=A&q=%2F",
+            "locator": null,
+            "snippet": null,
+            "confidence": "high",
+            "kind": "runtime",
+            "actor": "application",
+            "contextPageId": "p2",
+            "rule": "fetch-response",
+            "phase": "response",
+            "status": 200,
+            "method": "GET",
+            "observedAt": "2026-12-03T14:31:24.577Z",
+            "observationId": "call-137",
+            "callerReason": "script-not-observed",
+            "queryNames": [
+              "tag",
+              "tag",
+              "q"
+            ]
+          },
+          {
+            "id": "v141",
+            "resourceId": null,
+            "raw": "http://127.0.0.1:35063/modules/leaf.js",
+            "locator": null,
+            "snippet": null,
+            "confidence": "high",
+            "kind": "collector",
+            "actor": "collector",
+            "phase": "attempt",
+            "method": "GET",
+            "contextPageId": "p2",
+            "rule": "bounded-script-read",
+            "observedAt": "2026-12-03T14:31:24.578Z"
+          },
+          {
+            "id": "v144",
+            "resourceId": "r143",
+            "raw": "http://127.0.0.1:35063/a/items.json?tag=B&tag=A&q=%2F",
+            "locator": null,
+            "snippet": null,
+            "confidence": "high",
+            "kind": "timing",
+            "actor": "unknown",
+            "contextPageId": "p2",
+            "rule": "resource-timing-entry",
+            "status": 200,
+            "initiatorType": "fetch",
+            "nextHopProtocol": "http/1.1",
+            "startTime": 621.4000000059605
+          },
+          {
+            "id": "v145",
+            "resourceId": null,
+            "raw": "http://127.0.0.1:35063/modules/leaf.js",
+            "locator": null,
+            "snippet": null,
+            "confidence": "high",
+            "kind": "collector",
+            "actor": "collector",
+            "phase": "response",
+            "method": "GET",
+            "contextPageId": "p2",
+            "rule": "bounded-script-read",
+            "observedAt": "2026-12-03T14:31:24.582Z",
+            "status": 200
+          },
+          {
+            "id": "v147",
+            "resourceId": "r3",
+            "raw": "items.json?tag=B&tag=A&q=%2F",
+            "locator": {
+              "line": 6,
+              "column": 33,
+              "offset": 193
+            },
+            "snippet": "\"items.json?tag=B&tag=A&q=%2F\"",
+            "confidence": "high",
+            "kind": "syntax",
+            "actor": "unknown",
+            "contextPageId": "p20",
+            "rule": "fetch",
+            "method": "GET",
+            "queryNames": [
+              "tag",
+              "tag",
+              "q"
+            ]
+          },
+          {
+            "id": "v150",
+            "resourceId": "r149",
+            "raw": "http://127.0.0.1:35063/modules/leaf.js",
+            "locator": null,
+            "snippet": null,
+            "confidence": "high",
+            "kind": "timing",
+            "actor": "unknown",
+            "contextPageId": "p2",
+            "rule": "resource-timing-entry",
+            "status": null,
+            "initiatorType": "fetch",
+            "nextHopProtocol": "http/1.1",
+            "startTime": 635.5
+          }
+        ],
+        "edges": [
+          {
+            "id": "e12",
+            "type": "references_script",
+            "fromId": "p2",
+            "toId": "r3",
+            "contextPageId": "p2",
+            "actor": "unknown",
+            "evidenceIds": [
+              "v11"
+            ]
+          },
+          {
+            "id": "e14",
+            "type": "references_script",
+            "fromId": "p2",
+            "toId": "r5",
+            "contextPageId": "p2",
+            "actor": "unknown",
+            "evidenceIds": [
+              "v13"
+            ]
+          },
+          {
+            "id": "e16",
+            "type": "references_script",
+            "fromId": "p2",
+            "toId": "r7",
+            "contextPageId": "p2",
+            "actor": "unknown",
+            "evidenceIds": [
+              "v15"
+            ]
+          },
+          {
+            "id": "e19",
+            "type": "references_script",
+            "fromId": "p2",
+            "toId": "r17",
+            "contextPageId": "p2",
+            "actor": "unknown",
+            "evidenceIds": [
+              "v18"
+            ]
+          },
+          {
+            "id": "e22",
+            "type": "links_to",
+            "fromId": "p2",
+            "toId": "p20",
+            "contextPageId": "p2",
+            "actor": "unknown",
+            "evidenceIds": [
+              "v21"
+            ]
+          },
+          {
+            "id": "e25",
+            "type": "links_to",
+            "fromId": "p2",
+            "toId": "p23",
+            "contextPageId": "p2",
+            "actor": "unknown",
+            "evidenceIds": [
+              "v24"
+            ]
+          },
+          {
+            "id": "e28",
+            "type": "links_to",
+            "fromId": "p2",
+            "toId": "p26",
+            "contextPageId": "p2",
+            "actor": "unknown",
+            "evidenceIds": [
+              "v27"
+            ]
+          },
+          {
+            "id": "e32",
+            "type": "links_to",
+            "fromId": "p2",
+            "toId": "p30",
+            "contextPageId": "p2",
+            "actor": "unknown",
+            "evidenceIds": [
+              "v31"
+            ]
+          },
+          {
+            "id": "e35",
+            "type": "has_route",
+            "fromId": "p2",
+            "toId": "p33",
+            "contextPageId": "p2",
+            "actor": "unknown",
+            "evidenceIds": [
+              "v34"
+            ]
+          },
+          {
+            "id": "e38",
+            "type": "references_endpoint",
+            "fromId": "p2",
+            "toId": "u36",
+            "contextPageId": "p2",
+            "actor": "unknown",
+            "evidenceIds": [
+              "v37"
+            ]
+          },
+          {
+            "id": "e41",
+            "type": "references_endpoint",
+            "fromId": "r17",
+            "toId": "u39",
+            "contextPageId": "p2",
+            "actor": "unknown",
+            "evidenceIds": [
+              "v40"
+            ]
+          },
+          {
+            "id": "e43",
+            "type": "collector_fetches",
+            "fromId": "p2",
+            "toId": "r3",
+            "contextPageId": "p2",
+            "actor": "collector",
+            "evidenceIds": [
+              "v42",
+              "v51"
+            ]
+          },
+          {
+            "id": "e47",
+            "type": "invokes_request",
+            "fromId": "p2",
+            "toId": "u45",
+            "contextPageId": "p2",
+            "actor": "application",
+            "evidenceIds": [
+              "v46",
+              "v48"
+            ]
+          },
+          {
+            "id": "e54",
+            "type": "references_endpoint",
+            "fromId": "r3",
+            "toId": "u52",
+            "contextPageId": "p2",
+            "actor": "unknown",
+            "evidenceIds": [
+              "v53"
+            ]
+          },
+          {
+            "id": "e56",
+            "type": "collector_fetches",
+            "fromId": "p2",
+            "toId": "r5",
+            "contextPageId": "p2",
+            "actor": "collector",
+            "evidenceIds": [
+              "v55",
+              "v58"
+            ]
+          },
+          {
+            "id": "e61",
+            "type": "references_endpoint",
+            "fromId": "r5",
+            "toId": "u59",
+            "contextPageId": "p2",
+            "actor": "unknown",
+            "evidenceIds": [
+              "v60",
+              "v62"
+            ]
+          },
+          {
+            "id": "e65",
+            "type": "references_endpoint",
+            "fromId": "r5",
+            "toId": "u63",
+            "contextPageId": "p2",
+            "actor": "unknown",
+            "evidenceIds": [
+              "v64"
+            ]
+          },
+          {
+            "id": "e68",
+            "type": "references_endpoint",
+            "fromId": "r5",
+            "toId": "u66",
+            "contextPageId": "p2",
+            "actor": "unknown",
+            "evidenceIds": [
+              "v67"
+            ]
+          },
+          {
+            "id": "e71",
+            "type": "references_endpoint",
+            "fromId": "r5",
+            "toId": "u69",
+            "contextPageId": "p2",
+            "actor": "unknown",
+            "evidenceIds": [
+              "v70"
+            ]
+          },
+          {
+            "id": "e74",
+            "type": "references_endpoint",
+            "fromId": "r5",
+            "toId": "u72",
+            "contextPageId": "p2",
+            "actor": "unknown",
+            "evidenceIds": [
+              "v73"
+            ]
+          },
+          {
+            "id": "e77",
+            "type": "references_endpoint",
+            "fromId": "r5",
+            "toId": "u75",
+            "contextPageId": "p2",
+            "actor": "unknown",
+            "evidenceIds": [
+              "v76"
+            ]
+          },
+          {
+            "id": "e80",
+            "type": "references_endpoint",
+            "fromId": "r5",
+            "toId": "u78",
+            "contextPageId": "p2",
+            "actor": "unknown",
+            "evidenceIds": [
+              "v79"
+            ]
+          },
+          {
+            "id": "e83",
+            "type": "references_endpoint",
+            "fromId": "r5",
+            "toId": "u81",
+            "contextPageId": "p2",
+            "actor": "unknown",
+            "evidenceIds": [
+              "v82"
+            ]
+          },
+          {
+            "id": "e86",
+            "type": "references_endpoint",
+            "fromId": "r5",
+            "toId": "u84",
+            "contextPageId": "p2",
+            "actor": "unknown",
+            "evidenceIds": [
+              "v85"
+            ]
+          },
+          {
+            "id": "e90",
+            "type": "collector_fetches",
+            "fromId": "p2",
+            "toId": "r7",
+            "contextPageId": "p2",
+            "actor": "collector",
+            "evidenceIds": [
+              "v89",
+              "v93"
+            ]
+          },
+          {
+            "id": "e95",
+            "type": "imports",
+            "fromId": "r7",
+            "toId": "r9",
+            "contextPageId": "p2",
+            "actor": "unknown",
+            "evidenceIds": [
+              "v94"
+            ]
+          },
+          {
+            "id": "e98",
+            "type": "references_endpoint",
+            "fromId": "r7",
+            "toId": "u96",
+            "contextPageId": "p2",
+            "actor": "unknown",
+            "evidenceIds": [
+              "v97"
+            ]
+          },
+          {
+            "id": "e102",
+            "type": "collector_fetches",
+            "fromId": "p2",
+            "toId": "p20",
+            "contextPageId": "p2",
+            "actor": "collector",
+            "evidenceIds": [
+              "v101",
+              "v103"
+            ]
+          },
+          {
+            "id": "e106",
+            "type": "references_script",
+            "fromId": "p20",
+            "toId": "r3",
+            "contextPageId": "p20",
+            "actor": "unknown",
+            "evidenceIds": [
+              "v105"
+            ]
+          },
+          {
+            "id": "e109",
+            "type": "references_script",
+            "fromId": "p20",
+            "toId": "r107",
+            "contextPageId": "p20",
+            "actor": "unknown",
+            "evidenceIds": [
+              "v108"
+            ]
+          },
+          {
+            "id": "e111",
+            "type": "links_to",
+            "fromId": "p20",
+            "toId": "p2",
+            "contextPageId": "p20",
+            "actor": "unknown",
+            "evidenceIds": [
+              "v110"
+            ]
+          },
+          {
+            "id": "e114",
+            "type": "links_to",
+            "fromId": "p20",
+            "toId": "p112",
+            "contextPageId": "p20",
+            "actor": "unknown",
+            "evidenceIds": [
+              "v113"
+            ]
+          },
+          {
+            "id": "e117",
+            "type": "references_endpoint",
+            "fromId": "r107",
+            "toId": "u115",
+            "contextPageId": "p20",
+            "actor": "unknown",
+            "evidenceIds": [
+              "v116"
+            ]
+          },
+          {
+            "id": "e119",
+            "type": "collector_fetches",
+            "fromId": "p2",
+            "toId": "p23",
+            "contextPageId": "p2",
+            "actor": "collector",
+            "evidenceIds": [
+              "v118",
+              "v122"
+            ]
+          },
+          {
+            "id": "e126",
+            "type": "references_script",
+            "fromId": "p23",
+            "toId": "r124",
+            "contextPageId": "p23",
+            "actor": "unknown",
+            "evidenceIds": [
+              "v125"
+            ]
+          },
+          {
+            "id": "e129",
+            "type": "references_endpoint",
+            "fromId": "r124",
+            "toId": "u127",
+            "contextPageId": "p23",
+            "actor": "unknown",
+            "evidenceIds": [
+              "v128"
+            ]
+          },
+          {
+            "id": "e133",
+            "type": "collector_fetches",
+            "fromId": "p2",
+            "toId": "p26",
+            "contextPageId": "p2",
+            "actor": "collector",
+            "evidenceIds": [
+              "v132",
+              "v134"
+            ]
+          },
+          {
+            "id": "e139",
+            "type": "invokes_request",
+            "fromId": "p2",
+            "toId": "u52",
+            "contextPageId": "p2",
+            "actor": "application",
+            "evidenceIds": [
+              "v138",
+              "v140"
+            ]
+          },
+          {
+            "id": "e142",
+            "type": "collector_fetches",
+            "fromId": "p2",
+            "toId": "r9",
+            "contextPageId": "p2",
+            "actor": "collector",
+            "evidenceIds": [
+              "v141",
+              "v145"
+            ]
+          },
+          {
+            "id": "e148",
+            "type": "references_endpoint",
+            "fromId": "r3",
+            "toId": "u146",
+            "contextPageId": "p20",
+            "actor": "unknown",
+            "evidenceIds": [
+              "v147"
+            ]
+          }
+        ],
+        "urls": [
+          "http://127.0.0.1:35063/a/",
+          "http://127.0.0.1:35063/shared.js",
+          "http://127.0.0.1:35063/patterns.js",
+          "http://127.0.0.1:35063/modules/start.js",
+          "http://127.0.0.1:35063/modules/leaf.js",
+          "http://127.0.0.1:35063/b/",
+          "http://127.0.0.1:35063/base-case/",
+          "http://127.0.0.1:35063/go-out/",
+          "http://127.0.0.1:41645/outside/",
+          "http://127.0.0.1:35063/a/#overview",
+          "http://127.0.0.1:35063/a/form-target",
+          "http://127.0.0.1:35063/a/only-inline.json",
+          "http://127.0.0.1:35063/a/items.json?tag=B&tag=A&q=%2F",
+          "http://127.0.0.1:35063/a/twice.json",
+          "http://127.0.0.1:35063/concrete?key=B&key=A&q=%2F",
+          "http://127.0.0.1:35063/concrete?key=A&key=B&q=%2F",
+          "http://127.0.0.1:35063/concrete?key=B&key=A&q=%2f",
+          "http://127.0.0.1:35063/unique-segment",
+          "http://127.0.0.1:35063/unique-segment/",
+          "http://127.0.0.1:35063/catalog/entries?lang=ko",
+          "http://127.0.0.1:35063/catalog/",
+          "http://127.0.0.1:35063/patterns.js.map",
+          "http://127.0.0.1:35063/a/module-window.json",
+          "http://127.0.0.1:35063/markers/parsed-frame",
+          "http://127.0.0.1:35063/markers/parsed-code",
+          "http://127.0.0.1:35063/changed/base/base-proof.json",
+          "http://127.0.0.1:35063/b/items.json?tag=B&tag=A&q=%2F"
+        ],
+        "pageMap": {
+          "pageIds": [
+            "p2",
+            "p20",
+            "p23",
+            "p26",
+            "p30",
+            "p33",
+            "p112"
+          ],
+          "edgeIds": [
+            "e22",
+            "e25",
+            "e28",
+            "e32",
+            "e35",
+            "e111",
+            "e114"
+          ]
+        },
+        "issues": [
+          {
+            "code": "outside-origin",
+            "message": "자료 읽기 범위에서 제외했다.",
+            "url": "http://127.0.0.1:41645/outside/",
+            "contextPageId": "p2"
+          },
+          {
+            "code": "read-failed",
+            "message": "자료를 읽거나 해석하지 못했다. 브라우저가 공개하지 않은 네트워크 원인은 미확정이다.",
+            "url": "http://127.0.0.1:35063/go-out/",
+            "contextPageId": "p2"
+          }
+        ],
+        "coverage": {
+          "counts": {
+            "domNodes": 45,
+            "collectorRequests": 7,
+            "responseBytesRead": 1867,
+            "bytesRetained": 1867,
+            "applicationAttempts": 2,
+            "evidenceDropped": 0,
+            "candidatesDropped": 0,
+            "inlineBytes": 186,
+            "sites": 2,
+            "pages": 7,
+            "resources": 18,
+            "endpoints": 17,
+            "edges": 40,
+            "evidence": 64,
+            "issues": 2
+          },
+          "limitations": [
+            "Resource Timing은 공개된 버퍼의 기록이다. initiatorType은 호출 파일이나 actor를 식별하지 않는다.",
+            "설치 전 호출·저장된 원본 함수·닫힌 shadow root·접근 불가 frame·Worker 내부에서 발생한 동작은 빠질 수 있다.",
+            "호출 시도만으로 서버 도달과 성공을 알 수 없다. 페이지 문맥에서 IP·서버 필수 파라미터 여부는 미확정이다."
+          ]
+        }
+      }
+    ]
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "n-00a85393fdfec7ab2f62557335957b6ad5862529e305c13c12708bcfa181f98d",
+        "type": "script",
+        "label": "r107",
+        "identityKey": [
+          "script",
+          null,
+          "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+          "p20",
+          "r104",
+          "r107"
+        ],
+        "sourceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "r107"
+          }
+        ]
+      },
+      {
+        "id": "n-05ec29971abc94145900254c538ff592aad8d1919b4517981f1fafd39e618121",
+        "type": "site",
+        "label": "http://127.0.0.1:41645",
+        "identityKey": [
+          "site",
+          "http://127.0.0.1:41645"
+        ],
+        "sourceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "s29"
+          }
+        ]
+      },
+      {
+        "id": "n-08d23b0da41df03a79899795a6364b718bf1f52636b2220cf447d09212002a46",
+        "type": "script",
+        "label": "http://127.0.0.1:35063/patterns.js",
+        "identityKey": [
+          "script",
+          "http://127.0.0.1:35063/patterns.js"
+        ],
+        "sourceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "r5"
+          }
+        ]
+      },
+      {
+        "id": "n-17aefa9a95a6387cfc616a1ff433a58fd6537d723d20dbdc5f2fa378c5ef0f6c",
+        "type": "resource",
+        "label": "http://127.0.0.1:35063/base-case/",
+        "identityKey": [
+          "resource",
+          "http://127.0.0.1:35063/base-case/"
+        ],
+        "sourceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "r123"
+          },
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "r130"
+          }
+        ]
+      },
+      {
+        "id": "n-19ebed245f4c2420ca498cba69db43ad991444dcdf053cd74ed462753ac77af0",
+        "type": "resource",
+        "label": "http://127.0.0.1:35063/b/",
+        "identityKey": [
+          "resource",
+          "http://127.0.0.1:35063/b/"
+        ],
+        "sourceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "r104"
+          },
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "r120"
+          }
+        ]
+      },
+      {
+        "id": "n-1d828de96ba8c0e4fad6088c5e50e3bcf8b782799c1ec01947208c6b02d8df70",
+        "type": "script",
+        "label": "r17",
+        "identityKey": [
+          "script",
+          null,
+          "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+          "p2",
+          null,
+          "r17"
+        ],
+        "sourceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "r17"
+          }
+        ]
+      },
+      {
+        "id": "n-2498f5575b386899319dd99d68f928b73acd495df368f0b2127f5310c77f2bd7",
+        "type": "endpoint",
+        "label": "http://127.0.0.1:35063/a/items.json?tag=B&tag=A&q=%2F",
+        "identityKey": [
+          "endpoint",
+          "http://127.0.0.1:35063/a/items.json?tag=B&tag=A&q=%2F"
+        ],
+        "sourceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "u52"
+          }
+        ]
+      },
+      {
+        "id": "n-2554c0f46b5817faefc4841968d27e74ecb91c2e9a1d33b555081eecd7a26d48",
+        "type": "endpoint",
+        "label": "http://127.0.0.1:35063/concrete?key=B&key=A&q=%2F",
+        "identityKey": [
+          "endpoint",
+          "http://127.0.0.1:35063/concrete?key=B&key=A&q=%2F"
+        ],
+        "sourceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "u63"
+          }
+        ]
+      },
+      {
+        "id": "n-34358fcf9857f558ea49c2b9df1f4290d4260a0c5e45e0f09b29ac4abc9dc696",
+        "type": "resource",
+        "label": "http://127.0.0.1:35063/go-out/",
+        "identityKey": [
+          "resource",
+          "http://127.0.0.1:35063/go-out/"
+        ],
+        "sourceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "r135"
+          }
+        ]
+      },
+      {
+        "id": "n-37386591df363e3e10aa90148a9e3e830cf4aa85b664238149f62cd56673c077",
+        "type": "script",
+        "label": "http://127.0.0.1:35063/shared.js",
+        "identityKey": [
+          "script",
+          "http://127.0.0.1:35063/shared.js"
+        ],
+        "sourceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "r3"
+          }
+        ]
+      },
+      {
+        "id": "n-3a46e208cb88995695b663115e2ca7ca1cdf9c34409b4b611f425366287de3c4",
+        "type": "endpoint",
+        "label": "http://127.0.0.1:35063/unique-segment/",
+        "identityKey": [
+          "endpoint",
+          "http://127.0.0.1:35063/unique-segment/"
+        ],
+        "sourceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "u75"
+          }
+        ]
+      },
+      {
+        "id": "n-3ec4c78b686861356b744ea289010668c41fd90a70806523840f38f1ea22c8e7",
+        "type": "resource",
+        "label": "http://127.0.0.1:35063/modules/start.js",
+        "identityKey": [
+          "resource",
+          "http://127.0.0.1:35063/modules/start.js"
+        ],
+        "sourceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "r99"
+          }
+        ]
+      },
+      {
+        "id": "n-42ac63dde16f03f9707a93f1986c5657b33e4d74de69e56056166e54ebcb2a3a",
+        "type": "endpoint",
+        "label": "http://127.0.0.1:35063/a/form-target",
+        "identityKey": [
+          "endpoint",
+          "http://127.0.0.1:35063/a/form-target"
+        ],
+        "sourceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "u36"
+          }
+        ]
+      },
+      {
+        "id": "n-4774cd65b43196cf10a7cf77f5d871a3c6b5db84d4264b569fdda31f8ca9865e",
+        "type": "endpoint",
+        "label": "http://127.0.0.1:35063/unique-segment",
+        "identityKey": [
+          "endpoint",
+          "http://127.0.0.1:35063/unique-segment"
+        ],
+        "sourceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "u72"
+          }
+        ]
+      },
+      {
+        "id": "n-4dc07fadae051283051f302ea6835645df6e444f0b9a0efca46828c63ab001a9",
+        "type": "endpoint",
+        "label": "http://127.0.0.1:35063/catalog/entries?lang=ko",
+        "identityKey": [
+          "endpoint",
+          "http://127.0.0.1:35063/catalog/entries?lang=ko"
+        ],
+        "sourceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "u81"
+          }
+        ]
+      },
+      {
+        "id": "n-511b15ef5e5bca6f364c2a0fbba3de4e92f5c7a30d10b1787e833644fc844bbe",
+        "type": "endpoint",
+        "label": "http://127.0.0.1:35063/a/module-window.json",
+        "identityKey": [
+          "endpoint",
+          "http://127.0.0.1:35063/a/module-window.json"
+        ],
+        "sourceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "u96"
+          }
+        ]
+      },
+      {
+        "id": "n-5d7aed85a605e1b67084c5168445f753437f2491c763af8c175ed4f288cbae18",
+        "type": "endpoint",
+        "label": "http://127.0.0.1:35063/a/only-inline.json",
+        "identityKey": [
+          "endpoint",
+          "http://127.0.0.1:35063/a/only-inline.json"
+        ],
+        "sourceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "u39"
+          }
+        ]
+      },
+      {
+        "id": "n-5e25c8f8a7fb7af3545a07830d233497cf3a6e88c97a47c0fd130df2897ec063",
+        "type": "resource",
+        "label": "http://127.0.0.1:35063/shared.js",
+        "identityKey": [
+          "resource",
+          "http://127.0.0.1:35063/shared.js"
+        ],
+        "sourceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "r49"
+          }
+        ]
+      },
+      {
+        "id": "n-5fe77dba8913bb77b2263c9c62fdd8918a4e04a8046efda8c9dd37e21ef04b95",
+        "type": "page",
+        "label": "http://127.0.0.1:35063/markers/parsed-frame",
+        "identityKey": [
+          "page",
+          "http://127.0.0.1:35063/markers/parsed-frame"
+        ],
+        "sourceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "p112"
+          }
+        ]
+      },
+      {
+        "id": "n-651887deb521a71fc15531c8cc4928abd2dbe8e10555dd14aa3da120946d4de9",
+        "type": "resource",
+        "label": "http://127.0.0.1:35063/patterns.js",
+        "identityKey": [
+          "resource",
+          "http://127.0.0.1:35063/patterns.js"
+        ],
+        "sourceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "r91"
+          }
+        ]
+      },
+      {
+        "id": "n-6c470df6ca59a2bb49ba41503146b20a90333284407daaae8c412c028bdfd992",
+        "type": "page",
+        "label": "http://127.0.0.1:35063/b/",
+        "identityKey": [
+          "page",
+          "http://127.0.0.1:35063/b/"
+        ],
+        "sourceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "p20"
+          }
+        ]
+      },
+      {
+        "id": "n-78bd2e24783d87e5fbebcfd5a6de1e20bd5ad6814ddd7282e7ddf3da56dc844e",
+        "type": "endpoint",
+        "label": "http://127.0.0.1:35063/a/twice.json",
+        "identityKey": [
+          "endpoint",
+          "http://127.0.0.1:35063/a/twice.json"
+        ],
+        "sourceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "u59"
+          }
+        ]
+      },
+      {
+        "id": "n-7d7f695a962930fcd136c77376b2cd93c7ba2947ea8f39881f484d81ec1df307",
+        "type": "endpoint",
+        "label": "http://127.0.0.1:35063/changed/base/base-proof.json",
+        "identityKey": [
+          "endpoint",
+          "http://127.0.0.1:35063/changed/base/base-proof.json"
+        ],
+        "sourceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "u127"
+          }
+        ]
+      },
+      {
+        "id": "n-85bd1e68f60cabf58599196ed3e14ca456513309cefbd2fd665308323d489066",
+        "type": "endpoint",
+        "label": "http://127.0.0.1:35063/shared.js",
+        "identityKey": [
+          "endpoint",
+          "http://127.0.0.1:35063/shared.js"
+        ],
+        "sourceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "u45"
+          }
+        ]
+      },
+      {
+        "id": "n-965aaa7a4b359defc58b136c209e297fc0100579cf24d04e44171715a49bc86c",
+        "type": "endpoint",
+        "label": "http://127.0.0.1:35063/b/items.json?tag=B&tag=A&q=%2F",
+        "identityKey": [
+          "endpoint",
+          "http://127.0.0.1:35063/b/items.json?tag=B&tag=A&q=%2F"
+        ],
+        "sourceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "u146"
+          }
+        ]
+      },
+      {
+        "id": "n-98938daac9110c9a3e54d2b4ca315e064b9ef37388a41e8d87699e8f153c1fb7",
+        "type": "page",
+        "label": "http://127.0.0.1:35063/go-out/",
+        "identityKey": [
+          "page",
+          "http://127.0.0.1:35063/go-out/"
+        ],
+        "sourceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "p26"
+          }
+        ]
+      },
+      {
+        "id": "n-9b7600b60d81cf0fbc242b7fe52f367391588781ba3c9f7decedd17942f689ba",
+        "type": "site",
+        "label": "http://127.0.0.1:35063",
+        "identityKey": [
+          "site",
+          "http://127.0.0.1:35063"
+        ],
+        "sourceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "s1"
+          }
+        ]
+      },
+      {
+        "id": "n-a2699e9986ac5c305c77dac1cca1466832867ba4db2f34b87810b327b2b71587",
+        "type": "script",
+        "label": "r124",
+        "identityKey": [
+          "script",
+          null,
+          "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+          "p23",
+          "r123",
+          "r124"
+        ],
+        "sourceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "r124"
+          }
+        ]
+      },
+      {
+        "id": "n-abde3bf075f29e96f7bb4e64f742a517e4a22d59961653836fd0b31e15030816",
+        "type": "page",
+        "label": "http://127.0.0.1:35063/a/",
+        "identityKey": [
+          "page",
+          "http://127.0.0.1:35063/a/"
+        ],
+        "sourceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "p2"
+          }
+        ]
+      },
+      {
+        "id": "n-ac929f2c2bf221a45921a7202bf18521d641fb173eced8ce868bc0d4d8d68fa2",
+        "type": "page",
+        "label": "http://127.0.0.1:35063/a/#overview",
+        "identityKey": [
+          "page",
+          "http://127.0.0.1:35063/a/#overview"
+        ],
+        "sourceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "p33"
+          }
+        ]
+      },
+      {
+        "id": "n-acb6b4b58115b7c9a5edfea618b3c9c8c7299f6f427f3c16ee1d010e5bc6bd7d",
+        "type": "script",
+        "label": "http://127.0.0.1:35063/modules/start.js",
+        "identityKey": [
+          "script",
+          "http://127.0.0.1:35063/modules/start.js"
+        ],
+        "sourceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "r7"
+          }
+        ]
+      },
+      {
+        "id": "n-b1feaaa92685a49f2b6dbad4be84355cc6b1aa768b2f2509128d1989242c3826",
+        "type": "endpoint",
+        "label": "http://127.0.0.1:35063/concrete?key=B&key=A&q=%2f",
+        "identityKey": [
+          "endpoint",
+          "http://127.0.0.1:35063/concrete?key=B&key=A&q=%2f"
+        ],
+        "sourceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "u69"
+          }
+        ]
+      },
+      {
+        "id": "n-b93ca12698c542a9486580fc6464647632a0cb20460b3ad65748150810b288ce",
+        "type": "resource",
+        "label": "http://127.0.0.1:35063/modules/leaf.js",
+        "identityKey": [
+          "resource",
+          "http://127.0.0.1:35063/modules/leaf.js"
+        ],
+        "sourceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "r149"
+          }
+        ]
+      },
+      {
+        "id": "n-bc18bcea525a9b672bbbe42d48fe6cd523771449163164bcaf9025b10ca9392d",
+        "type": "script",
+        "label": "http://127.0.0.1:35063/modules/leaf.js",
+        "identityKey": [
+          "script",
+          "http://127.0.0.1:35063/modules/leaf.js"
+        ],
+        "sourceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "r9"
+          }
+        ]
+      },
+      {
+        "id": "n-bd2b9379f3cefb3590992d4df1b28a83b8807c41e994220b4f772ba1200d0558",
+        "type": "resource",
+        "label": "http://127.0.0.1:35063/a/items.json?tag=B&tag=A&q=%2F",
+        "identityKey": [
+          "resource",
+          "http://127.0.0.1:35063/a/items.json?tag=B&tag=A&q=%2F"
+        ],
+        "sourceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "r143"
+          }
+        ]
+      },
+      {
+        "id": "n-c0e6d73c488c8030c63947d0cd310b0e55f42c110c39f2af7cdfe2b423ff1a14",
+        "type": "endpoint",
+        "label": "http://127.0.0.1:35063/concrete?key=A&key=B&q=%2F",
+        "identityKey": [
+          "endpoint",
+          "http://127.0.0.1:35063/concrete?key=A&key=B&q=%2F"
+        ],
+        "sourceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "u66"
+          }
+        ]
+      },
+      {
+        "id": "n-c4de4b5f2d1c39321cb71755d7c9527b751c003baf9cf6a94adc7970ee59f709",
+        "type": "unresolved",
+        "label": "\"pending/\" + sku",
+        "identityKey": [
+          "unresolved",
+          null,
+          "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+          "p2",
+          null,
+          "u78"
+        ],
+        "sourceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "u78"
+          }
+        ]
+      },
+      {
+        "id": "n-cb696d0ad66914da87adbe1bdc15464c619d2505c25189db6ffd64956d0ab91c",
+        "type": "endpoint",
+        "label": "http://127.0.0.1:35063/markers/parsed-code",
+        "identityKey": [
+          "endpoint",
+          "http://127.0.0.1:35063/markers/parsed-code"
+        ],
+        "sourceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "u115"
+          }
+        ]
+      },
+      {
+        "id": "n-d20c69b95aed764f7bc2a322bc6e9f913ce674aea2d26b31cce3298abb4b88b6",
+        "type": "resource",
+        "label": "http://127.0.0.1:35063/patterns.js.map",
+        "identityKey": [
+          "resource",
+          "http://127.0.0.1:35063/patterns.js.map"
+        ],
+        "sourceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "r87"
+          }
+        ]
+      },
+      {
+        "id": "n-dd7c1ec6d39f2fef35267b633c10de12788f5e23846021041958530685a149aa",
+        "type": "page",
+        "label": "http://127.0.0.1:35063/base-case/",
+        "identityKey": [
+          "page",
+          "http://127.0.0.1:35063/base-case/"
+        ],
+        "sourceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "p23"
+          }
+        ]
+      },
+      {
+        "id": "n-e19c7ed6d6831339e967be88da8da8f7ecda6381244eaa8e5a379cbb668b8b4e",
+        "type": "page",
+        "label": "http://127.0.0.1:41645/outside/",
+        "identityKey": [
+          "page",
+          "http://127.0.0.1:41645/outside/"
+        ],
+        "sourceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "p30"
+          }
+        ]
+      },
+      {
+        "id": "n-e7e92c0cc07bcd5b1f3cf518edd83831b6612620f39a5e1f571dda2b91404333",
+        "type": "endpoint",
+        "label": "http://127.0.0.1:35063/catalog/",
+        "identityKey": [
+          "endpoint",
+          "http://127.0.0.1:35063/catalog/"
+        ],
+        "sourceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "u84"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "id": "e-0147921757cdb2a6a694744a7a4aeb9a29b6cf9cfdf67972be8f5481189ad256",
+        "type": "collector_fetches",
+        "sourceId": "n-abde3bf075f29e96f7bb4e64f742a517e4a22d59961653836fd0b31e15030816",
+        "targetId": "n-bc18bcea525a9b672bbbe42d48fe6cd523771449163164bcaf9025b10ca9392d",
+        "contextPageId": "n-abde3bf075f29e96f7bb4e64f742a517e4a22d59961653836fd0b31e15030816",
+        "actor": "collector",
+        "derived": false,
+        "sourceEdgeRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "e142"
+          }
+        ],
+        "evidenceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "v141"
+          },
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "v145"
+          }
+        ]
+      },
+      {
+        "id": "e-01b8e4b2f6a2f1c9796292f9d29ce45b82f5b5aa73dc9052adb20a25ea072232",
+        "type": "page_endpoint_candidate",
+        "sourceId": "n-abde3bf075f29e96f7bb4e64f742a517e4a22d59961653836fd0b31e15030816",
+        "targetId": "n-78bd2e24783d87e5fbebcfd5a6de1e20bd5ad6814ddd7282e7ddf3da56dc844e",
+        "contextPageId": "n-abde3bf075f29e96f7bb4e64f742a517e4a22d59961653836fd0b31e15030816",
+        "actor": "unknown",
+        "derived": true,
+        "basisEdgeIds": [
+          "e-12b878bcee3d2806d3c2149c85424bcdf48abc5cbc5157cefe411aa79d210345",
+          "e-c265bf1c9e1e1a4628c490cb227a00a933654823d6ca926db620693948be8d8f"
+        ],
+        "derivationRule": "page-script-endpoint/v1",
+        "sourceEdgeRefs": [],
+        "evidenceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "v13"
+          },
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "v60"
+          },
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "v62"
+          }
+        ]
+      },
+      {
+        "id": "e-02de5c048b51a786d71c04aeecdffbe788dd985ccabd1dfe43fa7811aa0b6a91",
+        "type": "page_endpoint_candidate",
+        "sourceId": "n-abde3bf075f29e96f7bb4e64f742a517e4a22d59961653836fd0b31e15030816",
+        "targetId": "n-511b15ef5e5bca6f364c2a0fbba3de4e92f5c7a30d10b1787e833644fc844bbe",
+        "contextPageId": "n-abde3bf075f29e96f7bb4e64f742a517e4a22d59961653836fd0b31e15030816",
+        "actor": "unknown",
+        "derived": true,
+        "basisEdgeIds": [
+          "e-c1d90ea4ef53ee128a122afa7e0ff6c8a474c5563bb47b0e21ec199a8eab5a42",
+          "e-f5d530b7131a1f92078b0e099b8498a77071ad81e28e4c03b399e1bedcd5de50"
+        ],
+        "derivationRule": "page-script-endpoint/v1",
+        "sourceEdgeRefs": [],
+        "evidenceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "v15"
+          },
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "v97"
+          }
+        ]
+      },
+      {
+        "id": "e-0467968e853d800e7072f08f73cc3d3f1b3974aae245bd0a4501e975c611c0f7",
+        "type": "references_endpoint",
+        "sourceId": "n-08d23b0da41df03a79899795a6364b718bf1f52636b2220cf447d09212002a46",
+        "targetId": "n-3a46e208cb88995695b663115e2ca7ca1cdf9c34409b4b611f425366287de3c4",
+        "contextPageId": "n-abde3bf075f29e96f7bb4e64f742a517e4a22d59961653836fd0b31e15030816",
+        "actor": "unknown",
+        "derived": false,
+        "sourceEdgeRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "e77"
+          }
+        ],
+        "evidenceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "v76"
+          }
+        ]
+      },
+      {
+        "id": "e-078c1748255622a785e567062a79c4782254c6ce040b6523bff937fc4df2fe43",
+        "type": "references_endpoint",
+        "sourceId": "n-a2699e9986ac5c305c77dac1cca1466832867ba4db2f34b87810b327b2b71587",
+        "targetId": "n-7d7f695a962930fcd136c77376b2cd93c7ba2947ea8f39881f484d81ec1df307",
+        "contextPageId": "n-dd7c1ec6d39f2fef35267b633c10de12788f5e23846021041958530685a149aa",
+        "actor": "unknown",
+        "derived": false,
+        "sourceEdgeRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "e129"
+          }
+        ],
+        "evidenceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "v128"
+          }
+        ]
+      },
+      {
+        "id": "e-0f636c14c5fff90f05950b8636f184ff3122ed459c6404901ce965ac329afd5c",
+        "type": "page_endpoint_candidate",
+        "sourceId": "n-abde3bf075f29e96f7bb4e64f742a517e4a22d59961653836fd0b31e15030816",
+        "targetId": "n-b1feaaa92685a49f2b6dbad4be84355cc6b1aa768b2f2509128d1989242c3826",
+        "contextPageId": "n-abde3bf075f29e96f7bb4e64f742a517e4a22d59961653836fd0b31e15030816",
+        "actor": "unknown",
+        "derived": true,
+        "basisEdgeIds": [
+          "e-c265bf1c9e1e1a4628c490cb227a00a933654823d6ca926db620693948be8d8f",
+          "e-eba033e1b91f1d55dcf8c719be21dd0ffc3621946136b598a09397c14b6156a5"
+        ],
+        "derivationRule": "page-script-endpoint/v1",
+        "sourceEdgeRefs": [],
+        "evidenceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "v13"
+          },
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "v70"
+          }
+        ]
+      },
+      {
+        "id": "e-12b878bcee3d2806d3c2149c85424bcdf48abc5cbc5157cefe411aa79d210345",
+        "type": "references_endpoint",
+        "sourceId": "n-08d23b0da41df03a79899795a6364b718bf1f52636b2220cf447d09212002a46",
+        "targetId": "n-78bd2e24783d87e5fbebcfd5a6de1e20bd5ad6814ddd7282e7ddf3da56dc844e",
+        "contextPageId": "n-abde3bf075f29e96f7bb4e64f742a517e4a22d59961653836fd0b31e15030816",
+        "actor": "unknown",
+        "derived": false,
+        "sourceEdgeRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "e61"
+          }
+        ],
+        "evidenceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "v60"
+          },
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "v62"
+          }
+        ]
+      },
+      {
+        "id": "e-13101f40927b3fa7f69adf759dcc1513b3ff2012a123a20c7e978f88bb63ec93",
+        "type": "references_endpoint",
+        "sourceId": "n-08d23b0da41df03a79899795a6364b718bf1f52636b2220cf447d09212002a46",
+        "targetId": "n-4dc07fadae051283051f302ea6835645df6e444f0b9a0efca46828c63ab001a9",
+        "contextPageId": "n-abde3bf075f29e96f7bb4e64f742a517e4a22d59961653836fd0b31e15030816",
+        "actor": "unknown",
+        "derived": false,
+        "sourceEdgeRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "e83"
+          }
+        ],
+        "evidenceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "v82"
+          }
+        ]
+      },
+      {
+        "id": "e-1afd1b3a5d84f721ef5b46fa7a86b0eb292e619c63cf1cbd2f1142f17200e38b",
+        "type": "links_to",
+        "sourceId": "n-abde3bf075f29e96f7bb4e64f742a517e4a22d59961653836fd0b31e15030816",
+        "targetId": "n-6c470df6ca59a2bb49ba41503146b20a90333284407daaae8c412c028bdfd992",
+        "contextPageId": "n-abde3bf075f29e96f7bb4e64f742a517e4a22d59961653836fd0b31e15030816",
+        "actor": "unknown",
+        "derived": false,
+        "sourceEdgeRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "e22"
+          }
+        ],
+        "evidenceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "v21"
+          }
+        ]
+      },
+      {
+        "id": "e-1ef8a1837049f7f0b15d253d9ebdcbb43d6991b6e6a3d3d5d9b2de1d8b110d1c",
+        "type": "references_endpoint",
+        "sourceId": "n-00a85393fdfec7ab2f62557335957b6ad5862529e305c13c12708bcfa181f98d",
+        "targetId": "n-cb696d0ad66914da87adbe1bdc15464c619d2505c25189db6ffd64956d0ab91c",
+        "contextPageId": "n-6c470df6ca59a2bb49ba41503146b20a90333284407daaae8c412c028bdfd992",
+        "actor": "unknown",
+        "derived": false,
+        "sourceEdgeRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "e117"
+          }
+        ],
+        "evidenceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "v116"
+          }
+        ]
+      },
+      {
+        "id": "e-2f25b267af049688f736572fd5e9300a3febd63f0b9d3f065074a7f0f6d99d12",
+        "type": "collector_fetches",
+        "sourceId": "n-abde3bf075f29e96f7bb4e64f742a517e4a22d59961653836fd0b31e15030816",
+        "targetId": "n-dd7c1ec6d39f2fef35267b633c10de12788f5e23846021041958530685a149aa",
+        "contextPageId": "n-abde3bf075f29e96f7bb4e64f742a517e4a22d59961653836fd0b31e15030816",
+        "actor": "collector",
+        "derived": false,
+        "sourceEdgeRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "e119"
+          }
+        ],
+        "evidenceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "v118"
+          },
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "v122"
+          }
+        ]
+      },
+      {
+        "id": "e-3e754a23c468c38b8a021c99953da99b13251c69e98742793f0fb6c9e344d9bc",
+        "type": "page_endpoint_candidate",
+        "sourceId": "n-abde3bf075f29e96f7bb4e64f742a517e4a22d59961653836fd0b31e15030816",
+        "targetId": "n-5d7aed85a605e1b67084c5168445f753437f2491c763af8c175ed4f288cbae18",
+        "contextPageId": "n-abde3bf075f29e96f7bb4e64f742a517e4a22d59961653836fd0b31e15030816",
+        "actor": "unknown",
+        "derived": true,
+        "basisEdgeIds": [
+          "e-57b08e9f57ebc7d3543198abd34ae0e7d99a5e63adb94e6378e3c49e480b5cf4",
+          "e-b46f3f469a15fb21940608e5cd4fa1948ba776bcdb6f54d07f8269a39929509e"
+        ],
+        "derivationRule": "page-script-endpoint/v1",
+        "sourceEdgeRefs": [],
+        "evidenceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "v18"
+          },
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "v40"
+          }
+        ]
+      },
+      {
+        "id": "e-3ec51af5d7d623eeabee4e78d0d9b37603eb8c6692f2e7e5c9e6f3590d93e4bb",
+        "type": "links_to",
+        "sourceId": "n-6c470df6ca59a2bb49ba41503146b20a90333284407daaae8c412c028bdfd992",
+        "targetId": "n-abde3bf075f29e96f7bb4e64f742a517e4a22d59961653836fd0b31e15030816",
+        "contextPageId": "n-6c470df6ca59a2bb49ba41503146b20a90333284407daaae8c412c028bdfd992",
+        "actor": "unknown",
+        "derived": false,
+        "sourceEdgeRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "e111"
+          }
+        ],
+        "evidenceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "v110"
+          }
+        ]
+      },
+      {
+        "id": "e-4225eb6790be3d7ae7d2801776fe1da288015d708e8b7efcaf9cc4a0e7ed444a",
+        "type": "references_endpoint",
+        "sourceId": "n-08d23b0da41df03a79899795a6364b718bf1f52636b2220cf447d09212002a46",
+        "targetId": "n-4774cd65b43196cf10a7cf77f5d871a3c6b5db84d4264b569fdda31f8ca9865e",
+        "contextPageId": "n-abde3bf075f29e96f7bb4e64f742a517e4a22d59961653836fd0b31e15030816",
+        "actor": "unknown",
+        "derived": false,
+        "sourceEdgeRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "e74"
+          }
+        ],
+        "evidenceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "v73"
+          }
+        ]
+      },
+      {
+        "id": "e-55667c28945c0cf10da4bfbde54edcfe8ec477b6005d5dfd56633ac6436a9944",
+        "type": "references_script",
+        "sourceId": "n-6c470df6ca59a2bb49ba41503146b20a90333284407daaae8c412c028bdfd992",
+        "targetId": "n-00a85393fdfec7ab2f62557335957b6ad5862529e305c13c12708bcfa181f98d",
+        "contextPageId": "n-6c470df6ca59a2bb49ba41503146b20a90333284407daaae8c412c028bdfd992",
+        "actor": "unknown",
+        "derived": false,
+        "sourceEdgeRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "e109"
+          }
+        ],
+        "evidenceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "v108"
+          }
+        ]
+      },
+      {
+        "id": "e-57b08e9f57ebc7d3543198abd34ae0e7d99a5e63adb94e6378e3c49e480b5cf4",
+        "type": "references_script",
+        "sourceId": "n-abde3bf075f29e96f7bb4e64f742a517e4a22d59961653836fd0b31e15030816",
+        "targetId": "n-1d828de96ba8c0e4fad6088c5e50e3bcf8b782799c1ec01947208c6b02d8df70",
+        "contextPageId": "n-abde3bf075f29e96f7bb4e64f742a517e4a22d59961653836fd0b31e15030816",
+        "actor": "unknown",
+        "derived": false,
+        "sourceEdgeRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "e19"
+          }
+        ],
+        "evidenceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "v18"
+          }
+        ]
+      },
+      {
+        "id": "e-5a3a167f925e8ba00a58052992b71bea41e9c995625dacd0bb016556987fd381",
+        "type": "page_endpoint_candidate",
+        "sourceId": "n-abde3bf075f29e96f7bb4e64f742a517e4a22d59961653836fd0b31e15030816",
+        "targetId": "n-4dc07fadae051283051f302ea6835645df6e444f0b9a0efca46828c63ab001a9",
+        "contextPageId": "n-abde3bf075f29e96f7bb4e64f742a517e4a22d59961653836fd0b31e15030816",
+        "actor": "unknown",
+        "derived": true,
+        "basisEdgeIds": [
+          "e-13101f40927b3fa7f69adf759dcc1513b3ff2012a123a20c7e978f88bb63ec93",
+          "e-c265bf1c9e1e1a4628c490cb227a00a933654823d6ca926db620693948be8d8f"
+        ],
+        "derivationRule": "page-script-endpoint/v1",
+        "sourceEdgeRefs": [],
+        "evidenceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "v13"
+          },
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "v82"
+          }
+        ]
+      },
+      {
+        "id": "e-5c4d195ffc4dc8990aa694f59894cdb80514641cf8652412546dafb9369e772d",
+        "type": "page_endpoint_candidate",
+        "sourceId": "n-abde3bf075f29e96f7bb4e64f742a517e4a22d59961653836fd0b31e15030816",
+        "targetId": "n-2554c0f46b5817faefc4841968d27e74ecb91c2e9a1d33b555081eecd7a26d48",
+        "contextPageId": "n-abde3bf075f29e96f7bb4e64f742a517e4a22d59961653836fd0b31e15030816",
+        "actor": "unknown",
+        "derived": true,
+        "basisEdgeIds": [
+          "e-c265bf1c9e1e1a4628c490cb227a00a933654823d6ca926db620693948be8d8f",
+          "e-fc9802f400c3fc3ba26cfaa4ea159166369046605974ac79bfe00d33b7e6097d"
+        ],
+        "derivationRule": "page-script-endpoint/v1",
+        "sourceEdgeRefs": [],
+        "evidenceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "v13"
+          },
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "v64"
+          }
+        ]
+      },
+      {
+        "id": "e-66afcac02dc14045a7b0a6e82f23345a58b327465c3029acad70ccc05534837e",
+        "type": "links_to",
+        "sourceId": "n-abde3bf075f29e96f7bb4e64f742a517e4a22d59961653836fd0b31e15030816",
+        "targetId": "n-dd7c1ec6d39f2fef35267b633c10de12788f5e23846021041958530685a149aa",
+        "contextPageId": "n-abde3bf075f29e96f7bb4e64f742a517e4a22d59961653836fd0b31e15030816",
+        "actor": "unknown",
+        "derived": false,
+        "sourceEdgeRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "e25"
+          }
+        ],
+        "evidenceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "v24"
+          }
+        ]
+      },
+      {
+        "id": "e-70857aef06f7da58c6260192b9352d143900cd204230e3f36cbc20e4fb097d2e",
+        "type": "invokes_request",
+        "sourceId": "n-abde3bf075f29e96f7bb4e64f742a517e4a22d59961653836fd0b31e15030816",
+        "targetId": "n-85bd1e68f60cabf58599196ed3e14ca456513309cefbd2fd665308323d489066",
+        "contextPageId": "n-abde3bf075f29e96f7bb4e64f742a517e4a22d59961653836fd0b31e15030816",
+        "actor": "application",
+        "derived": false,
+        "sourceEdgeRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "e47"
+          }
+        ],
+        "evidenceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "v46"
+          },
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "v48"
+          }
+        ]
+      },
+      {
+        "id": "e-7492112ca91ab7f58959af21066c0618457b34cf20d2b0fe28e82b7f9f9f461e",
+        "type": "references_endpoint",
+        "sourceId": "n-abde3bf075f29e96f7bb4e64f742a517e4a22d59961653836fd0b31e15030816",
+        "targetId": "n-42ac63dde16f03f9707a93f1986c5657b33e4d74de69e56056166e54ebcb2a3a",
+        "contextPageId": "n-abde3bf075f29e96f7bb4e64f742a517e4a22d59961653836fd0b31e15030816",
+        "actor": "unknown",
+        "derived": false,
+        "sourceEdgeRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "e38"
+          }
+        ],
+        "evidenceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "v37"
+          }
+        ]
+      },
+      {
+        "id": "e-7d10e4784c710e9c7c2a332a3bd0d26290035bb744ec5e684f3313b5690c1710",
+        "type": "collector_fetches",
+        "sourceId": "n-abde3bf075f29e96f7bb4e64f742a517e4a22d59961653836fd0b31e15030816",
+        "targetId": "n-98938daac9110c9a3e54d2b4ca315e064b9ef37388a41e8d87699e8f153c1fb7",
+        "contextPageId": "n-abde3bf075f29e96f7bb4e64f742a517e4a22d59961653836fd0b31e15030816",
+        "actor": "collector",
+        "derived": false,
+        "sourceEdgeRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "e133"
+          }
+        ],
+        "evidenceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "v132"
+          },
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "v134"
+          }
+        ]
+      },
+      {
+        "id": "e-875721a0ce09d9a7f425398b8a6bff7d6c2532130f708b1c0d71b42d577431c8",
+        "type": "page_endpoint_candidate",
+        "sourceId": "n-abde3bf075f29e96f7bb4e64f742a517e4a22d59961653836fd0b31e15030816",
+        "targetId": "n-4774cd65b43196cf10a7cf77f5d871a3c6b5db84d4264b569fdda31f8ca9865e",
+        "contextPageId": "n-abde3bf075f29e96f7bb4e64f742a517e4a22d59961653836fd0b31e15030816",
+        "actor": "unknown",
+        "derived": true,
+        "basisEdgeIds": [
+          "e-4225eb6790be3d7ae7d2801776fe1da288015d708e8b7efcaf9cc4a0e7ed444a",
+          "e-c265bf1c9e1e1a4628c490cb227a00a933654823d6ca926db620693948be8d8f"
+        ],
+        "derivationRule": "page-script-endpoint/v1",
+        "sourceEdgeRefs": [],
+        "evidenceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "v13"
+          },
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "v73"
+          }
+        ]
+      },
+      {
+        "id": "e-888945f9e8c9013f551e88dec838e4056f85b1711a36038e7ee9abfd05693db4",
+        "type": "references_endpoint",
+        "sourceId": "n-08d23b0da41df03a79899795a6364b718bf1f52636b2220cf447d09212002a46",
+        "targetId": "n-c0e6d73c488c8030c63947d0cd310b0e55f42c110c39f2af7cdfe2b423ff1a14",
+        "contextPageId": "n-abde3bf075f29e96f7bb4e64f742a517e4a22d59961653836fd0b31e15030816",
+        "actor": "unknown",
+        "derived": false,
+        "sourceEdgeRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "e68"
+          }
+        ],
+        "evidenceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "v67"
+          }
+        ]
+      },
+      {
+        "id": "e-90ec347bde9ed8ad46800580eef50542aea23d14b19c84c3b848ab2be9007411",
+        "type": "references_endpoint",
+        "sourceId": "n-08d23b0da41df03a79899795a6364b718bf1f52636b2220cf447d09212002a46",
+        "targetId": "n-c4de4b5f2d1c39321cb71755d7c9527b751c003baf9cf6a94adc7970ee59f709",
+        "contextPageId": "n-abde3bf075f29e96f7bb4e64f742a517e4a22d59961653836fd0b31e15030816",
+        "actor": "unknown",
+        "derived": false,
+        "sourceEdgeRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "e80"
+          }
+        ],
+        "evidenceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "v79"
+          }
+        ]
+      },
+      {
+        "id": "e-971799a7c26dfe8b4cbb0be749f017081b165922c6a20555ea5cb938641c93b4",
+        "type": "references_endpoint",
+        "sourceId": "n-08d23b0da41df03a79899795a6364b718bf1f52636b2220cf447d09212002a46",
+        "targetId": "n-e7e92c0cc07bcd5b1f3cf518edd83831b6612620f39a5e1f571dda2b91404333",
+        "contextPageId": "n-abde3bf075f29e96f7bb4e64f742a517e4a22d59961653836fd0b31e15030816",
+        "actor": "unknown",
+        "derived": false,
+        "sourceEdgeRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "e86"
+          }
+        ],
+        "evidenceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "v85"
+          }
+        ]
+      },
+      {
+        "id": "e-9b2208dbac01343f2f06f0999d58587add4dc274cfc27c9500a08ae5ab473448",
+        "type": "page_endpoint_candidate",
+        "sourceId": "n-abde3bf075f29e96f7bb4e64f742a517e4a22d59961653836fd0b31e15030816",
+        "targetId": "n-e7e92c0cc07bcd5b1f3cf518edd83831b6612620f39a5e1f571dda2b91404333",
+        "contextPageId": "n-abde3bf075f29e96f7bb4e64f742a517e4a22d59961653836fd0b31e15030816",
+        "actor": "unknown",
+        "derived": true,
+        "basisEdgeIds": [
+          "e-971799a7c26dfe8b4cbb0be749f017081b165922c6a20555ea5cb938641c93b4",
+          "e-c265bf1c9e1e1a4628c490cb227a00a933654823d6ca926db620693948be8d8f"
+        ],
+        "derivationRule": "page-script-endpoint/v1",
+        "sourceEdgeRefs": [],
+        "evidenceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "v13"
+          },
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "v85"
+          }
+        ]
+      },
+      {
+        "id": "e-a1b3336f3b595bf0379e14232464cb5d74dc40537d78158e51e0ac7dba4f28e5",
+        "type": "collector_fetches",
+        "sourceId": "n-abde3bf075f29e96f7bb4e64f742a517e4a22d59961653836fd0b31e15030816",
+        "targetId": "n-08d23b0da41df03a79899795a6364b718bf1f52636b2220cf447d09212002a46",
+        "contextPageId": "n-abde3bf075f29e96f7bb4e64f742a517e4a22d59961653836fd0b31e15030816",
+        "actor": "collector",
+        "derived": false,
+        "sourceEdgeRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "e56"
+          }
+        ],
+        "evidenceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "v55"
+          },
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "v58"
+          }
+        ]
+      },
+      {
+        "id": "e-a26178257600346a62b1e493af781120a25fbcef2214abded421150bd6ddf345",
+        "type": "links_to",
+        "sourceId": "n-abde3bf075f29e96f7bb4e64f742a517e4a22d59961653836fd0b31e15030816",
+        "targetId": "n-e19c7ed6d6831339e967be88da8da8f7ecda6381244eaa8e5a379cbb668b8b4e",
+        "contextPageId": "n-abde3bf075f29e96f7bb4e64f742a517e4a22d59961653836fd0b31e15030816",
+        "actor": "unknown",
+        "derived": false,
+        "sourceEdgeRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "e32"
+          }
+        ],
+        "evidenceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "v31"
+          }
+        ]
+      },
+      {
+        "id": "e-a67e30fb491af6520364a29456fdd6df180089ce94fd92f48f848b46b93fa88b",
+        "type": "collector_fetches",
+        "sourceId": "n-abde3bf075f29e96f7bb4e64f742a517e4a22d59961653836fd0b31e15030816",
+        "targetId": "n-37386591df363e3e10aa90148a9e3e830cf4aa85b664238149f62cd56673c077",
+        "contextPageId": "n-abde3bf075f29e96f7bb4e64f742a517e4a22d59961653836fd0b31e15030816",
+        "actor": "collector",
+        "derived": false,
+        "sourceEdgeRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "e43"
+          }
+        ],
+        "evidenceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "v42"
+          },
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "v51"
+          }
+        ]
+      },
+      {
+        "id": "e-a6e5b9165912c41e89779acf6505d9bd0ec9fb518832ab4b96d37fb32043c27b",
+        "type": "links_to",
+        "sourceId": "n-6c470df6ca59a2bb49ba41503146b20a90333284407daaae8c412c028bdfd992",
+        "targetId": "n-5fe77dba8913bb77b2263c9c62fdd8918a4e04a8046efda8c9dd37e21ef04b95",
+        "contextPageId": "n-6c470df6ca59a2bb49ba41503146b20a90333284407daaae8c412c028bdfd992",
+        "actor": "unknown",
+        "derived": false,
+        "sourceEdgeRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "e114"
+          }
+        ],
+        "evidenceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "v113"
+          }
+        ]
+      },
+      {
+        "id": "e-a944319a56b9767347468eee0ffa737423a4c3e08e3f1e3dffe121fc5b9b7df5",
+        "type": "collector_fetches",
+        "sourceId": "n-abde3bf075f29e96f7bb4e64f742a517e4a22d59961653836fd0b31e15030816",
+        "targetId": "n-acb6b4b58115b7c9a5edfea618b3c9c8c7299f6f427f3c16ee1d010e5bc6bd7d",
+        "contextPageId": "n-abde3bf075f29e96f7bb4e64f742a517e4a22d59961653836fd0b31e15030816",
+        "actor": "collector",
+        "derived": false,
+        "sourceEdgeRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "e90"
+          }
+        ],
+        "evidenceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "v89"
+          },
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "v93"
+          }
+        ]
+      },
+      {
+        "id": "e-b05b0dc19053a11f32b148afeeef195e8068ef332f31829e2de896bac94906a3",
+        "type": "page_endpoint_candidate",
+        "sourceId": "n-6c470df6ca59a2bb49ba41503146b20a90333284407daaae8c412c028bdfd992",
+        "targetId": "n-cb696d0ad66914da87adbe1bdc15464c619d2505c25189db6ffd64956d0ab91c",
+        "contextPageId": "n-6c470df6ca59a2bb49ba41503146b20a90333284407daaae8c412c028bdfd992",
+        "actor": "unknown",
+        "derived": true,
+        "basisEdgeIds": [
+          "e-1ef8a1837049f7f0b15d253d9ebdcbb43d6991b6e6a3d3d5d9b2de1d8b110d1c",
+          "e-55667c28945c0cf10da4bfbde54edcfe8ec477b6005d5dfd56633ac6436a9944"
+        ],
+        "derivationRule": "page-script-endpoint/v1",
+        "sourceEdgeRefs": [],
+        "evidenceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "v108"
+          },
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "v116"
+          }
+        ]
+      },
+      {
+        "id": "e-b46f3f469a15fb21940608e5cd4fa1948ba776bcdb6f54d07f8269a39929509e",
+        "type": "references_endpoint",
+        "sourceId": "n-1d828de96ba8c0e4fad6088c5e50e3bcf8b782799c1ec01947208c6b02d8df70",
+        "targetId": "n-5d7aed85a605e1b67084c5168445f753437f2491c763af8c175ed4f288cbae18",
+        "contextPageId": "n-abde3bf075f29e96f7bb4e64f742a517e4a22d59961653836fd0b31e15030816",
+        "actor": "unknown",
+        "derived": false,
+        "sourceEdgeRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "e41"
+          }
+        ],
+        "evidenceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "v40"
+          }
+        ]
+      },
+      {
+        "id": "e-bdaff6ab120737a6c24b91caed857477f41da78099eaa2c72569901e9f950550",
+        "type": "page_endpoint_candidate",
+        "sourceId": "n-abde3bf075f29e96f7bb4e64f742a517e4a22d59961653836fd0b31e15030816",
+        "targetId": "n-3a46e208cb88995695b663115e2ca7ca1cdf9c34409b4b611f425366287de3c4",
+        "contextPageId": "n-abde3bf075f29e96f7bb4e64f742a517e4a22d59961653836fd0b31e15030816",
+        "actor": "unknown",
+        "derived": true,
+        "basisEdgeIds": [
+          "e-0467968e853d800e7072f08f73cc3d3f1b3974aae245bd0a4501e975c611c0f7",
+          "e-c265bf1c9e1e1a4628c490cb227a00a933654823d6ca926db620693948be8d8f"
+        ],
+        "derivationRule": "page-script-endpoint/v1",
+        "sourceEdgeRefs": [],
+        "evidenceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "v13"
+          },
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "v76"
+          }
+        ]
+      },
+      {
+        "id": "e-bfea669a29b8bf7fc09fccee0def18bdb1dcb53a706b7ce640ca523cc31807b5",
+        "type": "collector_fetches",
+        "sourceId": "n-abde3bf075f29e96f7bb4e64f742a517e4a22d59961653836fd0b31e15030816",
+        "targetId": "n-6c470df6ca59a2bb49ba41503146b20a90333284407daaae8c412c028bdfd992",
+        "contextPageId": "n-abde3bf075f29e96f7bb4e64f742a517e4a22d59961653836fd0b31e15030816",
+        "actor": "collector",
+        "derived": false,
+        "sourceEdgeRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "e102"
+          }
+        ],
+        "evidenceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "v101"
+          },
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "v103"
+          }
+        ]
+      },
+      {
+        "id": "e-c1d90ea4ef53ee128a122afa7e0ff6c8a474c5563bb47b0e21ec199a8eab5a42",
+        "type": "references_script",
+        "sourceId": "n-abde3bf075f29e96f7bb4e64f742a517e4a22d59961653836fd0b31e15030816",
+        "targetId": "n-acb6b4b58115b7c9a5edfea618b3c9c8c7299f6f427f3c16ee1d010e5bc6bd7d",
+        "contextPageId": "n-abde3bf075f29e96f7bb4e64f742a517e4a22d59961653836fd0b31e15030816",
+        "actor": "unknown",
+        "derived": false,
+        "sourceEdgeRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "e16"
+          }
+        ],
+        "evidenceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "v15"
+          }
+        ]
+      },
+      {
+        "id": "e-c265bf1c9e1e1a4628c490cb227a00a933654823d6ca926db620693948be8d8f",
+        "type": "references_script",
+        "sourceId": "n-abde3bf075f29e96f7bb4e64f742a517e4a22d59961653836fd0b31e15030816",
+        "targetId": "n-08d23b0da41df03a79899795a6364b718bf1f52636b2220cf447d09212002a46",
+        "contextPageId": "n-abde3bf075f29e96f7bb4e64f742a517e4a22d59961653836fd0b31e15030816",
+        "actor": "unknown",
+        "derived": false,
+        "sourceEdgeRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "e14"
+          }
+        ],
+        "evidenceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "v13"
+          }
+        ]
+      },
+      {
+        "id": "e-c2bd8888228fd9640fac85175ebe83d7ece4d409894e9d6e279f87206285286b",
+        "type": "links_to",
+        "sourceId": "n-abde3bf075f29e96f7bb4e64f742a517e4a22d59961653836fd0b31e15030816",
+        "targetId": "n-98938daac9110c9a3e54d2b4ca315e064b9ef37388a41e8d87699e8f153c1fb7",
+        "contextPageId": "n-abde3bf075f29e96f7bb4e64f742a517e4a22d59961653836fd0b31e15030816",
+        "actor": "unknown",
+        "derived": false,
+        "sourceEdgeRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "e28"
+          }
+        ],
+        "evidenceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "v27"
+          }
+        ]
+      },
+      {
+        "id": "e-d0c8febadb140bfc1a172496bea0da409b349463460f29d412930dd555c6413c",
+        "type": "references_script",
+        "sourceId": "n-dd7c1ec6d39f2fef35267b633c10de12788f5e23846021041958530685a149aa",
+        "targetId": "n-a2699e9986ac5c305c77dac1cca1466832867ba4db2f34b87810b327b2b71587",
+        "contextPageId": "n-dd7c1ec6d39f2fef35267b633c10de12788f5e23846021041958530685a149aa",
+        "actor": "unknown",
+        "derived": false,
+        "sourceEdgeRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "e126"
+          }
+        ],
+        "evidenceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "v125"
+          }
+        ]
+      },
+      {
+        "id": "e-d87c2c55e26800f34956e15bb1397ef8a83118377bc8ac11f77daa7d60aca43c",
+        "type": "imports",
+        "sourceId": "n-acb6b4b58115b7c9a5edfea618b3c9c8c7299f6f427f3c16ee1d010e5bc6bd7d",
+        "targetId": "n-bc18bcea525a9b672bbbe42d48fe6cd523771449163164bcaf9025b10ca9392d",
+        "contextPageId": "n-abde3bf075f29e96f7bb4e64f742a517e4a22d59961653836fd0b31e15030816",
+        "actor": "unknown",
+        "derived": false,
+        "sourceEdgeRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "e95"
+          }
+        ],
+        "evidenceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "v94"
+          }
+        ]
+      },
+      {
+        "id": "e-da8d1af1a4400d5e6ce19c34850679dfa67821326b4c8fb455ff1e307274bfa7",
+        "type": "has_route",
+        "sourceId": "n-abde3bf075f29e96f7bb4e64f742a517e4a22d59961653836fd0b31e15030816",
+        "targetId": "n-ac929f2c2bf221a45921a7202bf18521d641fb173eced8ce868bc0d4d8d68fa2",
+        "contextPageId": "n-abde3bf075f29e96f7bb4e64f742a517e4a22d59961653836fd0b31e15030816",
+        "actor": "unknown",
+        "derived": false,
+        "sourceEdgeRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "e35"
+          }
+        ],
+        "evidenceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "v34"
+          }
+        ]
+      },
+      {
+        "id": "e-deb42d914db7590fcb5dd10848e5966e50fae03431ff12d2fc2ff0def3e6b594",
+        "type": "page_endpoint_candidate",
+        "sourceId": "n-abde3bf075f29e96f7bb4e64f742a517e4a22d59961653836fd0b31e15030816",
+        "targetId": "n-c0e6d73c488c8030c63947d0cd310b0e55f42c110c39f2af7cdfe2b423ff1a14",
+        "contextPageId": "n-abde3bf075f29e96f7bb4e64f742a517e4a22d59961653836fd0b31e15030816",
+        "actor": "unknown",
+        "derived": true,
+        "basisEdgeIds": [
+          "e-888945f9e8c9013f551e88dec838e4056f85b1711a36038e7ee9abfd05693db4",
+          "e-c265bf1c9e1e1a4628c490cb227a00a933654823d6ca926db620693948be8d8f"
+        ],
+        "derivationRule": "page-script-endpoint/v1",
+        "sourceEdgeRefs": [],
+        "evidenceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "v13"
+          },
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "v67"
+          }
+        ]
+      },
+      {
+        "id": "e-e949cb76cc6b98ba3ce3f8a1901ec52376be73a5f5691d496138b4c6d56a9a53",
+        "type": "references_endpoint",
+        "sourceId": "n-37386591df363e3e10aa90148a9e3e830cf4aa85b664238149f62cd56673c077",
+        "targetId": "n-965aaa7a4b359defc58b136c209e297fc0100579cf24d04e44171715a49bc86c",
+        "contextPageId": "n-6c470df6ca59a2bb49ba41503146b20a90333284407daaae8c412c028bdfd992",
+        "actor": "unknown",
+        "derived": false,
+        "sourceEdgeRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "e148"
+          }
+        ],
+        "evidenceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "v147"
+          }
+        ]
+      },
+      {
+        "id": "e-eba033e1b91f1d55dcf8c719be21dd0ffc3621946136b598a09397c14b6156a5",
+        "type": "references_endpoint",
+        "sourceId": "n-08d23b0da41df03a79899795a6364b718bf1f52636b2220cf447d09212002a46",
+        "targetId": "n-b1feaaa92685a49f2b6dbad4be84355cc6b1aa768b2f2509128d1989242c3826",
+        "contextPageId": "n-abde3bf075f29e96f7bb4e64f742a517e4a22d59961653836fd0b31e15030816",
+        "actor": "unknown",
+        "derived": false,
+        "sourceEdgeRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "e71"
+          }
+        ],
+        "evidenceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "v70"
+          }
+        ]
+      },
+      {
+        "id": "e-ec8983707cf586081395ae61b0bc7bfe2a7759e8023776383bfacfd27a69d8d1",
+        "type": "references_script",
+        "sourceId": "n-abde3bf075f29e96f7bb4e64f742a517e4a22d59961653836fd0b31e15030816",
+        "targetId": "n-37386591df363e3e10aa90148a9e3e830cf4aa85b664238149f62cd56673c077",
+        "contextPageId": "n-abde3bf075f29e96f7bb4e64f742a517e4a22d59961653836fd0b31e15030816",
+        "actor": "unknown",
+        "derived": false,
+        "sourceEdgeRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "e12"
+          }
+        ],
+        "evidenceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "v11"
+          }
+        ]
+      },
+      {
+        "id": "e-ed6bb50558395c4875ec6b4e41d9d58f75ea164e39b29a1f207aec25fc8b56e8",
+        "type": "page_endpoint_candidate",
+        "sourceId": "n-dd7c1ec6d39f2fef35267b633c10de12788f5e23846021041958530685a149aa",
+        "targetId": "n-7d7f695a962930fcd136c77376b2cd93c7ba2947ea8f39881f484d81ec1df307",
+        "contextPageId": "n-dd7c1ec6d39f2fef35267b633c10de12788f5e23846021041958530685a149aa",
+        "actor": "unknown",
+        "derived": true,
+        "basisEdgeIds": [
+          "e-078c1748255622a785e567062a79c4782254c6ce040b6523bff937fc4df2fe43",
+          "e-d0c8febadb140bfc1a172496bea0da409b349463460f29d412930dd555c6413c"
+        ],
+        "derivationRule": "page-script-endpoint/v1",
+        "sourceEdgeRefs": [],
+        "evidenceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "v125"
+          },
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "v128"
+          }
+        ]
+      },
+      {
+        "id": "e-ef5ba6bca70b7a0126bbbde4270e5a670c01862bb5831c511916f00a9d41ec17",
+        "type": "references_script",
+        "sourceId": "n-6c470df6ca59a2bb49ba41503146b20a90333284407daaae8c412c028bdfd992",
+        "targetId": "n-37386591df363e3e10aa90148a9e3e830cf4aa85b664238149f62cd56673c077",
+        "contextPageId": "n-6c470df6ca59a2bb49ba41503146b20a90333284407daaae8c412c028bdfd992",
+        "actor": "unknown",
+        "derived": false,
+        "sourceEdgeRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "e106"
+          }
+        ],
+        "evidenceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "v105"
+          }
+        ]
+      },
+      {
+        "id": "e-f3a58e997fc2b329b6970075b1dfeb176844b13d90166399064e6b4411608b23",
+        "type": "page_endpoint_candidate",
+        "sourceId": "n-6c470df6ca59a2bb49ba41503146b20a90333284407daaae8c412c028bdfd992",
+        "targetId": "n-965aaa7a4b359defc58b136c209e297fc0100579cf24d04e44171715a49bc86c",
+        "contextPageId": "n-6c470df6ca59a2bb49ba41503146b20a90333284407daaae8c412c028bdfd992",
+        "actor": "unknown",
+        "derived": true,
+        "basisEdgeIds": [
+          "e-e949cb76cc6b98ba3ce3f8a1901ec52376be73a5f5691d496138b4c6d56a9a53",
+          "e-ef5ba6bca70b7a0126bbbde4270e5a670c01862bb5831c511916f00a9d41ec17"
+        ],
+        "derivationRule": "page-script-endpoint/v1",
+        "sourceEdgeRefs": [],
+        "evidenceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "v105"
+          },
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "v147"
+          }
+        ]
+      },
+      {
+        "id": "e-f5d530b7131a1f92078b0e099b8498a77071ad81e28e4c03b399e1bedcd5de50",
+        "type": "references_endpoint",
+        "sourceId": "n-acb6b4b58115b7c9a5edfea618b3c9c8c7299f6f427f3c16ee1d010e5bc6bd7d",
+        "targetId": "n-511b15ef5e5bca6f364c2a0fbba3de4e92f5c7a30d10b1787e833644fc844bbe",
+        "contextPageId": "n-abde3bf075f29e96f7bb4e64f742a517e4a22d59961653836fd0b31e15030816",
+        "actor": "unknown",
+        "derived": false,
+        "sourceEdgeRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "e98"
+          }
+        ],
+        "evidenceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "v97"
+          }
+        ]
+      },
+      {
+        "id": "e-f7f14a476852fb0defb40d858854254e203ae6fe54840d79d3fe51baa11de922",
+        "type": "references_endpoint",
+        "sourceId": "n-37386591df363e3e10aa90148a9e3e830cf4aa85b664238149f62cd56673c077",
+        "targetId": "n-2498f5575b386899319dd99d68f928b73acd495df368f0b2127f5310c77f2bd7",
+        "contextPageId": "n-abde3bf075f29e96f7bb4e64f742a517e4a22d59961653836fd0b31e15030816",
+        "actor": "unknown",
+        "derived": false,
+        "sourceEdgeRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "e54"
+          }
+        ],
+        "evidenceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "v53"
+          }
+        ]
+      },
+      {
+        "id": "e-fc9802f400c3fc3ba26cfaa4ea159166369046605974ac79bfe00d33b7e6097d",
+        "type": "references_endpoint",
+        "sourceId": "n-08d23b0da41df03a79899795a6364b718bf1f52636b2220cf447d09212002a46",
+        "targetId": "n-2554c0f46b5817faefc4841968d27e74ecb91c2e9a1d33b555081eecd7a26d48",
+        "contextPageId": "n-abde3bf075f29e96f7bb4e64f742a517e4a22d59961653836fd0b31e15030816",
+        "actor": "unknown",
+        "derived": false,
+        "sourceEdgeRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "e65"
+          }
+        ],
+        "evidenceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "v64"
+          }
+        ]
+      },
+      {
+        "id": "e-fc9eb711bc7fa4d258819e37c37401738faee572ac217eeefb7bd92f9d514121",
+        "type": "invokes_request",
+        "sourceId": "n-abde3bf075f29e96f7bb4e64f742a517e4a22d59961653836fd0b31e15030816",
+        "targetId": "n-2498f5575b386899319dd99d68f928b73acd495df368f0b2127f5310c77f2bd7",
+        "contextPageId": "n-abde3bf075f29e96f7bb4e64f742a517e4a22d59961653836fd0b31e15030816",
+        "actor": "application",
+        "derived": false,
+        "sourceEdgeRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "e139"
+          }
+        ],
+        "evidenceRefs": [
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "v138"
+          },
+          {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "id": "v140"
+          }
+        ]
+      }
+    ],
+    "groups": [
+      {
+        "id": "g-9f71485179a4267d2f7a7a478772bb4f308ef5a441f05f8c23b2911321e9d2dd",
+        "label": "http://127.0.0.1:41645",
+        "rule": "origin",
+        "candidate": false,
+        "memberIds": [
+          "n-e19c7ed6d6831339e967be88da8da8f7ecda6381244eaa8e5a379cbb668b8b4e"
+        ]
+      },
+      {
+        "id": "g-f6c87910da00b170964e421f8882791abac45072e1de295bb563f495b176619a",
+        "label": "http://127.0.0.1:35063",
+        "rule": "origin",
+        "candidate": false,
+        "memberIds": [
+          "n-08d23b0da41df03a79899795a6364b718bf1f52636b2220cf447d09212002a46",
+          "n-17aefa9a95a6387cfc616a1ff433a58fd6537d723d20dbdc5f2fa378c5ef0f6c",
+          "n-19ebed245f4c2420ca498cba69db43ad991444dcdf053cd74ed462753ac77af0",
+          "n-2498f5575b386899319dd99d68f928b73acd495df368f0b2127f5310c77f2bd7",
+          "n-2554c0f46b5817faefc4841968d27e74ecb91c2e9a1d33b555081eecd7a26d48",
+          "n-34358fcf9857f558ea49c2b9df1f4290d4260a0c5e45e0f09b29ac4abc9dc696",
+          "n-37386591df363e3e10aa90148a9e3e830cf4aa85b664238149f62cd56673c077",
+          "n-3a46e208cb88995695b663115e2ca7ca1cdf9c34409b4b611f425366287de3c4",
+          "n-3ec4c78b686861356b744ea289010668c41fd90a70806523840f38f1ea22c8e7",
+          "n-42ac63dde16f03f9707a93f1986c5657b33e4d74de69e56056166e54ebcb2a3a",
+          "n-4774cd65b43196cf10a7cf77f5d871a3c6b5db84d4264b569fdda31f8ca9865e",
+          "n-4dc07fadae051283051f302ea6835645df6e444f0b9a0efca46828c63ab001a9",
+          "n-511b15ef5e5bca6f364c2a0fbba3de4e92f5c7a30d10b1787e833644fc844bbe",
+          "n-5d7aed85a605e1b67084c5168445f753437f2491c763af8c175ed4f288cbae18",
+          "n-5e25c8f8a7fb7af3545a07830d233497cf3a6e88c97a47c0fd130df2897ec063",
+          "n-5fe77dba8913bb77b2263c9c62fdd8918a4e04a8046efda8c9dd37e21ef04b95",
+          "n-651887deb521a71fc15531c8cc4928abd2dbe8e10555dd14aa3da120946d4de9",
+          "n-6c470df6ca59a2bb49ba41503146b20a90333284407daaae8c412c028bdfd992",
+          "n-78bd2e24783d87e5fbebcfd5a6de1e20bd5ad6814ddd7282e7ddf3da56dc844e",
+          "n-7d7f695a962930fcd136c77376b2cd93c7ba2947ea8f39881f484d81ec1df307",
+          "n-85bd1e68f60cabf58599196ed3e14ca456513309cefbd2fd665308323d489066",
+          "n-965aaa7a4b359defc58b136c209e297fc0100579cf24d04e44171715a49bc86c",
+          "n-98938daac9110c9a3e54d2b4ca315e064b9ef37388a41e8d87699e8f153c1fb7",
+          "n-abde3bf075f29e96f7bb4e64f742a517e4a22d59961653836fd0b31e15030816",
+          "n-ac929f2c2bf221a45921a7202bf18521d641fb173eced8ce868bc0d4d8d68fa2",
+          "n-acb6b4b58115b7c9a5edfea618b3c9c8c7299f6f427f3c16ee1d010e5bc6bd7d",
+          "n-b1feaaa92685a49f2b6dbad4be84355cc6b1aa768b2f2509128d1989242c3826",
+          "n-b93ca12698c542a9486580fc6464647632a0cb20460b3ad65748150810b288ce",
+          "n-bc18bcea525a9b672bbbe42d48fe6cd523771449163164bcaf9025b10ca9392d",
+          "n-bd2b9379f3cefb3590992d4df1b28a83b8807c41e994220b4f772ba1200d0558",
+          "n-c0e6d73c488c8030c63947d0cd310b0e55f42c110c39f2af7cdfe2b423ff1a14",
+          "n-cb696d0ad66914da87adbe1bdc15464c619d2505c25189db6ffd64956d0ab91c",
+          "n-d20c69b95aed764f7bc2a322bc6e9f913ce674aea2d26b31cce3298abb4b88b6",
+          "n-dd7c1ec6d39f2fef35267b633c10de12788f5e23846021041958530685a149aa",
+          "n-e7e92c0cc07bcd5b1f3cf518edd83831b6612620f39a5e1f571dda2b91404333"
+        ]
+      }
+    ]
+  },
+  "issues": [
+    {
+      "code": "unresolved-endpoint",
+      "message": "dynamic-expression",
+      "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+      "entityId": "u78"
+    }
+  ],
+  "stats": {
+    "nodes": 42,
+    "edges": 53,
+    "directEdges": 40,
+    "derivedEdges": 13,
+    "groups": 2,
+    "evidence": 64
+  }
+}

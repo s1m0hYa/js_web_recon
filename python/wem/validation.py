@@ -22,6 +22,30 @@ def _ref(key, index, where):
         raise WEMError(f"{where}: missing reference {key!r}")
 
 
+REFERENCE_KIND = {"links_to": "page", "has_route": "route", "imports": "script", "references_script": "script",
+                  "references_endpoint": "endpoint", "invokes_request": "endpoint"}
+
+
+def _target(edge, by_type, label):
+    expected = REFERENCE_KIND.get(edge["type"])
+    if expected is None:
+        return
+    target = edge["toId"]
+    candidate = by_type["endpoints"].get(target)
+    if candidate is not None:
+        # Historical endpoint candidates omit referenceKind. A script/page/route
+        # can be stored here only when its address is still unresolved.
+        if candidate.get("referenceKind", "endpoint") == expected and (
+            candidate["resolution"] == "unresolved" or expected == "endpoint"
+        ):
+            return
+    elif expected in ("page", "route") and target in by_type["pages"]:
+        return
+    elif expected == "script" and by_type["resources"].get(target, {}).get("kind") in ("script", "inline"):
+        return
+    raise WEMError(f"{label}: target {target!r} is incompatible with reference kind {expected!r}")
+
+
 def _run(run):
     where = f"run {run['id']!r}"
     all_ids = set()
@@ -52,20 +76,22 @@ def _run(run):
         for row in run[name]:
             _ref(row.get("contextPageId"), pages, f"{where}.{name}.contextPageId")
             _ref(row.get("resourceId"), resources, f"{where}.{name}.resourceId")
+    for resource in resources.values():
+        for evidence_id in resource.get("sourceMapEvidenceIds", []):
+            _ref(evidence_id, by_type["evidence"], f"{where}.resources.sourceMapEvidenceIds")
+            if by_type["evidence"][evidence_id]["resourceId"] != resource["id"]:
+                raise WEMError(f"{where}: source map evidence {evidence_id!r} belongs to another resource")
+    for item in by_type["evidence"].values():
+        _ref(item.get("sourceMapResourceId"), resources, f"{where}.evidence.sourceMapResourceId")
+    for endpoint in run["endpoints"]:
+        if endpoint.get("referenceKind", "endpoint") not in ("script", "page", "route", "endpoint"):
+            raise WEMError(f"{where}.endpoint {endpoint['id']!r}: invalid referenceKind")
     for edge in run["edges"]:
         label = f"{where}.edge {edge['id']!r}"
         _ref(edge["fromId"], entities, label)
         _ref(edge["toId"], entities, label)
         _ref(edge["contextPageId"], pages, label)
-        target = edge["toId"]
-        if edge["type"] in ("links_to", "has_route") and target not in pages:
-            raise WEMError(f"{label}: navigation target must be a page")
-        if edge["type"] in ("references_script", "imports") and (
-            target not in resources or resources[target]["kind"] not in ("script", "inline")
-        ):
-            raise WEMError(f"{label}: script relation must point to a script resource")
-        if edge["type"] == "references_endpoint" and target not in by_type["endpoints"]:
-            raise WEMError(f"{label}: endpoint reference must point to a candidate")
+        _target(edge, by_type, label)
         observations = set()
         for evidence_id in edge["evidenceIds"]:
             _ref(evidence_id, by_type["evidence"], label)
@@ -75,8 +101,8 @@ def _run(run):
                 raise WEMError(f"{label}: evidence {evidence_id!r} belongs to another page context")
             observations.add((item["kind"], item["actor"]))
         if edge["type"] == "invokes_request":
-            if ("runtime", "application") not in observations or edge["toId"] not in by_type["endpoints"]:
-                raise WEMError(f"{label}: an application call needs runtime evidence and an endpoint target")
+            if ("runtime", "application") not in observations:
+                raise WEMError(f"{label}: an application call needs application runtime evidence")
             if any(actor == "collector" for _, actor in observations):
                 raise WEMError(f"{label}: collector evidence on an application call")
         if edge["type"] == "collector_fetches":

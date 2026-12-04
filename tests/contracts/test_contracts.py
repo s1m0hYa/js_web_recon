@@ -158,11 +158,27 @@ class SchemaTests(unittest.TestCase):
         self.scan.validate(load_json(SCAN))
         self.analysis.validate(load_json(ANALYSIS))
 
+    def test_browser_and_cli_examples_against_the_published_schemas(self):
+        examples = CONTRACTS.parent / "examples"
+        path = examples / "example-scan.json"
+        raw = load_json(path)
+        analysis = load_json(examples / "example-analysis.json")
+        self.scan.validate(raw)
+        self.analysis.validate(analysis)
+        self.assertTrue(all(r["provenance"]["kind"] == "browser" for r in raw["runs"]))
+        self.assertEqual(analysis["source"], raw)
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        self.assertTrue(all(digest in r["inputSha256s"] for r in analysis["sourceRuns"]))
+
     def test_versions_actors_and_derived_basis(self):
         scan = load_json(SCAN)
         analysis = load_json(ANALYSIS)
         self.assertFalse(self.scan.is_valid({**scan, "schemaVersion": "2.0"}))
         self.assertFalse(self.analysis.is_valid({**analysis, "analysisVersion": "2.0"}))
+        endpoint = scan["runs"][0]["endpoints"][0]
+        endpoint["referenceKind"] = "script"
+        self.assertFalse(self.scan.is_valid(scan))
+        del endpoint["referenceKind"]
         call = next(edge for edge in scan["runs"][0]["edges"] if edge["type"] == "invokes_request")
         call["actor"] = "collector"
         self.assertFalse(self.scan.is_valid(scan))

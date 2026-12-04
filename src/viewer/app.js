@@ -1,5 +1,5 @@
 import { InputError, download, embeddedText, openFile, readJSON } from "./io/documents.js";
-import { buildModel } from "./model/document.js";
+import { buildModel, initialNode } from "./model/document.js";
 import { NODE_TYPES, urlParts, webLink } from "./model/kinds.js";
 import { filters, workspace } from "./state/workspace.js";
 import { byId, button, choice, el, icon } from "./components/dom.js";
@@ -174,7 +174,7 @@ async function load(getInput, name, file = null) {
     if (current !== ticket) return;
     const model = buildModel(input);
     state.model = model; state.inputFile = file; state.loadState = model.partial ? "partial" : "ready";
-    const first = model.nodes.find(node => node.type === "page" && node.source.some(ref => ref.item.kind === "document")) ?? model.nodes[0];
+    const first = initialNode(model);
     if (first) state.selected = { kind: "node", id: first.id };
   } catch (err) {
     if (current !== ticket) return;
@@ -332,7 +332,13 @@ document.addEventListener("change", event => {
   else if (target.dataset.relationClass) { set = state.filters.categories; key = target.dataset.relationClass; }
   if (set) { if (target.checked) set.add(key); else set.delete(key); }
   else if (target.dataset.filter) state.filters[target.dataset.filter] = target.value;
-  else if (target.id === "run-filter") state.filters.run = target.value;
+  else if (target.id === "run-filter") {
+    state.filters.run = target.value;
+    state.neighborhood = null;
+    const first = initialNode(state.model, target.value);
+    state.selected = first ? { kind: "node", id: first.id } : null;
+    state.listLimit = 10;
+  }
   else if (target.dataset.budget) state[target.dataset.budget] = Number(target.value);
   else return;
   state.tablePage = 0; render({ refit: true });

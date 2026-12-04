@@ -9,7 +9,7 @@ export function filters() {
 export function workspace() {
   return { model: null, inputFile: null, fileName: "", loadState: "empty", message: "", view: "graph",
     filters: filters(), selected: null, collapsed: new Set(), neighborhood: null,
-    tableKind: "node", tablePage: 0, nodeBudget: 36, edgeBudget: 80, listLimit: 10, suggestionIndex: 0 };
+    tableKind: "node", tablePage: 0, nodeBudget: 18, edgeBudget: 40, listLimit: 10, suggestionIndex: 0 };
 }
 
 export function matchesSelection(state, kind, id) {

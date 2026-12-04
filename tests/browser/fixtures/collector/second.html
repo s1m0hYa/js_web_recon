@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"><base href="./"><title>문서 B</title>
+  <script src="../shared.js" defer></script>
+  <script>globalThis.wemParsedPageRan = true; fetch("/markers/parsed-code");</script>
+</head>
+<body>
+  <a href="../a/">문서 A</a>
+  <img src="/markers/parsed-image" alt="">
+  <iframe src="/markers/parsed-frame" title="로컬 frame"></iframe>
+  <button id="load-items" type="button">자료 읽기</button><output id="result"></output>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="data:,">
+  <base href="./">
+  <title>관계 검증 · 문서 A</title>
+  <script src="../shared.js" defer></script>
+  <script src="../patterns.js" defer></script>
+  <script type="module" src="../modules/start.js"></script>
+  <script>function inlineReference() { return fetch("only-inline.json"); }</script>
+</head>
+<body>
+  <h1>문서 A</h1>
+  <nav>
+    <a id="to-b" href="../b/">문서 B</a>
+    <a href="../base-case/">상대 경로 기준 문서</a>
+    <a href="../go-out/">리다이렉트 자료</a>
+    <a href="CROSS_ORIGIN/outside/">다른 로컬 origin</a>
+    <a id="fragment" href="#overview">요약</a>
+  </nav>
+  <form id="review-form" action="form-target" method="post">
+    <input name="topic" value="fixture-private-form-value">
+    <button type="submit">제출</button>
+  </form>
+  <button id="load-items" type="button">자료 읽기</button><output id="result"></output>
+  <section id="overview">검증 자료</section>
+</body>
+</html>

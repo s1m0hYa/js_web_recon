@@ -2,10 +2,35 @@ import { check, checkEnvelope, InputError, records } from "../io/documents.js";
 import { NODE_TYPES, RELATION_TYPES, relationClass, shortLabel, urlParts } from "./kinds.js";
 
 export const refKey = (runId, id) => JSON.stringify([runId, id]);
+
+export function initialNode(model, runId = "") {
+  const run = model.runById.get(runId) ?? model.runs[0];
+  const seed = run.pages.find(page => page.kind === "document" && page.url === run.seedUrl);
+  if (seed) {
+    const node = model.nodeForSource.get(refKey(run.id, seed.id));
+    if (node) return node;
+  }
+  const inRun = node => !runId || node.runs.has(runId);
+  return model.nodes.find(node => inRun(node) && node.type === "page" &&
+    node.source.some(({ item, ref }) => item.kind === "document" && (!runId || ref.runId === runId))) ??
+    model.nodes.find(inRun);
+}
+
 const keyOf = ref => refKey(ref.runId, ref.id);
 const validId = id => typeof id === "string" && id.length > 0;
 const actorOK = actor => ["unknown", "application", "collector"].includes(actor);
 const entityFields = ["sites", "pages", "resources", "endpoints"];
+const targetKinds = { links_to: "page", has_route: "route", imports: "script", references_script: "script",
+  references_endpoint: "endpoint", invokes_request: "endpoint" };
+
+function acceptsTarget(type, target) {
+  if (type === "collector_fetches") return true;
+  const kind = targetKinds[type];
+  if (target.field === "endpoints") return (target.item.referenceKind ?? "endpoint") === kind &&
+    (kind === "endpoint" || target.item.resolution === "unresolved");
+  if (kind === "script") return target.field === "resources" && ["script", "inline"].includes(target.item.kind);
+  return (kind === "page" || kind === "route") && target.field === "pages";
+}
 
 function indexRun(run, model) {
   check(validId(run?.id) && !model.runById.has(run.id), "실행 ID가 없거나 중복되었습니다.");
@@ -28,13 +53,22 @@ function indexRun(run, model) {
   }
   for (const page of run.pages) check(model.originals.get(refKey(run.id, page.siteId))?.field === "sites", "페이지의 사이트 참조가 끊어졌습니다.");
   const local = (id, field) => id === null || model.originals.get(refKey(run.id, id))?.field === field;
+  for (const resource of run.resources) {
+    const refs = resource.sourceMapEvidenceIds === undefined ? [] : resource.sourceMapEvidenceIds;
+    check(local(resource.resourceId ?? null, "resources") && local(resource.contextPageId ?? null, "pages") &&
+      Array.isArray(refs) && refs.every(id => model.evidence.get(refKey(run.id, id))?.item.resourceId === resource.id),
+      "자료의 원래 문서, 소스 또는 소스맵 근거를 찾을 수 없습니다.");
+  }
   for (const item of run.endpoints) {
     check(local(item.contextPageId, "pages") && typeof item.raw === "string" &&
+      ["endpoint", "script", "page", "route"].includes(item.referenceKind === undefined ? "endpoint" : item.referenceKind) &&
       (item.resolution === "unresolved" ? item.resolvedUrl === null && typeof item.reason === "string" :
-        item.resolution === "resolved" && typeof item.resolvedUrl === "string"), "엔드포인트의 해석 상태 또는 문서 참조를 확인하세요.");
+        item.resolution === "resolved" && typeof item.resolvedUrl === "string" &&
+        (item.referenceKind ?? "endpoint") === "endpoint"), "엔드포인트의 참조 유형, 해석 상태 또는 문서 참조를 확인하세요.");
   }
   for (const item of run.evidence) {
     check(actorOK(item.actor) && local(item.contextPageId, "pages") && local(item.resourceId, "resources") &&
+      local(item.sourceMapResourceId ?? null, "resources") &&
       ["dom", "syntax", "string", "runtime", "timing", "collector"].includes(item.kind) &&
       ["high", "medium", "low", "unknown"].includes(item.confidence) && typeof item.rule === "string" &&
       (item.raw === null || typeof item.raw === "string") && (item.locator === null ||
@@ -47,6 +81,7 @@ function indexRun(run, model) {
     check(model.originals.has(refKey(run.id, item.fromId)) && model.originals.has(refKey(run.id, item.toId)) &&
       local(item.contextPageId, "pages"), "수집 관계가 가리키는 원본 항목을 찾을 수 없습니다.");
     check(RELATION_TYPES.includes(item.type) && !item.derived && actorOK(item.actor) && validActorType(item), "수집 관계의 유형 또는 actor가 맞지 않습니다.");
+    check(acceptsTarget(item.type, model.originals.get(refKey(run.id, item.toId))), "수집 관계의 유형과 도착 항목이 맞지 않습니다.");
     check(Array.isArray(item.evidenceIds) && item.evidenceIds.length > 0 &&
       item.evidenceIds.every(id => model.evidence.has(refKey(run.id, id))), "수집 관계의 근거를 찾을 수 없습니다.");
     const facts = item.evidenceIds.map(id => model.evidence.get(refKey(run.id, id)).item);
@@ -66,7 +101,9 @@ function indexRun(run, model) {
   }
   for (const id of records(run.pageMap, "edgeIds")) {
     const record = model.sourceEdges.get(refKey(run.id, id));
-    check(record && ["links_to", "has_route"].includes(record.item.type), "페이지맵의 탐색 관계를 찾을 수 없습니다.");
+    check(record && ["links_to", "has_route"].includes(record.item.type) &&
+      model.mapSourceNodes.has(refKey(run.id, record.item.fromId)) && model.mapSourceNodes.has(refKey(run.id, record.item.toId)),
+      "페이지맵에 기록된 두 페이지의 탐색 관계를 찾을 수 없습니다.");
     model.mapSourceEdges.add(refKey(run.id, id));
   }
   for (const issue of records(run, "issues")) model.issues.push({ ...issue, runId: run.id });
