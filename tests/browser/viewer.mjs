@@ -147,10 +147,21 @@ async function checkNavigation(page) {
   assert.notEqual(zoom, fit);
   assert.notEqual(await page.locator('#graph-world').getAttribute('transform'), zoom);
   await page.locator('#fit').click();
+  assert.equal(await page.locator('#graph-world').getAttribute('transform'), fit);
+  const stage = await page.locator('#graph-svg').boundingBox();
+  const x = stage.x + 6, y = stage.y + 6;
+  await page.mouse.move(x,y);
+  await page.mouse.down();
+  await page.mouse.move(x + 43,y + 24);
+  await page.mouse.up();
+  assert.notEqual(await page.locator('#graph-world').getAttribute('transform'), fit);
+  await page.locator('#fit').click();
+  assert.equal(await page.locator('#graph-world').getAttribute('transform'), fit);
   await page.locator('[data-summary="evidence"]').click();
   assert.ok(await page.locator('#diagnostic-list [data-evidence-id]').count() > 0);
   await page.locator('#diagnostics > summary').click();
-  return {searchSelected: selected, tableEdge: edgeId, firstHop, secondHop, pageMapEdges: mapTypes.length};
+  return {searchSelected: selected, tableEdge: edgeId, firstHop, secondHop, pageMapEdges: mapTypes.length,
+    keyboardPan:true, pointerPan:true, fitRestored:true};
 }
 
 async function checkGroups(page) {

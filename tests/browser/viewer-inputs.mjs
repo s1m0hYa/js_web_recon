@@ -220,8 +220,14 @@ async function largeAndNarrow(page, raw) {
   await page.setViewportSize({width:390,height:844});
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.locator('[data-view=graph]').click();
+  const restingBorder = await page.locator('.search-field').evaluate(el => getComputedStyle(el).borderTopColor);
   await page.keyboard.press('/');
   assert.equal(await page.evaluate(()=>document.activeElement.id),'search');
+  const focusRing = await page.locator('#search').evaluate(el => {
+    const border = getComputedStyle(el.closest('.search-field'));
+    return {keyboardVisible:el.matches(':focus-visible'), color:border.borderTopColor, width:parseFloat(border.borderTopWidth)};
+  });
+  assert.ok(focusRing.keyboardVisible && focusRing.color !== restingBorder && focusRing.width >= 1);
   await page.locator('#search').fill(label);
   await page.keyboard.press('ArrowDown');
   await page.keyboard.press('ArrowUp');
@@ -237,6 +243,11 @@ async function largeAndNarrow(page, raw) {
   }));
   assert.ok(dimensions.textWidth<=dimensions.available+1 && dimensions.height>dimensions.lineHeight*2);
   assert.equal(dimensions.documentWidth,dimensions.viewport); assert.equal(dimensions.reducedMotion,true);
+  const motion = await page.locator('#graph-world .graph-node.selected .node-shape').evaluate(el => ({
+    animation:getComputedStyle(el).animationName, transition:getComputedStyle(el).transitionDuration,
+    filter:getComputedStyle(el).filter
+  }));
+  assert.deepEqual(motion,{animation:'none',transition:'0s',filter:'none'});
   const hangulPainted = await page.evaluate(()=>{
     const canvas=document.createElement('canvas'); canvas.width=80; canvas.height=26;
     const ctx=canvas.getContext('2d'); ctx.font='18px '+getComputedStyle(document.body).fontFamily;
@@ -250,7 +261,7 @@ async function largeAndNarrow(page, raw) {
   await page.locator('#search').fill('존재하지않는검색어');
   assert.equal(await page.locator('#load-state').getAttribute('data-state'),'no-match');
   return {totalNodes:1003,totalEdges:1001,visibleNodes:n,visibleEdges:e,tablePageSize:25,
-    reachedLastNode:true,longUrlCharacters:longUrl.length,hangulPainted,dimensions};
+    reachedLastNode:true,longUrlCharacters:longUrl.length,hangulPainted,focusRing,motion,dimensions};
 }
 
 async function narrowScreenshot(page, analysis, reportUrl, output) {

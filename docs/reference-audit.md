@@ -50,6 +50,14 @@
 - **WEM 적용**은 수집 제한 및 테스트 설계 참고다. 발견 근거와 읽기 대상 여부를 따로 저장하고 중단 시 부분 결과와 이유를 남긴다. 유사 도메인 경계와 실제 읽은 바이트 상한은 로컬 fixture로 검증한다. WEM의 요청 허용 범위는 명시적인 origin이며 Go 네트워크 엔진·헤드리스 실행·도메인 단위 범위 정책은 가져오지 않는다. upstream 통합 셸은 바이너리를 빌드한 뒤 종료 코드를 검사한다. WEM도 실제 배포물로 확인한다. [범위 판정](https://github.com/projectdiscovery/katana/blob/4bd9e728c0cceff3a93d35f00c5a2bb11a5ac334/pkg/utils/scope/scope.go#L70-L113) · [경계 사례](https://github.com/projectdiscovery/katana/blob/4bd9e728c0cceff3a93d35f00c5a2bb11a5ac334/pkg/utils/scope/scope_test.go#L53-L79) · [스트리밍 바이트 제한 시험](https://github.com/projectdiscovery/katana/blob/4bd9e728c0cceff3a93d35f00c5a2bb11a5ac334/pkg/engine/common/redirect_bodycap_test.go#L20-L50) · [통합 진입점](https://github.com/projectdiscovery/katana/blob/4bd9e728c0cceff3a93d35f00c5a2bb11a5ac334/integration_tests/run.sh#L3-L23)
 - **루트 MIT 라이선스**에는 2022 ProjectDiscovery가 표시되어 있다. 코드나 상당 부분을 실제 배포에 포함할 때 원문의 저작권·허가 고지를 동봉한다. 이번 조사로 WEM에 추가한 Go 코드나 종속 패키지는 없다. [LICENSE.md](https://github.com/projectdiscovery/katana/blob/4bd9e728c0cceff3a93d35f00c5a2bb11a5ac334/LICENSE.md)
 
-## 다음 채택 시점
+## v1에 포함한 개발 패키지와 배포 코드
 
-M1에서 번들러, M2에서 JS·HTML 파서의 실제 배포 버전을 고정한다. 버전별 브라우저 빌드·오프라인 동작·크기·소스 위치 보존을 로컬 fixture로 확인한다. 배포 자산에 들어가는 패키지와 전이 의존성은 배포 파일 기준으로 식별하고 원문 라이선스와 필요한 고지를 `THIRD_PARTY_NOTICES` 및 휴대용 패키지에 동봉한다. 현재 후보인 esbuild와 Acorn은 각각 upstream MIT 원문을 확인했다. [esbuild 라이선스](https://raw.githubusercontent.com/evanw/esbuild/master/LICENSE.md) · [Acorn 라이선스](https://raw.githubusercontent.com/acornjs/acorn/master/acorn/LICENSE)
+| 패키지 | 고정 버전 | 적용 범위와 고지 |
+| --- | --- | --- |
+| Acorn | 8.19.0 | 콘솔 번들에서 대상 JS를 실행하지 않고 AST·코드 위치를 얻는다. npm 배포본 MIT 원문 확인. |
+| parse5 | 7.3.0 | 정적 HTML을 브라우저 문서와 분리된 트리로 파싱한다. npm 배포본 MIT 원문 확인. |
+| entities | 6.0.1 | parse5의 문자 참조 처리 의존성. npm 배포본 BSD-2-Clause 원문 확인. |
+| esbuild | 0.25.12 | 개발용 번들러. 생성 자산의 헬퍼를 고려해 MIT 원문을 함께 제공한다. |
+| playwright-core | 1.56.1 | 개발용 Chromium 검증. npm 배포본의 Apache-2.0 표기를 확인했다. 휴대용 ZIP에는 자동화 패키지·브라우저가 들어가지 않는다. |
+
+프로젝트의 개발 의존성은 정확한 버전과 무결성 값으로 고정했다. 빌드는 실제 배포 패키지의 라이선스 원문으로 콘솔 헤더와 고지 파일을 생성한다. [lockfile](../package-lock.json) · [동봉 고지](../THIRD_PARTY_NOTICES)

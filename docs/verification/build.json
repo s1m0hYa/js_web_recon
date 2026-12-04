@@ -1,0 +1,14 @@
+{
+  "offlineNpm": true,
+  "files": {
+    "dist/endpoint-mapper.console.js": "c945dc63359b3c07c2cdf2ee7fd4676fb6dae28780c2ff146efe89c6f6f7104d",
+    "dist/wem-viewer.html": "d538a0e6668e3171856184fabd342238d3aff9857cd8aaf7802efaa548d28cc8",
+    "dist/wem.pyz": "b8a96c89767926528f9d91188a69dfa68ee6c101e02c7c7970e7e872b1e4fb6c",
+    "python/wem/templates/viewer.html": "d538a0e6668e3171856184fabd342238d3aff9857cd8aaf7802efaa548d28cc8",
+    "THIRD_PARTY_NOTICES": "74e8251d02b0eddd1e35625cb6ed0f33ffcf28a5d9327eed17a280b5d52f5217"
+  },
+  "outcome": "passed",
+  "node": "v22.23.3",
+  "npm": "10.9.9",
+  "python": "3.12.3"
+}

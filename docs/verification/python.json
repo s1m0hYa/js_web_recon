@@ -1,0 +1,1348 @@
+{
+  "suite": "WEM local Python acceptance",
+  "startedAt": "2026-12-04T14:25:43+00:00",
+  "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+  "criteria": [
+    {
+      "number": 16,
+      "title": "Version, JSON structure and evidence references",
+      "observations": {
+        "source": {
+          "storedEvidence": 64,
+          "edgeReachableEvidence": 50,
+          "sourceRelations": 40,
+          "semanticGraphSha256": "8ffb15b334e06c15974b6ce74fe51a3fe413afb30e9b4b3995c85b0b87afaac7",
+          "validKinds": [
+            "wem.scan",
+            "wem.analysis"
+          ],
+          "rejected": [
+            "unsupported-version",
+            "dangling-evidence",
+            "wrong-array-type",
+            "malformed-json"
+          ]
+        },
+        "zipapp": {
+          "storedEvidence": 64,
+          "edgeReachableEvidence": 50,
+          "sourceRelations": 40,
+          "semanticGraphSha256": "8ffb15b334e06c15974b6ce74fe51a3fe413afb30e9b4b3995c85b0b87afaac7",
+          "validKinds": [
+            "wem.scan",
+            "wem.analysis"
+          ],
+          "rejected": [
+            "unsupported-version",
+            "dangling-evidence",
+            "wrong-array-type",
+            "malformed-json"
+          ]
+        }
+      },
+      "status": "passed"
+    },
+    {
+      "number": 17,
+      "title": "Actual scan commands, independent analysis and embedded HTML",
+      "observations": {
+        "source": {
+          "rawSummary": {
+            "kind": "wem.scan",
+            "version": "1.0",
+            "runs": 1,
+            "sites": 2,
+            "pages": 7,
+            "resources": 18,
+            "endpoints": 17,
+            "evidence": 64,
+            "edges": 40,
+            "issues": 2,
+            "unresolvedEndpoints": 1,
+            "readOrParseFailures": 0,
+            "observedFailures": 1
+          },
+          "analysisStats": {
+            "nodes": 42,
+            "edges": 53,
+            "directEdges": 40,
+            "derivedEdges": 13,
+            "groups": 2,
+            "evidence": 64
+          },
+          "embeddedScanReportSha256": "fccc87019ca7c04062efc9fca0a9c0e554da928272dc84135e184bf99373bdfc",
+          "embeddedAnalysisReportSha256": "fbe61a17fb5225c6c79aaf0f956169757c33cc2b0c3d376df9776cc17e1c60fc",
+          "embeddedEvidence": 64,
+          "sourceRun": {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "inputSha256s": [
+              "a01f9a0c005c03ba94c0b42c45f57bbd57a14f73f653b56a66304c999d946a30"
+            ]
+          }
+        },
+        "zipapp": {
+          "rawSummary": {
+            "kind": "wem.scan",
+            "version": "1.0",
+            "runs": 1,
+            "sites": 2,
+            "pages": 7,
+            "resources": 18,
+            "endpoints": 17,
+            "evidence": 64,
+            "edges": 40,
+            "issues": 2,
+            "unresolvedEndpoints": 1,
+            "readOrParseFailures": 0,
+            "observedFailures": 1
+          },
+          "analysisStats": {
+            "nodes": 42,
+            "edges": 53,
+            "directEdges": 40,
+            "derivedEdges": 13,
+            "groups": 2,
+            "evidence": 64
+          },
+          "embeddedScanReportSha256": "fccc87019ca7c04062efc9fca0a9c0e554da928272dc84135e184bf99373bdfc",
+          "embeddedAnalysisReportSha256": "fbe61a17fb5225c6c79aaf0f956169757c33cc2b0c3d376df9776cc17e1c60fc",
+          "embeddedEvidence": 64,
+          "sourceRun": {
+            "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+            "inputSha256s": [
+              "a01f9a0c005c03ba94c0b42c45f57bbd57a14f73f653b56a66304c999d946a30"
+            ]
+          }
+        }
+      },
+      "status": "passed"
+    },
+    {
+      "number": 18,
+      "title": "Disjoint runs, overlapping local IDs, duplicates and conflicting inputs",
+      "observations": {
+        "source": {
+          "runsAfterRepeatedInput": 1,
+          "runsWithCompanion": 2,
+          "overlappingLocalEvidenceIds": 64,
+          "mergeSha256": "f5515e06ab3cf082081c39e6f7bd6d496335958ff7c57a9cd2a6aeddf9a9f1d9",
+          "repeatMergeSha256": "f5515e06ab3cf082081c39e6f7bd6d496335958ff7c57a9cd2a6aeddf9a9f1d9",
+          "inputDigests": [
+            {
+              "sha256": "a01f9a0c005c03ba94c0b42c45f57bbd57a14f73f653b56a66304c999d946a30",
+              "runIds": [
+                "483d31c9-1f4b-4ce9-9463-5e4c3248d444"
+              ]
+            },
+            {
+              "sha256": "ef8d8965695ca6e317186422b4ce8ff19e948c41e03a48bbf87af08cd15da701",
+              "runIds": [
+                "qa-peer-483d31c9-1f4b-4ce9-9463-5e4c3248d444"
+              ]
+            }
+          ],
+          "conflictSentinelSha256": "7443aa8cd3ac92c8f9bc63bf776adec86759f2392b8e7a0f3f77f419161e9717"
+        },
+        "zipapp": {
+          "runsAfterRepeatedInput": 1,
+          "runsWithCompanion": 2,
+          "overlappingLocalEvidenceIds": 64,
+          "mergeSha256": "f5515e06ab3cf082081c39e6f7bd6d496335958ff7c57a9cd2a6aeddf9a9f1d9",
+          "repeatMergeSha256": "f5515e06ab3cf082081c39e6f7bd6d496335958ff7c57a9cd2a6aeddf9a9f1d9",
+          "inputDigests": [
+            {
+              "sha256": "a01f9a0c005c03ba94c0b42c45f57bbd57a14f73f653b56a66304c999d946a30",
+              "runIds": [
+                "483d31c9-1f4b-4ce9-9463-5e4c3248d444"
+              ]
+            },
+            {
+              "sha256": "ef8d8965695ca6e317186422b4ce8ff19e948c41e03a48bbf87af08cd15da701",
+              "runIds": [
+                "qa-peer-483d31c9-1f4b-4ce9-9463-5e4c3248d444"
+              ]
+            }
+          ],
+          "conflictSentinelSha256": "7443aa8cd3ac92c8f9bc63bf776adec86759f2392b8e7a0f3f77f419161e9717"
+        }
+      },
+      "status": "passed"
+    },
+    {
+      "number": 19,
+      "title": "Original bytes, separate masked output and protected destinations",
+      "observations": {
+        "source": {
+          "originalSha256": "a01f9a0c005c03ba94c0b42c45f57bbd57a14f73f653b56a66304c999d946a30",
+          "afterInplaceRejectionSha256": "a01f9a0c005c03ba94c0b42c45f57bbd57a14f73f653b56a66304c999d946a30",
+          "policy": "wem-pseudonyms/v1",
+          "maskedRunId": "run-0dd44c9e705d3599a775c3b2beda939cd95f0316aec4f321645623e457e295f8",
+          "maskedAddresses": 16,
+          "originalAddresses": 16,
+          "originalAddressOverlap": 0,
+          "maskedSemanticGraphSha256": "215fbb00cc7e2706d6a1e73f40213e790f61422d0233d8d697f31eaa5487f78c"
+        },
+        "zipapp": {
+          "originalSha256": "a01f9a0c005c03ba94c0b42c45f57bbd57a14f73f653b56a66304c999d946a30",
+          "afterInplaceRejectionSha256": "a01f9a0c005c03ba94c0b42c45f57bbd57a14f73f653b56a66304c999d946a30",
+          "policy": "wem-pseudonyms/v1",
+          "maskedRunId": "run-0dd44c9e705d3599a775c3b2beda939cd95f0316aec4f321645623e457e295f8",
+          "maskedAddresses": 16,
+          "originalAddresses": 16,
+          "originalAddressOverlap": 0,
+          "maskedSemanticGraphSha256": "215fbb00cc7e2706d6a1e73f40213e790f61422d0233d8d697f31eaa5487f78c"
+        }
+      },
+      "status": "passed"
+    },
+    {
+      "number": 20,
+      "title": "Source and isolated zipapp with bundled templates",
+      "observations": {
+        "source": {
+          "commands": [
+            "validate",
+            "summary",
+            "merge",
+            "normalize",
+            "report"
+          ],
+          "python": "3.12.3",
+          "sitePackagesDisabled": true,
+          "viewerTemplateSha256": "d538a0e6668e3171856184fabd342238d3aff9857cd8aaf7802efaa548d28cc8",
+          "entry": "wem",
+          "resourcesReadFrom": "source package"
+        },
+        "zipapp": {
+          "commands": [
+            "validate",
+            "summary",
+            "merge",
+            "normalize",
+            "report"
+          ],
+          "python": "3.12.3",
+          "sitePackagesDisabled": true,
+          "viewerTemplateSha256": "d538a0e6668e3171856184fabd342238d3aff9857cd8aaf7802efaa548d28cc8",
+          "entry": "$WORK/zipapp/isolated/wem.pyz",
+          "resourcesReadFrom": "isolated zipapp"
+        }
+      },
+      "status": "passed"
+    },
+    {
+      "number": 27,
+      "title": "Order-independent semantic graph, identity and input file bytes",
+      "observations": {
+        "source": {
+          "originalInputSha256": "a01f9a0c005c03ba94c0b42c45f57bbd57a14f73f653b56a66304c999d946a30",
+          "reorderedInputSha256": "9b61f57c0134282025c8d02b209042bfdfafbb6f8462dac7364bd93cabad683f",
+          "bothSemanticGraphSha256": "8ffb15b334e06c15974b6ce74fe51a3fe413afb30e9b4b3995c85b0b87afaac7",
+          "sourceEntityRefs": 44,
+          "semanticNodeCount": 42,
+          "semanticEdges": 53
+        },
+        "zipapp": {
+          "originalInputSha256": "a01f9a0c005c03ba94c0b42c45f57bbd57a14f73f653b56a66304c999d946a30",
+          "reorderedInputSha256": "9b61f57c0134282025c8d02b209042bfdfafbb6f8462dac7364bd93cabad683f",
+          "bothSemanticGraphSha256": "8ffb15b334e06c15974b6ce74fe51a3fe413afb30e9b4b3995c85b0b87afaac7",
+          "sourceEntityRefs": 44,
+          "semanticNodeCount": 42,
+          "semanticEdges": 53
+        }
+      },
+      "status": "passed"
+    },
+    {
+      "number": 28,
+      "title": "Distinct concrete query spellings and trailing slashes",
+      "observations": {
+        "source": {
+          "concretePathToGraphId": {
+            "/concrete?key=B&key=A&q=%2F": "n-2554c0f46b5817faefc4841968d27e74ecb91c2e9a1d33b555081eecd7a26d48",
+            "/concrete?key=A&key=B&q=%2F": "n-c0e6d73c488c8030c63947d0cd310b0e55f42c110c39f2af7cdfe2b423ff1a14",
+            "/concrete?key=B&key=A&q=%2f": "n-b1feaaa92685a49f2b6dbad4be84355cc6b1aa768b2f2509128d1989242c3826",
+            "/unique-segment": "n-4774cd65b43196cf10a7cf77f5d871a3c6b5db84d4264b569fdda31f8ca9865e",
+            "/unique-segment/": "n-3a46e208cb88995695b663115e2ca7ca1cdf9c34409b4b611f425366287de3c4"
+          },
+          "distinctNodes": 5
+        },
+        "zipapp": {
+          "concretePathToGraphId": {
+            "/concrete?key=B&key=A&q=%2F": "n-2554c0f46b5817faefc4841968d27e74ecb91c2e9a1d33b555081eecd7a26d48",
+            "/concrete?key=A&key=B&q=%2F": "n-c0e6d73c488c8030c63947d0cd310b0e55f42c110c39f2af7cdfe2b423ff1a14",
+            "/concrete?key=B&key=A&q=%2f": "n-b1feaaa92685a49f2b6dbad4be84355cc6b1aa768b2f2509128d1989242c3826",
+            "/unique-segment": "n-4774cd65b43196cf10a7cf77f5d871a3c6b5db84d4264b569fdda31f8ca9865e",
+            "/unique-segment/": "n-3a46e208cb88995695b663115e2ca7ca1cdf9c34409b4b611f425366287de3c4"
+          },
+          "distinctNodes": 5
+        }
+      },
+      "status": "passed"
+    },
+    {
+      "number": 29,
+      "title": "Shared script, execution-document base and observed calls",
+      "observations": {
+        "source": {
+          "scriptResourceId": "r3",
+          "contexts": {
+            "a": {
+              "address": "http://127.0.0.1:35063/a/items.json?tag=B&tag=A&q=%2F",
+              "staticEvidenceIds": [
+                "v53"
+              ],
+              "appCallEdges": 1
+            },
+            "b": {
+              "address": "http://127.0.0.1:35063/b/items.json?tag=B&tag=A&q=%2F",
+              "staticEvidenceIds": [
+                "v147"
+              ],
+              "appCallEdges": 0
+            }
+          }
+        },
+        "zipapp": {
+          "scriptResourceId": "r3",
+          "contexts": {
+            "a": {
+              "address": "http://127.0.0.1:35063/a/items.json?tag=B&tag=A&q=%2F",
+              "staticEvidenceIds": [
+                "v53"
+              ],
+              "appCallEdges": 1
+            },
+            "b": {
+              "address": "http://127.0.0.1:35063/b/items.json?tag=B&tag=A&q=%2F",
+              "staticEvidenceIds": [
+                "v147"
+              ],
+              "appCallEdges": 0
+            }
+          }
+        }
+      },
+      "status": "passed"
+    },
+    {
+      "number": 30,
+      "title": "Multiple locations, cross-run provenance and distinct request counts",
+      "observations": {
+        "source": {
+          "actualStoredEvidence": 64,
+          "actualApplicationAttempts": 2,
+          "actualCollectorRequests": 7,
+          "syntaxOffsetsForOneUrl": [
+            41,
+            64
+          ],
+          "qualifiedEvidenceRefsAcrossTwoRuns": [
+            [
+              "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+              "v60"
+            ],
+            [
+              "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+              "v62"
+            ],
+            [
+              "qa-peer-483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+              "v60"
+            ],
+            [
+              "qa-peer-483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+              "v62"
+            ]
+          ],
+          "mergedEvidence": 128,
+          "singleRunEvidenceAfterDuplicate": 64
+        },
+        "zipapp": {
+          "actualStoredEvidence": 64,
+          "actualApplicationAttempts": 2,
+          "actualCollectorRequests": 7,
+          "syntaxOffsetsForOneUrl": [
+            41,
+            64
+          ],
+          "qualifiedEvidenceRefsAcrossTwoRuns": [
+            [
+              "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+              "v60"
+            ],
+            [
+              "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+              "v62"
+            ],
+            [
+              "qa-peer-483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+              "v60"
+            ],
+            [
+              "qa-peer-483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+              "v62"
+            ]
+          ],
+          "mergedEvidence": 128,
+          "singleRunEvidenceAfterDuplicate": 64
+        }
+      },
+      "status": "passed"
+    }
+  ],
+  "commands": {
+    "source": [
+      {
+        "cwd": "$ROOT/python",
+        "argv": [
+          "/usr/bin/python3",
+          "-X",
+          "utf8",
+          "-E",
+          "-s",
+          "-S",
+          "-B",
+          "-m",
+          "wem",
+          "validate",
+          "$ROOT/examples/example-scan.json"
+        ],
+        "exitCode": 0,
+        "stdoutBytes": 16,
+        "stderr": ""
+      },
+      {
+        "cwd": "$ROOT/python",
+        "argv": [
+          "/usr/bin/python3",
+          "-X",
+          "utf8",
+          "-E",
+          "-s",
+          "-S",
+          "-B",
+          "-m",
+          "wem",
+          "validate",
+          "$ROOT/examples/example-analysis.json"
+        ],
+        "exitCode": 0,
+        "stdoutBytes": 20,
+        "stderr": ""
+      },
+      {
+        "cwd": "$ROOT/python",
+        "argv": [
+          "/usr/bin/python3",
+          "-X",
+          "utf8",
+          "-E",
+          "-s",
+          "-S",
+          "-B",
+          "-m",
+          "wem",
+          "validate",
+          "$WORK/future.json"
+        ],
+        "exitCode": 1,
+        "stdoutBytes": 0,
+        "stderr": "wem: $WORK/future.json: unsupported-version: schemaVersion='2.0', supported '1.0'"
+      },
+      {
+        "cwd": "$ROOT/python",
+        "argv": [
+          "/usr/bin/python3",
+          "-X",
+          "utf8",
+          "-E",
+          "-s",
+          "-S",
+          "-B",
+          "-m",
+          "wem",
+          "validate",
+          "$WORK/dangling.json"
+        ],
+        "exitCode": 1,
+        "stdoutBytes": 0,
+        "stderr": "wem: $WORK/dangling.json: run '483d31c9-1f4b-4ce9-9463-5e4c3248d444'.edge 'e12': missing reference 'qa-absent-evidence'"
+      },
+      {
+        "cwd": "$ROOT/python",
+        "argv": [
+          "/usr/bin/python3",
+          "-X",
+          "utf8",
+          "-E",
+          "-s",
+          "-S",
+          "-B",
+          "-m",
+          "wem",
+          "validate",
+          "$WORK/wrong-type.json"
+        ],
+        "exitCode": 1,
+        "stdoutBytes": 0,
+        "stderr": "wem: $WORK/wrong-type.json: $.runs: expected array"
+      },
+      {
+        "cwd": "$ROOT/python",
+        "argv": [
+          "/usr/bin/python3",
+          "-X",
+          "utf8",
+          "-E",
+          "-s",
+          "-S",
+          "-B",
+          "-m",
+          "wem",
+          "validate",
+          "$WORK/broken.json"
+        ],
+        "exitCode": 1,
+        "stdoutBytes": 0,
+        "stderr": "wem: $WORK/broken.json: invalid UTF-8 JSON (Expecting value: line 1 column 10 (char 9))"
+      },
+      {
+        "cwd": "$ROOT/python",
+        "argv": [
+          "/usr/bin/python3",
+          "-X",
+          "utf8",
+          "-E",
+          "-s",
+          "-S",
+          "-B",
+          "-m",
+          "wem",
+          "summary",
+          "$ROOT/examples/example-scan.json"
+        ],
+        "exitCode": 0,
+        "stdoutBytes": 253,
+        "stderr": ""
+      },
+      {
+        "cwd": "$ROOT/python",
+        "argv": [
+          "/usr/bin/python3",
+          "-X",
+          "utf8",
+          "-E",
+          "-s",
+          "-S",
+          "-B",
+          "-m",
+          "wem",
+          "summary",
+          "$ROOT/examples/example-analysis.json"
+        ],
+        "exitCode": 0,
+        "stdoutBytes": 400,
+        "stderr": ""
+      },
+      {
+        "cwd": "$ROOT/python",
+        "argv": [
+          "/usr/bin/python3",
+          "-X",
+          "utf8",
+          "-E",
+          "-s",
+          "-S",
+          "-B",
+          "-m",
+          "wem",
+          "normalize",
+          "$ROOT/examples/example-scan.json",
+          "--derive",
+          "--route-groups",
+          "-o",
+          "$WORK/source/actual.analysis.json"
+        ],
+        "exitCode": 0,
+        "stdoutBytes": 60,
+        "stderr": ""
+      },
+      {
+        "cwd": "$ROOT/python",
+        "argv": [
+          "/usr/bin/python3",
+          "-X",
+          "utf8",
+          "-E",
+          "-s",
+          "-S",
+          "-B",
+          "-m",
+          "wem",
+          "validate",
+          "$WORK/source/actual.analysis.json"
+        ],
+        "exitCode": 0,
+        "stdoutBytes": 20,
+        "stderr": ""
+      },
+      {
+        "cwd": "$ROOT/python",
+        "argv": [
+          "/usr/bin/python3",
+          "-X",
+          "utf8",
+          "-E",
+          "-s",
+          "-S",
+          "-B",
+          "-m",
+          "wem",
+          "report",
+          "$ROOT/examples/example-scan.json",
+          "-o",
+          "$WORK/source/raw-report.html"
+        ],
+        "exitCode": 0,
+        "stdoutBytes": 55,
+        "stderr": ""
+      },
+      {
+        "cwd": "$ROOT/python",
+        "argv": [
+          "/usr/bin/python3",
+          "-X",
+          "utf8",
+          "-E",
+          "-s",
+          "-S",
+          "-B",
+          "-m",
+          "wem",
+          "report",
+          "$ROOT/examples/example-analysis.json",
+          "-o",
+          "$WORK/source/analysis-report.html"
+        ],
+        "exitCode": 0,
+        "stdoutBytes": 60,
+        "stderr": ""
+      },
+      {
+        "cwd": "$ROOT/python",
+        "argv": [
+          "/usr/bin/python3",
+          "-X",
+          "utf8",
+          "-E",
+          "-s",
+          "-S",
+          "-B",
+          "-m",
+          "wem",
+          "merge",
+          "$ROOT/examples/example-scan.json",
+          "$ROOT/examples/example-scan.json",
+          "-o",
+          "$WORK/source/duplicate.json"
+        ],
+        "exitCode": 0,
+        "stdoutBytes": 54,
+        "stderr": ""
+      },
+      {
+        "cwd": "$ROOT/python",
+        "argv": [
+          "/usr/bin/python3",
+          "-X",
+          "utf8",
+          "-E",
+          "-s",
+          "-S",
+          "-B",
+          "-m",
+          "wem",
+          "merge",
+          "$WORK/peer.json",
+          "$ROOT/examples/example-scan.json",
+          "$ROOT/examples/example-scan.json",
+          "-o",
+          "$WORK/source/joined.json"
+        ],
+        "exitCode": 0,
+        "stdoutBytes": 51,
+        "stderr": ""
+      },
+      {
+        "cwd": "$ROOT/python",
+        "argv": [
+          "/usr/bin/python3",
+          "-X",
+          "utf8",
+          "-E",
+          "-s",
+          "-S",
+          "-B",
+          "-m",
+          "wem",
+          "merge",
+          "$ROOT/examples/example-scan.json",
+          "$WORK/source/joined.json",
+          "$WORK/peer.json",
+          "-o",
+          "$WORK/source/again.json"
+        ],
+        "exitCode": 0,
+        "stdoutBytes": 50,
+        "stderr": ""
+      },
+      {
+        "cwd": "$ROOT/python",
+        "argv": [
+          "/usr/bin/python3",
+          "-X",
+          "utf8",
+          "-E",
+          "-s",
+          "-S",
+          "-B",
+          "-m",
+          "wem",
+          "normalize",
+          "$WORK/source/joined.json",
+          "--derive",
+          "--route-groups",
+          "-o",
+          "$WORK/source/joined.analysis.json"
+        ],
+        "exitCode": 0,
+        "stdoutBytes": 60,
+        "stderr": ""
+      },
+      {
+        "cwd": "$ROOT/python",
+        "argv": [
+          "/usr/bin/python3",
+          "-X",
+          "utf8",
+          "-E",
+          "-s",
+          "-S",
+          "-B",
+          "-m",
+          "wem",
+          "merge",
+          "$ROOT/examples/example-scan.json",
+          "$WORK/conflict.json",
+          "-o",
+          "$WORK/source/existing-output"
+        ],
+        "exitCode": 1,
+        "stdoutBytes": 0,
+        "stderr": "wem: conflicting run '483d31c9-1f4b-4ce9-9463-5e4c3248d444' in $ROOT/examples/example-scan.json and $WORK/conflict.json"
+      },
+      {
+        "cwd": "$ROOT/python",
+        "argv": [
+          "/usr/bin/python3",
+          "-X",
+          "utf8",
+          "-E",
+          "-s",
+          "-S",
+          "-B",
+          "-m",
+          "wem",
+          "merge",
+          "$ROOT/examples/example-analysis.json",
+          "-o",
+          "$WORK/source/existing-output"
+        ],
+        "exitCode": 1,
+        "stdoutBytes": 0,
+        "stderr": "wem: $ROOT/examples/example-analysis.json: merge requires a wem.scan input"
+      },
+      {
+        "cwd": "$ROOT/python",
+        "argv": [
+          "/usr/bin/python3",
+          "-X",
+          "utf8",
+          "-E",
+          "-s",
+          "-S",
+          "-B",
+          "-m",
+          "wem",
+          "normalize",
+          "$ROOT/examples/example-analysis.json",
+          "-o",
+          "$WORK/source/existing-output"
+        ],
+        "exitCode": 1,
+        "stdoutBytes": 0,
+        "stderr": "wem: $ROOT/examples/example-analysis.json: normalize requires a wem.scan input"
+      },
+      {
+        "cwd": "$ROOT/python",
+        "argv": [
+          "/usr/bin/python3",
+          "-X",
+          "utf8",
+          "-E",
+          "-s",
+          "-S",
+          "-B",
+          "-m",
+          "wem",
+          "normalize",
+          "$WORK/source/inplace-scan.json",
+          "-o",
+          "$WORK/source/inplace-scan.json"
+        ],
+        "exitCode": 1,
+        "stdoutBytes": 0,
+        "stderr": "wem: output aliases input: $WORK/source/inplace-scan.json"
+      },
+      {
+        "cwd": "$ROOT/python",
+        "argv": [
+          "/usr/bin/python3",
+          "-X",
+          "utf8",
+          "-E",
+          "-s",
+          "-S",
+          "-B",
+          "-m",
+          "wem",
+          "normalize",
+          "$ROOT/examples/example-scan.json",
+          "--derive",
+          "--route-groups",
+          "--mask",
+          "-o",
+          "$WORK/source/masked.analysis.json"
+        ],
+        "exitCode": 0,
+        "stdoutBytes": 60,
+        "stderr": ""
+      },
+      {
+        "cwd": "$ROOT/python",
+        "argv": [
+          "/usr/bin/python3",
+          "-X",
+          "utf8",
+          "-E",
+          "-s",
+          "-S",
+          "-B",
+          "-m",
+          "wem",
+          "validate",
+          "$WORK/source/masked.analysis.json"
+        ],
+        "exitCode": 0,
+        "stdoutBytes": 20,
+        "stderr": ""
+      },
+      {
+        "cwd": "$ROOT/python",
+        "argv": [
+          "/usr/bin/python3",
+          "-X",
+          "utf8",
+          "-E",
+          "-s",
+          "-S",
+          "-B",
+          "-m",
+          "wem",
+          "normalize",
+          "$WORK/permuted.json",
+          "--derive",
+          "--route-groups",
+          "-o",
+          "$WORK/source/permuted.analysis.json"
+        ],
+        "exitCode": 0,
+        "stdoutBytes": 62,
+        "stderr": ""
+      }
+    ],
+    "zipapp": [
+      {
+        "cwd": "$WORK/zipapp/isolated",
+        "argv": [
+          "/usr/bin/python3",
+          "-X",
+          "utf8",
+          "-I",
+          "-S",
+          "-B",
+          "$WORK/zipapp/isolated/wem.pyz",
+          "validate",
+          "$ROOT/examples/example-scan.json"
+        ],
+        "exitCode": 0,
+        "stdoutBytes": 16,
+        "stderr": ""
+      },
+      {
+        "cwd": "$WORK/zipapp/isolated",
+        "argv": [
+          "/usr/bin/python3",
+          "-X",
+          "utf8",
+          "-I",
+          "-S",
+          "-B",
+          "$WORK/zipapp/isolated/wem.pyz",
+          "validate",
+          "$ROOT/examples/example-analysis.json"
+        ],
+        "exitCode": 0,
+        "stdoutBytes": 20,
+        "stderr": ""
+      },
+      {
+        "cwd": "$WORK/zipapp/isolated",
+        "argv": [
+          "/usr/bin/python3",
+          "-X",
+          "utf8",
+          "-I",
+          "-S",
+          "-B",
+          "$WORK/zipapp/isolated/wem.pyz",
+          "validate",
+          "$WORK/future.json"
+        ],
+        "exitCode": 1,
+        "stdoutBytes": 0,
+        "stderr": "wem: $WORK/future.json: unsupported-version: schemaVersion='2.0', supported '1.0'"
+      },
+      {
+        "cwd": "$WORK/zipapp/isolated",
+        "argv": [
+          "/usr/bin/python3",
+          "-X",
+          "utf8",
+          "-I",
+          "-S",
+          "-B",
+          "$WORK/zipapp/isolated/wem.pyz",
+          "validate",
+          "$WORK/dangling.json"
+        ],
+        "exitCode": 1,
+        "stdoutBytes": 0,
+        "stderr": "wem: $WORK/dangling.json: run '483d31c9-1f4b-4ce9-9463-5e4c3248d444'.edge 'e12': missing reference 'qa-absent-evidence'"
+      },
+      {
+        "cwd": "$WORK/zipapp/isolated",
+        "argv": [
+          "/usr/bin/python3",
+          "-X",
+          "utf8",
+          "-I",
+          "-S",
+          "-B",
+          "$WORK/zipapp/isolated/wem.pyz",
+          "validate",
+          "$WORK/wrong-type.json"
+        ],
+        "exitCode": 1,
+        "stdoutBytes": 0,
+        "stderr": "wem: $WORK/wrong-type.json: $.runs: expected array"
+      },
+      {
+        "cwd": "$WORK/zipapp/isolated",
+        "argv": [
+          "/usr/bin/python3",
+          "-X",
+          "utf8",
+          "-I",
+          "-S",
+          "-B",
+          "$WORK/zipapp/isolated/wem.pyz",
+          "validate",
+          "$WORK/broken.json"
+        ],
+        "exitCode": 1,
+        "stdoutBytes": 0,
+        "stderr": "wem: $WORK/broken.json: invalid UTF-8 JSON (Expecting value: line 1 column 10 (char 9))"
+      },
+      {
+        "cwd": "$WORK/zipapp/isolated",
+        "argv": [
+          "/usr/bin/python3",
+          "-X",
+          "utf8",
+          "-I",
+          "-S",
+          "-B",
+          "$WORK/zipapp/isolated/wem.pyz",
+          "summary",
+          "$ROOT/examples/example-scan.json"
+        ],
+        "exitCode": 0,
+        "stdoutBytes": 253,
+        "stderr": ""
+      },
+      {
+        "cwd": "$WORK/zipapp/isolated",
+        "argv": [
+          "/usr/bin/python3",
+          "-X",
+          "utf8",
+          "-I",
+          "-S",
+          "-B",
+          "$WORK/zipapp/isolated/wem.pyz",
+          "summary",
+          "$ROOT/examples/example-analysis.json"
+        ],
+        "exitCode": 0,
+        "stdoutBytes": 400,
+        "stderr": ""
+      },
+      {
+        "cwd": "$WORK/zipapp/isolated",
+        "argv": [
+          "/usr/bin/python3",
+          "-X",
+          "utf8",
+          "-I",
+          "-S",
+          "-B",
+          "$WORK/zipapp/isolated/wem.pyz",
+          "normalize",
+          "$ROOT/examples/example-scan.json",
+          "--derive",
+          "--route-groups",
+          "-o",
+          "$WORK/zipapp/actual.analysis.json"
+        ],
+        "exitCode": 0,
+        "stdoutBytes": 60,
+        "stderr": ""
+      },
+      {
+        "cwd": "$WORK/zipapp/isolated",
+        "argv": [
+          "/usr/bin/python3",
+          "-X",
+          "utf8",
+          "-I",
+          "-S",
+          "-B",
+          "$WORK/zipapp/isolated/wem.pyz",
+          "validate",
+          "$WORK/zipapp/actual.analysis.json"
+        ],
+        "exitCode": 0,
+        "stdoutBytes": 20,
+        "stderr": ""
+      },
+      {
+        "cwd": "$WORK/zipapp/isolated",
+        "argv": [
+          "/usr/bin/python3",
+          "-X",
+          "utf8",
+          "-I",
+          "-S",
+          "-B",
+          "$WORK/zipapp/isolated/wem.pyz",
+          "report",
+          "$ROOT/examples/example-scan.json",
+          "-o",
+          "$WORK/zipapp/raw-report.html"
+        ],
+        "exitCode": 0,
+        "stdoutBytes": 55,
+        "stderr": ""
+      },
+      {
+        "cwd": "$WORK/zipapp/isolated",
+        "argv": [
+          "/usr/bin/python3",
+          "-X",
+          "utf8",
+          "-I",
+          "-S",
+          "-B",
+          "$WORK/zipapp/isolated/wem.pyz",
+          "report",
+          "$ROOT/examples/example-analysis.json",
+          "-o",
+          "$WORK/zipapp/analysis-report.html"
+        ],
+        "exitCode": 0,
+        "stdoutBytes": 60,
+        "stderr": ""
+      },
+      {
+        "cwd": "$WORK/zipapp/isolated",
+        "argv": [
+          "/usr/bin/python3",
+          "-X",
+          "utf8",
+          "-I",
+          "-S",
+          "-B",
+          "$WORK/zipapp/isolated/wem.pyz",
+          "merge",
+          "$ROOT/examples/example-scan.json",
+          "$ROOT/examples/example-scan.json",
+          "-o",
+          "$WORK/zipapp/duplicate.json"
+        ],
+        "exitCode": 0,
+        "stdoutBytes": 54,
+        "stderr": ""
+      },
+      {
+        "cwd": "$WORK/zipapp/isolated",
+        "argv": [
+          "/usr/bin/python3",
+          "-X",
+          "utf8",
+          "-I",
+          "-S",
+          "-B",
+          "$WORK/zipapp/isolated/wem.pyz",
+          "merge",
+          "$WORK/peer.json",
+          "$ROOT/examples/example-scan.json",
+          "$ROOT/examples/example-scan.json",
+          "-o",
+          "$WORK/zipapp/joined.json"
+        ],
+        "exitCode": 0,
+        "stdoutBytes": 51,
+        "stderr": ""
+      },
+      {
+        "cwd": "$WORK/zipapp/isolated",
+        "argv": [
+          "/usr/bin/python3",
+          "-X",
+          "utf8",
+          "-I",
+          "-S",
+          "-B",
+          "$WORK/zipapp/isolated/wem.pyz",
+          "merge",
+          "$ROOT/examples/example-scan.json",
+          "$WORK/zipapp/joined.json",
+          "$WORK/peer.json",
+          "-o",
+          "$WORK/zipapp/again.json"
+        ],
+        "exitCode": 0,
+        "stdoutBytes": 50,
+        "stderr": ""
+      },
+      {
+        "cwd": "$WORK/zipapp/isolated",
+        "argv": [
+          "/usr/bin/python3",
+          "-X",
+          "utf8",
+          "-I",
+          "-S",
+          "-B",
+          "$WORK/zipapp/isolated/wem.pyz",
+          "normalize",
+          "$WORK/zipapp/joined.json",
+          "--derive",
+          "--route-groups",
+          "-o",
+          "$WORK/zipapp/joined.analysis.json"
+        ],
+        "exitCode": 0,
+        "stdoutBytes": 60,
+        "stderr": ""
+      },
+      {
+        "cwd": "$WORK/zipapp/isolated",
+        "argv": [
+          "/usr/bin/python3",
+          "-X",
+          "utf8",
+          "-I",
+          "-S",
+          "-B",
+          "$WORK/zipapp/isolated/wem.pyz",
+          "merge",
+          "$ROOT/examples/example-scan.json",
+          "$WORK/conflict.json",
+          "-o",
+          "$WORK/zipapp/existing-output"
+        ],
+        "exitCode": 1,
+        "stdoutBytes": 0,
+        "stderr": "wem: conflicting run '483d31c9-1f4b-4ce9-9463-5e4c3248d444' in $ROOT/examples/example-scan.json and $WORK/conflict.json"
+      },
+      {
+        "cwd": "$WORK/zipapp/isolated",
+        "argv": [
+          "/usr/bin/python3",
+          "-X",
+          "utf8",
+          "-I",
+          "-S",
+          "-B",
+          "$WORK/zipapp/isolated/wem.pyz",
+          "merge",
+          "$ROOT/examples/example-analysis.json",
+          "-o",
+          "$WORK/zipapp/existing-output"
+        ],
+        "exitCode": 1,
+        "stdoutBytes": 0,
+        "stderr": "wem: $ROOT/examples/example-analysis.json: merge requires a wem.scan input"
+      },
+      {
+        "cwd": "$WORK/zipapp/isolated",
+        "argv": [
+          "/usr/bin/python3",
+          "-X",
+          "utf8",
+          "-I",
+          "-S",
+          "-B",
+          "$WORK/zipapp/isolated/wem.pyz",
+          "normalize",
+          "$ROOT/examples/example-analysis.json",
+          "-o",
+          "$WORK/zipapp/existing-output"
+        ],
+        "exitCode": 1,
+        "stdoutBytes": 0,
+        "stderr": "wem: $ROOT/examples/example-analysis.json: normalize requires a wem.scan input"
+      },
+      {
+        "cwd": "$WORK/zipapp/isolated",
+        "argv": [
+          "/usr/bin/python3",
+          "-X",
+          "utf8",
+          "-I",
+          "-S",
+          "-B",
+          "$WORK/zipapp/isolated/wem.pyz",
+          "normalize",
+          "$WORK/zipapp/inplace-scan.json",
+          "-o",
+          "$WORK/zipapp/inplace-scan.json"
+        ],
+        "exitCode": 1,
+        "stdoutBytes": 0,
+        "stderr": "wem: output aliases input: $WORK/zipapp/inplace-scan.json"
+      },
+      {
+        "cwd": "$WORK/zipapp/isolated",
+        "argv": [
+          "/usr/bin/python3",
+          "-X",
+          "utf8",
+          "-I",
+          "-S",
+          "-B",
+          "$WORK/zipapp/isolated/wem.pyz",
+          "normalize",
+          "$ROOT/examples/example-scan.json",
+          "--derive",
+          "--route-groups",
+          "--mask",
+          "-o",
+          "$WORK/zipapp/masked.analysis.json"
+        ],
+        "exitCode": 0,
+        "stdoutBytes": 60,
+        "stderr": ""
+      },
+      {
+        "cwd": "$WORK/zipapp/isolated",
+        "argv": [
+          "/usr/bin/python3",
+          "-X",
+          "utf8",
+          "-I",
+          "-S",
+          "-B",
+          "$WORK/zipapp/isolated/wem.pyz",
+          "validate",
+          "$WORK/zipapp/masked.analysis.json"
+        ],
+        "exitCode": 0,
+        "stdoutBytes": 20,
+        "stderr": ""
+      },
+      {
+        "cwd": "$WORK/zipapp/isolated",
+        "argv": [
+          "/usr/bin/python3",
+          "-X",
+          "utf8",
+          "-I",
+          "-S",
+          "-B",
+          "$WORK/zipapp/isolated/wem.pyz",
+          "normalize",
+          "$WORK/permuted.json",
+          "--derive",
+          "--route-groups",
+          "-o",
+          "$WORK/zipapp/permuted.analysis.json"
+        ],
+        "exitCode": 0,
+        "stdoutBytes": 62,
+        "stderr": ""
+      }
+    ]
+  },
+  "errors": {},
+  "commandPaths": {
+    "$ROOT": "project root",
+    "$WORK": "disposable verification directory"
+  },
+  "filesBefore": {
+    "examples/example-scan.json": "a01f9a0c005c03ba94c0b42c45f57bbd57a14f73f653b56a66304c999d946a30",
+    "examples/example-analysis.json": "ea0b000d89f71284a08cc4118f41db28b6dcd01462627fcbcacb2875b351b0d8",
+    "examples/example-report.html": "fbe61a17fb5225c6c79aaf0f956169757c33cc2b0c3d376df9776cc17e1c60fc",
+    "dist/wem.pyz": "b8a96c89767926528f9d91188a69dfa68ee6c101e02c7c7970e7e872b1e4fb6c",
+    "dist/wem-viewer.html": "d538a0e6668e3171856184fabd342238d3aff9857cd8aaf7802efaa548d28cc8"
+  },
+  "sourcePackageSha256": "b118ab4fac4df2728602f2a298c7fa5ac1cf4e9c94dae195f7a5e73d0bd3858a",
+  "chromiumEvidence": {
+    "version": "141.0.7390.37",
+    "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+    "downloadSha256": "a01f9a0c005c03ba94c0b42c45f57bbd57a14f73f653b56a66304c999d946a30"
+  },
+  "derivedInputs": {
+    "peer": "ef8d8965695ca6e317186422b4ce8ff19e948c41e03a48bbf87af08cd15da701",
+    "shuffled": "9b61f57c0134282025c8d02b209042bfdfafbb6f8462dac7364bd93cabad683f",
+    "conflict": "30d180d27eb12325c74f8043e7a0b1b089df7ac83a55a98c38b5f6fccc77374b",
+    "invalid": "28edca9907e0feb63781638fa74a8853dd0edfd626a46d4ed4a2620a15233290",
+    "version": "624d89dece39847f064f4cc7fd71c2a6df12fabf2dc6f8e556e7bfcb8749ac6c",
+    "structure": "001c551b93b61364e133ea28c6f99c45d4371c464765226ad61d2f24cac6ea13",
+    "malformed": "fea613fca6885863306bbb9235f57411331d42bc5429c05751db16660fc5c171"
+  },
+  "companion": "Synthetic copy of the real capture with reused local IDs and one additional origin.",
+  "filesAfter": {
+    "examples/example-scan.json": "a01f9a0c005c03ba94c0b42c45f57bbd57a14f73f653b56a66304c999d946a30",
+    "examples/example-analysis.json": "ea0b000d89f71284a08cc4118f41db28b6dcd01462627fcbcacb2875b351b0d8",
+    "examples/example-report.html": "fbe61a17fb5225c6c79aaf0f956169757c33cc2b0c3d376df9776cc17e1c60fc",
+    "dist/wem.pyz": "b8a96c89767926528f9d91188a69dfa68ee6c101e02c7c7970e7e872b1e4fb6c",
+    "dist/wem-viewer.html": "d538a0e6668e3171856184fabd342238d3aff9857cd8aaf7802efaa548d28cc8"
+  },
+  "passed": 9,
+  "status": "passed",
+  "endedAt": "2026-12-04T14:25:45+00:00"
+}

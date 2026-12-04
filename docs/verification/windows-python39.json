@@ -1,0 +1,112 @@
+{
+  "testedAt": "2026-12-04T14:26:11.114Z",
+  "runtime": "Windows amd64 CPython 3.9.13 embeddable",
+  "releasePage": "https://www.python.org/downloads/release/python-3913/",
+  "flags": [
+    "-I",
+    "-S"
+  ],
+  "commands": [
+    {
+      "name": "version",
+      "args": [
+        "-V"
+      ],
+      "exitCode": 0,
+      "stdout": "Python 3.9.13"
+    },
+    {
+      "name": "validate scan",
+      "args": [
+        "PROJECT\\dist\\wem.pyz",
+        "validate",
+        "PROJECT\\examples\\example-scan.json"
+      ],
+      "exitCode": 0,
+      "stdout": "OK wem.scan 1.0"
+    },
+    {
+      "name": "summary scan",
+      "args": [
+        "PROJECT\\dist\\wem.pyz",
+        "summary",
+        "PROJECT\\examples\\example-scan.json"
+      ],
+      "exitCode": 0,
+      "stdout": "{\n  \"kind\": \"wem.scan\",\n  \"version\": \"1.0\",\n  \"runs\": 1,\n  \"sites\": 2,\n  \"pages\": 7,\n  \"resources\": 18,\n  \"endpoints\": 17,\n  \"evidence\": 64,\n  \"edges\": 40,\n  \"issues\": 2,\n  \"unresolvedEndpoints\": 1,\n  \"readOrParseFailures\": 0,\n  \"observedFailures\": 1\n}"
+    },
+    {
+      "name": "merge repeated scan",
+      "args": [
+        "PROJECT\\dist\\wem.pyz",
+        "merge",
+        "PROJECT\\examples\\example-scan.json",
+        "PROJECT\\examples\\example-scan.json",
+        "-o",
+        "TMP\\merged.json"
+      ],
+      "exitCode": 0,
+      "stdout": "TMP\\merged.json"
+    },
+    {
+      "name": "normalize",
+      "args": [
+        "PROJECT\\dist\\wem.pyz",
+        "normalize",
+        "TMP\\merged.json",
+        "--derive",
+        "--route-groups",
+        "-o",
+        "TMP\\analysis.json"
+      ],
+      "exitCode": 0,
+      "stdout": "TMP\\analysis.json"
+    },
+    {
+      "name": "validate analysis",
+      "args": [
+        "PROJECT\\dist\\wem.pyz",
+        "validate",
+        "TMP\\analysis.json"
+      ],
+      "exitCode": 0,
+      "stdout": "OK wem.analysis 1.0"
+    },
+    {
+      "name": "report",
+      "args": [
+        "PROJECT\\dist\\wem.pyz",
+        "report",
+        "TMP\\analysis.json",
+        "-o",
+        "TMP\\report.html"
+      ],
+      "exitCode": 0,
+      "stdout": "TMP\\report.html"
+    }
+  ],
+  "interpreterArchiveSha256": "938a1f3b80d580320836260612084d74ce094a261e36f9ff3ac7b9463df5f5e4",
+  "interpreterArchiveMd5": "57731cf80b1c429a0be7133266d7d7cf",
+  "files": {
+    "dist/wem.pyz": "b8a96c89767926528f9d91188a69dfa68ee6c101e02c7c7970e7e872b1e4fb6c",
+    "examples/example-scan.json": "a01f9a0c005c03ba94c0b42c45f57bbd57a14f73f653b56a66304c999d946a30",
+    "examples/example-analysis.json": "ea0b000d89f71284a08cc4118f41db28b6dcd01462627fcbcacb2875b351b0d8"
+  },
+  "outputSha256": {
+    "merged.json": "843a4c49f2613e9493764340d5410bdc00da582793cc7da3797ad3356b0a2a38",
+    "report.html": "4da3e2a1dfecb3f6d4fa43a29380396b88e005478d7dcc93853ad1d6e363ca21",
+    "analysis.json": "36b77cfbad944f6e6e8c92e9d409597e4b00477289f5723d7df2fd719e3add75"
+  },
+  "mergedRuns": 1,
+  "sameGraphAsExample": true,
+  "reportEmbedsExactAnalysis": true,
+  "stats": {
+    "nodes": 42,
+    "edges": 53,
+    "directEdges": 40,
+    "derivedEdges": 13,
+    "groups": 2,
+    "evidence": 64
+  },
+  "outcome": "passed"
+}

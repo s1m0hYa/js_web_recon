@@ -16,19 +16,19 @@ scan.json 또는 analysis.json → Python report + 같은 뷰어 템플릿 → �
 | 위치 | 책임과 경계 |
 | --- | --- |
 | `contracts/`, `contracts/fixtures/` | 두 JSON Schema와 합성 기대 입력. JS·Python·테스트의 공통 계약이다. |
-| `src/core/{model,url,extraction,evidence}/` | 문서 문맥을 인자로 받는 URL·구문 처리와 근거 모델. DOM·네트워크·렌더러 의존성은 collector와 viewer가 소유한다. |
-| `src/collector/` | `entry.js`가 공개 API를 제공한다. `config.js`, `dom/`, `resources/`, `runtime/`, `crawl/`, `export/`가 입력 획득·수명주기·출력을 맡는다. |
+| `src/core/{url,extraction}/` | 문서 문맥을 인자로 받는 URL·구문 처리와 근거 모델. DOM·네트워크·렌더러 의존성은 collector와 viewer가 소유한다. |
+| `src/collector/` | `entry.js`가 공개 API를, `model.js`가 run별 엔터티와 근거·관계 원장을 제공한다. `config.js`, `dom/`, `resources/`, `runtime/`, `crawl/`, `export/`가 입력 획득·수명주기·출력을 맡는다. |
 | `src/viewer/` | `io/`와 `model/`이 입력을 열고 참조 인덱스를 만든다. `graph/{projection,layouts,renderers,interactions}/`, `state/`, `components/`, `styles/theme.css`가 그래프·표·Inspector를 연결한다. |
 | `python/wem/` | `cli.py`가 `io / validation / summary / merge / identity / normalize / graph / report`를 호출한다. `templates/`는 빌드된 뷰어 자원을 담는다. `__main__.py`는 소스 실행 진입점이다. |
 | `scripts/`, `tests/`, `dist/` | 빌드·패키징, 계약·단위·Python·실제 브라우저 검증, 검증할 배포물 순이다. 브라우저 실행용 fixture는 `tests/browser/fixtures/`에 있다. |
 
-초기화에서 실제 제공하는 파일은 [진행 기록](../PROGRESS.md)에 있다. 위 모듈 경로는 후속 구현의 배치도다.
+배포 JS와 뷰어는 한 번의 빌드에서 생성한다. 뷰어를 Python 패키지에도 같은 바이트로 넣는다. [빌드 스크립트](../scripts/build.mjs)
 
-JS 소스는 ESM과 JSDoc를 사용한다. 각 모듈을 Node 내장 테스트로 읽을 수 있고, 번들러가 콘솔 진입점을 즉시 실행 함수(IIFE) 하나로 묶는다. esbuild를 개발용 번들러 후보로, Acorn을 위치 정보를 보존하는 JS 파서 후보로 잡았다. 원격 HTML 정적 파싱은 parse5 등 순수 파서를 검토한다. 채택할 버전에서 브라우저 번들 크기, 부수 요청 0건, 라이선스·고지 및 재현 빌드를 확인한 뒤 잠근다. [esbuild 형식](https://esbuild.github.io/api/#format) · [Acorn 옵션](https://github.com/acornjs/acorn/tree/master/acorn) · [parse5](https://parse5.js.org/)
+JS 소스는 ESM이다. esbuild가 Console 진입점을 즉시 실행 함수 하나로 묶고, HTML에는 뷰어 JS와 CSS가 들어간다. Acorn이 JS 구문·위치를 읽고 parse5가 가져온 HTML을 메모리의 트리로 파싱한다. 개발 의존성과 전이 의존성 버전은 lockfile에 고정했다. [잠금 파일](../package-lock.json) · [제3자 고지](../THIRD_PARTY_NOTICES)
 
-Python은 `argparse / json / hashlib / zipapp / importlib.resources`를 사용한다. 소스와 pyz가 같은 엔트리포인트·템플릿을 읽는다. 개발 목표 하한은 `importlib.resources.files`가 있는 Python 3.9다. 현재 환경에서 확인한 버전은 3.12.3이며, 최소 버전에서 최종 파일을 검증한 뒤 지원 범위를 표기한다. [Python 패키지 자원](https://docs.python.org/3.12/library/importlib.resources.html#importlib.resources.files) · [zipapp](https://docs.python.org/3/library/zipapp.html)
+Python은 `argparse / json / hashlib / zipfile / importlib.resources`를 사용한다. 소스와 pyz가 같은 명령과 패키지 자원을 읽는다. pyz의 루트 진입점은 CLI 종료 코드를 전달한다. ZIP 항목 정렬·시각을 고정해 같은 소스에서 같은 배포물을 만든다. [pyz 빌드](../scripts/build_zipapp.py) · [Python 패키지 자원](https://docs.python.org/3.12/library/importlib.resources.html#importlib.resources.files)
 
-## JSON 계약 1.0 초안
+## JSON 계약 1.0
 
 | 형식 | 필드와 읽는 법 |
 | --- | --- |
@@ -43,7 +43,7 @@ Python은 `argparse / json / hashlib / zipapp / importlib.resources`를 사용�
 - 사이트의 hostname·port·scheme·title과 리소스별 연결 프로토콜은 각각의 출처를 남긴다. IP와 서버 측 필수 파라미터 여부는 확인할 수 없으면 `null`이다. 프레임워크·언어·서버 기술은 역할과 단서별로 기록한다. method·query 이름·form 필드 이름은 근거 단위로 보존한다. `coverage`에는 읽은 수·생략 사유를 담는다.
 - `raw` 원문과 `baseUrl / resolvedUrl / requestUrl / rule`을 별도로 유지한다. Window의 상대 요청은 실행 문서, 모듈 import는 모듈 주소, 명시적 `new URL`은 알려진 기준을 쓴다. 첫 유효 HTML base와 Axios 설정은 각각의 규칙으로 처리한다. query 순서·중복·인코딩·대소문자·trailing slash는 식별에 영향을 준다. HTTP 요청 키는 fragment를 제외하고 페이지·route 키는 해당 fragment를 보존한다.
 - 규칙 버전 `1`의 ID 입력은 문자열과 `null`로 구성한 순서 있는 JSON 배열이다. 정상 유니코드를 UTF-8, 공백 없는 JSON, 비ASCII 문자 그대로 직렬화한 뒤 SHA-256 전체 소문자 hex에 `n- / e- / g-`를 붙인다. Python 표기는 `json.dumps(key, ensure_ascii=False, separators=(",", ":"))`이다. 같은 digest에 다른 키가 대응하면 충돌 오류로 반환한다. 로컬 경로·배열 순번·생성 시각은 키에서 제외한다.
-- 노드 키의 기본형은 `[type, 주소]`다. site는 origin, page는 fragment를 포함한 URL, script는 기록된 자료 URL, 구체 endpoint는 request URL을 쓴다. HTTP 요청 주소가 없는 지원 종류는 보존된 resolved URL을 쓴다. 같은 주소의 자료가 여러 번 수집되면 시각·hash·출처를 가리키는 참조를 모두 남긴다. 주소 없는 inline·미해결 식은 run·문서·자료/위치를 보존하는 별도 키를 쓴다. 문맥과 위치까지 불명확하면 그 실행의 원래 항목 ID를 포함한다.
+- 노드 키의 기본형은 `[type, 주소]`다. site는 origin, page는 fragment를 포함한 URL, script는 기록된 자료 URL, 구체 endpoint는 request URL을 쓴다. HTTP 요청 주소가 없는 지원 종류는 보존된 resolved URL을 쓴다. 같은 주소의 자료가 여러 번 수집되면 시각·hash·출처를 가리키는 참조를 모두 남긴다. 주소 없는 inline·미해결 식은 run·문서·자료/위치를 보존하는 별도 키를 쓴다. 미해결 스크립트·페이지·route는 원본 endpoint 레코드의 `referenceKind`에 발견 구문을 남겨 그래프에서 미해결 유형으로 탐색한다. 문맥과 위치까지 불명확하면 그 실행의 원래 항목 ID를 포함한다.
 - 직접 간선 키는 `[type, sourceId, targetId, contextPageId, actor]`다. 중복된 관계는 근거·원래 간선 참조를 합집합으로 보존한다. 파생 키는 뒤에 `derivationRule`과 정렬된 개별 `basisEdgeIds`를 덧붙인다. 그룹 키는 `[규칙, 그룹값]`이다. 같은 입력·규칙에서 노드·간선·그룹을 ID로, 참조를 run/ID로 정렬한다. 입력 파일 해시·처리 시각은 출처 메타데이터다.
 - 병합은 실행별로 처리한다. 같은 run ID와 같은 내용은 한 번 포함한다. 순서가 의미 없는 엔터티·근거·관계 목록의 입력 순서는 동일성에 영향을 주지 않는다. 동일 ID인데 실행 내용이 충돌하면 충돌 run과 입력을 알려 출력 생성을 중단한다. 서로 다른 run의 같은 로컬 ID는 공존한다. 원본 및 마스킹된 버전의 항목은 마스킹 정책과 출처로 구분한다.
 
@@ -65,6 +65,8 @@ Python은 `argparse / json / hashlib / zipapp / importlib.resources`를 사용�
 - 빈 입력·로딩·부분 결과·오류·미지원 버전·검색 결과 없음은 실제 상태다. 명시적 예제를 열면 화면과 export에 fixture임을 표시한다. snippet·오류·URL은 텍스트로 넣고, 외부로 여는 링크는 사용자가 선택한 허용 프로토콜만 연다.
 
 ## 브라우저 문맥의 한계
+
+주소를 해석할 수 없는 script·page·route는 원문의 의도에 맞는 `referenceKind`와 미해결 사유를 보존한다. 이런 간선은 자료 위치와 함께 탐색할 수 있다. 페이지맵은 양 끝의 페이지가 식별된 탐색 관계만 표시한다. 이전 v1 자료에서 종류가 생략된 endpoint는 그대로 열 수 있다.
 
 Console 설치 뒤 `window.__WEM__`이 `start / stop / status / getResult / json / download`를 제공한다. M1의 snapshot은 신규 자료 요청 0건이다. observe는 시간 제한 내 후속 관측, 최종 기본 모드인 crawl은 허용된 읽기 자료까지 다룬다. 유한 시간 후 종료하며 복붙 재실행·중단 시 기존 결과를 보존한다. 다운로드나 클립보드 사용이 제한되면 선택·복사 가능한 JSON 텍스트를 제공한다. 전체 화면 이동 뒤에는 다시 설치하고 실행을 병합한다.
 

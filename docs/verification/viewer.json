@@ -1,0 +1,176 @@
+{
+  "startedAt": "2026-12-04T14:30:32.981Z",
+  "files": {
+    "dist/wem-viewer.html": "d538a0e6668e3171856184fabd342238d3aff9857cd8aaf7802efaa548d28cc8",
+    "dist/wem.pyz": "b8a96c89767926528f9d91188a69dfa68ee6c101e02c7c7970e7e872b1e4fb6c",
+    "examples/example-scan.json": "a01f9a0c005c03ba94c0b42c45f57bbd57a14f73f653b56a66304c999d946a30",
+    "examples/example-analysis.json": "ea0b000d89f71284a08cc4118f41db28b6dcd01462627fcbcacb2875b351b0d8",
+    "examples/example-report.html": "fbe61a17fb5225c6c79aaf0f956169757c33cc2b0c3d376df9776cc17e1c60fc"
+  },
+  "httpAttempts": [],
+  "pageErrors": [],
+  "chromium": "141.0.7390.37",
+  "raw": {
+    "directEdges": 40,
+    "openedEdge": "e12",
+    "exportedSha256": "a01f9a0c005c03ba94c0b42c45f57bbd57a14f73f653b56a66304c999d946a30"
+  },
+  "desktop": {
+    "viewport": [
+      1500,
+      900
+    ],
+    "layers": {
+      "left": 0,
+      "right": 231,
+      "width": 231
+    },
+    "graph": {
+      "left": 231,
+      "right": 1170,
+      "width": 939
+    },
+    "inspector": {
+      "left": 1170,
+      "right": 1500,
+      "width": 330
+    },
+    "nodes": 18,
+    "edges": 27
+  },
+  "analysis": {
+    "edges": 53,
+    "evidenceReferences": 77,
+    "sortedEdgeIdsSha256": "747a80b1bd0c1709162d201839d01c3607bbcf7507fc84fae98b32e49dd5fd61"
+  },
+  "categories": {
+    "static": {
+      "shown": 31,
+      "hidden": 22
+    },
+    "application": {
+      "shown": 2,
+      "hidden": 51
+    },
+    "collector": {
+      "shown": 7,
+      "hidden": 46
+    },
+    "derived": {
+      "shown": 13,
+      "hidden": 40
+    }
+  },
+  "navigation": {
+    "searchSelected": "n-2498f5575b386899319dd99d68f928b73acd495df368f0b2127f5310c77f2bd7",
+    "tableEdge": "e-01b8e4b2f6a2f1c9796292f9d29ce45b82f5b5aa73dc9052adb20a25ea072232",
+    "firstHop": 23,
+    "secondHop": 31,
+    "pageMapEdges": 7,
+    "keyboardPan": true,
+    "pointerPan": true,
+    "fitRestored": true
+  },
+  "group": {
+    "members": 35,
+    "internalEdges": 45,
+    "reopened": "e-01b8e4b2f6a2f1c9796292f9d29ce45b82f5b5aa73dc9052adb20a25ea072232"
+  },
+  "standalone": {
+    "edges": 53,
+    "evidenceReferences": 77,
+    "sortedEdgeIdsSha256": "747a80b1bd0c1709162d201839d01c3607bbcf7507fc84fae98b32e49dd5fd61"
+  },
+  "inputCases": {
+    "states": {
+      "noInputNodes": 0,
+      "emptyNodes": 0,
+      "failedNodes": 0,
+      "invalidJSON": "error",
+      "brokenReference": "error",
+      "unsupported": [
+        "wem.scan 9.0",
+        "wem.analysis 9.1"
+      ],
+      "observedStates": [
+        "loading",
+        "empty",
+        "partial",
+        "error",
+        "unsupported-version"
+      ]
+    },
+    "markers": {
+      "rawDOM": {
+        "constructed": 0,
+        "elements": 0,
+        "eventAttributes": 0,
+        "unsafeLinks": 0,
+        "policyViolations": 0
+      },
+      "export": {
+        "originalBytes": 2504,
+        "bytesPreserved": true,
+        "fixture": true,
+        "filteredRows": 2
+      },
+      "reportDOM": {
+        "constructed": 0,
+        "elements": 0,
+        "eventAttributes": 0,
+        "unsafeLinks": 0,
+        "policyViolations": 0
+      }
+    },
+    "candidates": {
+      "group": "https://viewer-fixture.invalid/orders/{id}",
+      "members": 2,
+      "derivedEdges": 2,
+      "applicationEdgesShown": 0
+    },
+    "largeAndNarrow": {
+      "totalNodes": 1003,
+      "totalEdges": 1001,
+      "visibleNodes": 18,
+      "visibleEdges": 17,
+      "tablePageSize": 25,
+      "reachedLastNode": true,
+      "longUrlCharacters": 691,
+      "hangulPainted": true,
+      "focusRing": {
+        "keyboardVisible": true,
+        "color": "rgb(96, 232, 218)",
+        "width": 1
+      },
+      "motion": {
+        "animation": "none",
+        "transition": "0s",
+        "filter": "none"
+      },
+      "dimensions": {
+        "textWidth": 297,
+        "available": 297,
+        "height": 422.25,
+        "lineHeight": 17.6,
+        "documentWidth": 390,
+        "viewport": 390,
+        "reducedMotion": true
+      }
+    },
+    "screen": {
+      "width": 390,
+      "height": 844,
+      "selectedId": "n-2498f5575b386899319dd99d68f928b73acd495df368f0b2127f5310c77f2bd7",
+      "selectedUrl": "http://127.0.0.1:35063/a/items.json?tag=B&tag=A&q=%2F",
+      "file": "docs/screenshots/narrow.png"
+    },
+    "networkAttempts": [],
+    "pageErrors": []
+  },
+  "screenshots": {
+    "graph.png": "9b04cb112933ae340a616a9cb6db908acc0b1609a416e17e81b0e60bc42b07ac",
+    "narrow.png": "306d52fd4abdc6ea666c308686751395e5e42340debc5194bdc0fd14f7f6ad0b"
+  },
+  "endedAt": "2026-12-04T14:30:45.387Z",
+  "outcome": "passed"
+}

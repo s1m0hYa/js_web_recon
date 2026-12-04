@@ -1,5 +1,7 @@
 # 개발 순서
 
+v1.0.0은 M0부터 M5까지 인수했다. 아래 표는 같은 개발 순서를 재현하거나 변경의 영향 범위를 찾을 때 사용한다. 실제 입력·명령·결과는 [검증 기록](docs/validation.md)에 있다.
+
 | 단계 | 선행 조건 | 작업과 종료 증거 |
 | --- | --- | --- |
 | M0 초기화 | 명세 5종 | 실제 소스·라이선스 감사, 도구 조사, 공통 계약 초안과 두 문서 fixture, 검증 목록을 준비한다. 현재 상태는 [PROGRESS.md](PROGRESS.md)에 있다. |
@@ -12,7 +14,7 @@
 ## 첫 구현 단위
 
 1. `contracts/fixtures/shared-script.scan.json`에서 두 페이지의 서로 다른 상대 URL과 근거를 확인한다. `python3 -B -m unittest discover -s tests/contracts -v`로 준비 상태를 재현한다.
-2. `src/core/`에 실행별 ID·근거 기록과 문서 base URL 처리를, `src/collector/`에 현재 문서의 링크·script·inline 정적 참조를 읽는 snapshot 진입점을 둔다. 추가 자료 요청 없이 `window.__WEM__.getResult()`와 JSON 내보내기를 연결한다.
+2. `src/core/`에 문서 base 해석과 JS 추출을, `src/collector/model.js`에 실행별 ID·근거 기록을 둔다. 현재 문서의 링크·script·inline 정적 참조를 읽는 snapshot 진입점에서 `window.__WEM__.getResult()`와 JSON 내보내기를 연결한다.
 3. `src/viewer/`에서 File API → 계약 확인 → raw 직접 관계 투영 → 간선 선택 → 원래 위치 표시를 연결한다. 입력 없음·빈 결과·오류를 실제 상태로 표시한다.
 4. 개발용 번들러 버전과 lockfile을 고정한다. `tests/browser/fixtures/shared-script/`를 loopback에서 열고 **빌드된** 콘솔 JS를 실행한다. 생성한 scan을 `file://` 뷰어로 열어 원문과 위치를 대조한다. 수작업 기대 JSON과 실제 생성 파일은 따로 보관한다.
 

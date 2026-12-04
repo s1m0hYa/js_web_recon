@@ -1,0 +1,759 @@
+{
+  "suite": "collector Chromium main world",
+  "startedAt": "2026-12-03T14:31:22.666Z",
+  "criteria": [
+    {
+      "number": 1,
+      "title": "DOM, form, inline, external script and their locators",
+      "status": "passed",
+      "scenarios": [
+        "main"
+      ],
+      "observations": {
+        "linkLocator": {
+          "selector": "a#to-b",
+          "domPath": "html:nth-child(1) > body:nth-child(2) > nav:nth-child(2) > a:nth-child(1)"
+        },
+        "formMethod": "POST",
+        "fieldNames": [
+          "topic"
+        ],
+        "inlineLocator": {
+          "line": 1,
+          "column": 42,
+          "offset": 42
+        },
+        "externalLocator": {
+          "line": 6,
+          "column": 33,
+          "offset": 193
+        },
+        "scriptSha256": "c7808b847ae63855ff1733b34d3b5ddb5c9b5aee92c4654104a7bd5be5cf84d8",
+        "resources": 18
+      }
+    },
+    {
+      "number": 2,
+      "title": "first valid base and contextual resolution of shared.js",
+      "status": "passed",
+      "scenarios": [
+        "main"
+      ],
+      "observations": {
+        "documentBases": {
+          "http://127.0.0.1:35063/a/": "http://127.0.0.1:35063/a/items.json?tag=B&tag=A&q=%2F",
+          "http://127.0.0.1:35063/b/": "http://127.0.0.1:35063/b/items.json?tag=B&tag=A&q=%2F"
+        },
+        "remoteDocument": "http://127.0.0.1:35063/base-case/",
+        "explicitBase": "http://127.0.0.1:35063/changed/base/"
+      }
+    },
+    {
+      "number": 3,
+      "title": "module imports, Window fetch and Axios baseURL",
+      "status": "passed",
+      "scenarios": [
+        "main"
+      ],
+      "observations": {
+        "moduleSource": "http://127.0.0.1:35063/modules/start.js",
+        "importTarget": "http://127.0.0.1:35063/modules/leaf.js",
+        "windowRule": "fetch",
+        "axiosRule": "axios-request"
+      }
+    },
+    {
+      "number": 4,
+      "title": "concrete query order, duplicate keys, percent spelling and slash",
+      "status": "passed",
+      "scenarios": [
+        "main"
+      ],
+      "observations": {
+        "concretePathSpellings": [
+          "/concrete?key=B&key=A&q=%2F",
+          "/concrete?key=A&key=B&q=%2F",
+          "/concrete?key=B&key=A&q=%2f",
+          "/unique-segment",
+          "/unique-segment/"
+        ],
+        "sourceEntityIds": [
+          "u63",
+          "u66",
+          "u69",
+          "u72",
+          "u75"
+        ]
+      }
+    },
+    {
+      "number": 5,
+      "title": "hash candidate is retained without another document read",
+      "status": "passed",
+      "scenarios": [
+        "main"
+      ],
+      "observations": {
+        "url": "http://127.0.0.1:35063/a/#overview",
+        "kind": "fragment",
+        "pageMapEdge": "e35",
+        "seedRefetches": 0
+      }
+    },
+    {
+      "number": 6,
+      "title": "dynamic URL remains unresolved and is never requested",
+      "status": "passed",
+      "scenarios": [
+        "main"
+      ],
+      "observations": {
+        "raw": "\"pending/\" + sku",
+        "template": "\"pending/\" + sku",
+        "reason": "dynamic-expression",
+        "requests": 0
+      }
+    },
+    {
+      "number": 7,
+      "title": "two syntax locations survive for the same concrete address",
+      "status": "passed",
+      "scenarios": [
+        "main"
+      ],
+      "observations": {
+        "evidenceIds": [
+          "v60",
+          "v62"
+        ],
+        "locators": [
+          {
+            "line": 2,
+            "column": 8,
+            "offset": 41
+          },
+          {
+            "line": 3,
+            "column": 8,
+            "offset": 64
+          }
+        ]
+      }
+    },
+    {
+      "number": 8,
+      "title": "static syntax, app attempt and response, collector-owned read",
+      "status": "passed",
+      "scenarios": [
+        "main"
+      ],
+      "observations": {
+        "phases": [
+          [
+            "attempt",
+            null
+          ],
+          [
+            "response",
+            200
+          ]
+        ],
+        "unknownCallerScript": true,
+        "unobservedBCalls": 0,
+        "collectorEvidence": [
+          "v42",
+          "v51"
+        ]
+      }
+    },
+    {
+      "number": 9,
+      "title": "same-URL overlapping app/collector reads and neutral Resource Timing",
+      "status": "passed",
+      "scenarios": [
+        "main"
+      ],
+      "observations": {
+        "typedActors": [
+          "application",
+          "collector"
+        ],
+        "wire": [
+          [
+            1895.122527,
+            1903.426469
+          ],
+          [
+            1898.64486,
+            1899.084235
+          ]
+        ],
+        "timingEntries": 3
+      }
+    },
+    {
+      "number": 10,
+      "title": "cycles, query variants, request/depth/time/stream/total budgets terminate",
+      "status": "passed",
+      "scenarios": [
+        "variants",
+        "requests",
+        "depth",
+        "size",
+        "total",
+        "duration",
+        "timeout",
+        "inventoryBudget"
+      ],
+      "observations": {
+        "variants": {
+          "reason": "completed",
+          "issue": "query-variant-limit",
+          "wireTargets": [
+            "/cycle/?n=1",
+            "/cycle/?n=2"
+          ],
+          "wireAborts": 0,
+          "bytesRead": 430,
+          "bytesRetained": 430
+        },
+        "requests": {
+          "reason": "completed",
+          "issue": "read-budget",
+          "wireTargets": [
+            "/cycle/?n=1"
+          ],
+          "wireAborts": 0,
+          "bytesRead": 215,
+          "bytesRetained": 215
+        },
+        "depth": {
+          "reason": "completed",
+          "issue": "depth-limit",
+          "wireTargets": [
+            "/cycle/?n=1"
+          ],
+          "wireAborts": 0,
+          "bytesRead": 215,
+          "bytesRetained": 215
+        },
+        "size": {
+          "reason": "completed",
+          "issue": "response-byte-limit",
+          "wireTargets": [
+            "/large-response/"
+          ],
+          "wireAborts": 0,
+          "bytesRead": 151,
+          "bytesRetained": 0
+        },
+        "total": {
+          "reason": "completed",
+          "issue": "total-byte-limit",
+          "wireTargets": [
+            "/one-block/",
+            "/two-block/"
+          ],
+          "wireAborts": 0,
+          "bytesRead": 128,
+          "bytesRetained": 128
+        },
+        "duration": {
+          "reason": "duration-limit",
+          "issue": "duration-limit",
+          "wireTargets": [
+            "/time-read/"
+          ],
+          "wireAborts": 1,
+          "bytesRead": 0,
+          "bytesRetained": 0
+        },
+        "timeout": {
+          "reason": "completed",
+          "issue": "request-timeout",
+          "wireTargets": [
+            "/time-read/"
+          ],
+          "wireAborts": 1,
+          "bytesRead": 0,
+          "bytesRetained": 0
+        },
+        "inventoryBudget": {
+          "counts": {
+            "domNodes": 24,
+            "collectorRequests": 0,
+            "responseBytesRead": 0,
+            "bytesRetained": 0,
+            "applicationAttempts": 0,
+            "evidenceDropped": 3,
+            "candidatesDropped": 7,
+            "sites": 1,
+            "pages": 1,
+            "resources": 3,
+            "endpoints": 0,
+            "edges": 0,
+            "evidence": 2,
+            "issues": 2
+          },
+          "codes": [
+            "evidence-limit",
+            "candidate-limit"
+          ]
+        }
+      }
+    },
+    {
+      "number": 11,
+      "title": "exact origin and out-of-scope redirect",
+      "status": "passed",
+      "scenarios": [
+        "main"
+      ],
+      "observations": {
+        "allowedOrigins": [
+          "http://127.0.0.1:35063"
+        ],
+        "recordedForeignUrl": "http://127.0.0.1:41645/outside/",
+        "redirectRequest": "/go-out/",
+        "foreignWireRequests": 0
+      }
+    },
+    {
+      "number": 12,
+      "title": "snapshot makes zero new requests",
+      "status": "passed",
+      "scenarios": [
+        "snapshot"
+      ],
+      "observations": {
+        "evidence": 15,
+        "collectorRequests": 0,
+        "wireRequests": 0
+      }
+    },
+    {
+      "number": 13,
+      "title": "parsing HTML and JS creates no marker image, frame or code requests",
+      "status": "passed",
+      "scenarios": [
+        "main"
+      ],
+      "observations": {
+        "parsedPage": "http://127.0.0.1:35063/b/",
+        "observedScriptMarker": null,
+        "markerWireRequests": 0,
+        "sourceMapReadCount": 0,
+        "sourceMapResource": "r87"
+      }
+    },
+    {
+      "number": 14,
+      "title": "restricted responses retain links, partial data and unknown cause",
+      "status": "passed",
+      "scenarios": [
+        "csp",
+        "cors"
+      ],
+      "observations": {
+        "csp": {
+          "issue": "read-failed",
+          "partialEvidence": 3,
+          "serverRequests": 0
+        },
+        "cors": {
+          "issue": "read-failed",
+          "partialEvidence": 3,
+          "serverRequests": 1
+        }
+      }
+    },
+    {
+      "number": 15,
+      "title": "double paste, restoration, own cancellation and intact app traffic",
+      "status": "passed",
+      "scenarios": [
+        "lifecycle",
+        "observe"
+      ],
+      "observations": {
+        "facts": {
+          "sameController": true,
+          "sameHook": true,
+          "runs": 1,
+          "sameThis": true,
+          "sameArgs": true,
+          "samePromise": true
+        },
+        "restored": [
+          true,
+          true,
+          true
+        ],
+        "reason": "stopped",
+        "appStillOpen": true,
+        "responseUnusedBeforeAppRead": true,
+        "newerWrapperKept": true,
+        "frozen": true,
+        "abortName": "AbortError",
+        "observedDomLocations": [
+          "initial-shadow",
+          "/child-frame/",
+          "child-link",
+          "http://127.0.0.1:41645/other-frame/",
+          "late-document-node",
+          "changed-shadow"
+        ],
+        "applicationRequestBodySha256": "9690c3d4dc50d9b8a01baa5cec37d1170c6326368db90dd649e9bf0bfb42512b"
+      }
+    }
+  ],
+  "setupErrors": {},
+  "externalAttempts": [],
+  "bundle": {
+    "path": "dist/endpoint-mapper.console.js",
+    "bytes": 331222,
+    "sha256": "c945dc63359b3c07c2cdf2ee7fd4676fb6dae28780c2ff146efe89c6f6f7104d"
+  },
+  "fixtureServerSha256": "4547ee6897729e96b9c3f0dc0ec884156c71ffd27b8c28a40a6b4d1a4504ae4e",
+  "fixtureOrigins": {
+    "second": "http://127.0.0.1:41645",
+    "first": "http://127.0.0.1:35063"
+  },
+  "fixtureFileSha256": {
+    "/a/": "bbb18ea8bd5c7eca3b7e11692f3677d71c1e7a6b46584835901a7168b6ee4af8",
+    "/b/": "ed83ecf0629dc4ecdda2b2652a1e723c8b61af490c61e889477ae78f50e936b0",
+    "/patterns.js": "8c93c4e367a4aeb293fdf6f2f1426c1dd5a256c2acb8bf8e04744cc6c1cde03f",
+    "/shared.js": "c7808b847ae63855ff1733b34d3b5ddb5c9b5aee92c4654104a7bd5be5cf84d8",
+    "/modules/start.js": "e03bc6f6024ff96095b0471bbf7b2a4de0727f81deca6932ae738e5aba6bbfb1",
+    "/modules/leaf.js": "4916c3f35f28fa6ff2dfa8e3e00a54282e6dcd0b9e123728f370fb0975d2fa82",
+    "/a/items.json": "4891cb4d6097c2d4ce8f53b7f6f36b622cbd77b7f407f76a4223bd05c8c9b6a3",
+    "/b/items.json": "9e791d42f68330ad46374a143495a818f0012f176cb911b776a03adbe60a3e01"
+  },
+  "chromium": "141.0.7390.37",
+  "example": {
+    "path": "examples/example-scan.json",
+    "sha256": "a01f9a0c005c03ba94c0b42c45f57bbd57a14f73f653b56a66304c999d946a30",
+    "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+    "counts": {
+      "domNodes": 45,
+      "collectorRequests": 7,
+      "responseBytesRead": 1867,
+      "bytesRetained": 1867,
+      "applicationAttempts": 2,
+      "evidenceDropped": 0,
+      "candidatesDropped": 0,
+      "inlineBytes": 186,
+      "sites": 2,
+      "pages": 7,
+      "resources": 18,
+      "endpoints": 17,
+      "edges": 40,
+      "evidence": 64,
+      "issues": 2
+    },
+    "download": {
+      "filename": "wem-scan-1796308285736.json",
+      "fallback": "window.__WEM__.json()",
+      "bytes": 64692,
+      "sha256": "a01f9a0c005c03ba94c0b42c45f57bbd57a14f73f653b56a66304c999d946a30"
+    },
+    "source": "window.__WEM__.json() UTF-8"
+  },
+  "endedAt": "2026-12-03T14:31:33.699Z",
+  "passed": 15,
+  "scenarios": {
+    "snapshot": {
+      "runId": "a089b144-b09c-4cac-9904-6285b5cb928c",
+      "runJsonSha256": "32e4a024e744ddb62c36dc009994a969d1b870261e9445bac04cf41cefbaec2d",
+      "stopReason": "completed",
+      "wire": []
+    },
+    "main": {
+      "runId": "483d31c9-1f4b-4ce9-9463-5e4c3248d444",
+      "runJsonSha256": "4947bb134dd6b0a8badc4b73a3b832618fbe6f404820143efb3b5a53f3935434",
+      "stopReason": "completed",
+      "wire": [
+        {
+          "origin": "first",
+          "raw": "/shared.js",
+          "method": "GET",
+          "requestBodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "responseSha256": "c7808b847ae63855ff1733b34d3b5ddb5c9b5aee92c4654104a7bd5be5cf84d8",
+          "responseBytes": 407,
+          "aborted": false
+        },
+        {
+          "origin": "first",
+          "raw": "/shared.js",
+          "method": "GET",
+          "requestBodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "responseSha256": "c7808b847ae63855ff1733b34d3b5ddb5c9b5aee92c4654104a7bd5be5cf84d8",
+          "responseBytes": 407,
+          "aborted": false
+        },
+        {
+          "origin": "first",
+          "raw": "/patterns.js",
+          "method": "GET",
+          "requestBodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "responseSha256": "8c93c4e367a4aeb293fdf6f2f1426c1dd5a256c2acb8bf8e04744cc6c1cde03f",
+          "responseBytes": 532,
+          "aborted": false
+        },
+        {
+          "origin": "first",
+          "raw": "/modules/start.js",
+          "method": "GET",
+          "requestBodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "responseSha256": "e03bc6f6024ff96095b0471bbf7b2a4de0727f81deca6932ae738e5aba6bbfb1",
+          "responseBytes": 143,
+          "aborted": false
+        },
+        {
+          "origin": "first",
+          "raw": "/b/",
+          "method": "GET",
+          "requestBodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "responseSha256": "ed83ecf0629dc4ecdda2b2652a1e723c8b61af490c61e889477ae78f50e936b0",
+          "responseBytes": 501,
+          "aborted": false
+        },
+        {
+          "origin": "first",
+          "raw": "/base-case/",
+          "method": "GET",
+          "requestBodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "responseSha256": "eeb9b79aa85fa0fd2e3e820c7d962bd67e6f29633caa22bcf4f1d528a8c0e6e0",
+          "responseBytes": 246,
+          "aborted": false
+        },
+        {
+          "origin": "first",
+          "raw": "/go-out/",
+          "method": "GET",
+          "requestBodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "responseSha256": null,
+          "responseBytes": null,
+          "aborted": false
+        },
+        {
+          "origin": "first",
+          "raw": "/a/items.json?tag=B&tag=A&q=%2F",
+          "method": "GET",
+          "requestBodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "responseSha256": "4891cb4d6097c2d4ce8f53b7f6f36b622cbd77b7f407f76a4223bd05c8c9b6a3",
+          "responseBytes": 32,
+          "aborted": false
+        },
+        {
+          "origin": "first",
+          "raw": "/modules/leaf.js",
+          "method": "GET",
+          "requestBodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "responseSha256": "4916c3f35f28fa6ff2dfa8e3e00a54282e6dcd0b9e123728f370fb0975d2fa82",
+          "responseBytes": 38,
+          "aborted": false
+        }
+      ]
+    },
+    "variants": {
+      "runId": "bef70170-5db2-4426-8486-993f2f834150",
+      "runJsonSha256": "afb7c97d1852bbdade11c353824a13fe42ea7b5e14b03c77f283e13be9cfca9e",
+      "stopReason": "completed",
+      "wire": [
+        {
+          "origin": "first",
+          "raw": "/cycle/?n=1",
+          "method": "GET",
+          "requestBodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "responseSha256": "2971d9b888f81b25378b68b8fe4b0f2f1634410f3551ce1c9200c2aaa76365a8",
+          "responseBytes": 215,
+          "aborted": false
+        },
+        {
+          "origin": "first",
+          "raw": "/cycle/?n=2",
+          "method": "GET",
+          "requestBodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "responseSha256": "af51cf763dacb635e126cc8b67e25ca4b543fbec28638c3a4ff706bef8813dec",
+          "responseBytes": 215,
+          "aborted": false
+        }
+      ]
+    },
+    "requests": {
+      "runId": "28c9e3bb-b644-4ac7-ac56-3ee334e93e1c",
+      "runJsonSha256": "b31fbc96a03cf816d7c29ae2889859776cba3f1e0554e63ad32b2e3e7f37e91c",
+      "stopReason": "completed",
+      "wire": [
+        {
+          "origin": "first",
+          "raw": "/cycle/?n=1",
+          "method": "GET",
+          "requestBodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "responseSha256": "2971d9b888f81b25378b68b8fe4b0f2f1634410f3551ce1c9200c2aaa76365a8",
+          "responseBytes": 215,
+          "aborted": false
+        }
+      ]
+    },
+    "depth": {
+      "runId": "4549adf5-a303-4bea-895d-6157f2dc4b94",
+      "runJsonSha256": "2a33821ec19d62241f429e3882bbff0b822c0abb836fdf4e95a086e3674c5f79",
+      "stopReason": "completed",
+      "wire": [
+        {
+          "origin": "first",
+          "raw": "/cycle/?n=1",
+          "method": "GET",
+          "requestBodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "responseSha256": "2971d9b888f81b25378b68b8fe4b0f2f1634410f3551ce1c9200c2aaa76365a8",
+          "responseBytes": 215,
+          "aborted": false
+        }
+      ]
+    },
+    "size": {
+      "runId": "4305e633-5d1e-405d-bc3c-60a3733c230a",
+      "runJsonSha256": "9dc06addbe7f99aabe36987c1ed85cd1d65704bb010978e70393842b8db05599",
+      "stopReason": "completed",
+      "wire": [
+        {
+          "origin": "first",
+          "raw": "/large-response/",
+          "method": "GET",
+          "requestBodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "responseSha256": null,
+          "responseBytes": null,
+          "aborted": false
+        }
+      ]
+    },
+    "total": {
+      "runId": "663a5ead-224d-4862-a315-d82f945f217d",
+      "runJsonSha256": "3d8ebf358348c4725a52d99d0d1295b6f339bae8bd43e6ac2aaee4eda09a44c3",
+      "stopReason": "completed",
+      "wire": [
+        {
+          "origin": "first",
+          "raw": "/one-block/",
+          "method": "GET",
+          "requestBodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "responseSha256": null,
+          "responseBytes": null,
+          "aborted": false
+        },
+        {
+          "origin": "first",
+          "raw": "/two-block/",
+          "method": "GET",
+          "requestBodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "responseSha256": null,
+          "responseBytes": null,
+          "aborted": false
+        }
+      ]
+    },
+    "inventoryBudget": {
+      "runId": "dd0096f0-506c-447a-ac4a-67e78a162486",
+      "runJsonSha256": "5d8e77694f9894aa781982ba0a2211522d61dd2f3c0646097f00f926a651c816",
+      "stopReason": "completed",
+      "wire": []
+    },
+    "csp": {
+      "runId": "3701401f-f76a-42c6-a8e1-52683b9e5c71",
+      "runJsonSha256": "cc92a68cce851cbf9710503adeffe80f975d95e75c897328ca08a3e82957cfca",
+      "stopReason": "completed",
+      "wire": []
+    },
+    "cors": {
+      "runId": "8f3e1def-56cf-430b-be23-a3dbb6bfccdc",
+      "runJsonSha256": "7523ee9a140dbd05badbf737bba8e02cc611da9d58b8ccbf1321a9b66ed89e79",
+      "stopReason": "completed",
+      "wire": [
+        {
+          "origin": "second",
+          "raw": "/without-cors/",
+          "method": "GET",
+          "requestBodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "responseSha256": "9ed4feb58377e96ff5c407cd825a603ef5d427ec34d1404af5df8a7e4f2696ee",
+          "responseBytes": 165,
+          "aborted": false
+        }
+      ]
+    },
+    "observe": {
+      "runId": "e6ff81b3-cfdf-463f-94f1-f66c0cebb013",
+      "runJsonSha256": "fbdeea228d334a62946bd49d2d24aa3e9375d99d0b01df3dd7688ed11b3855fb",
+      "stopReason": "completed",
+      "wire": []
+    },
+    "duration": {
+      "runId": "0345cc6a-d3a7-4768-9b7f-5d56b57dcfcb",
+      "runJsonSha256": "b29719257471c40d5a0a2aa668c178d5ad5d8081a290a66c1fb426862c065e7c",
+      "stopReason": "duration-limit",
+      "wire": [
+        {
+          "origin": "first",
+          "raw": "/time-read/",
+          "method": "GET",
+          "requestBodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "responseSha256": null,
+          "responseBytes": null,
+          "aborted": true
+        }
+      ]
+    },
+    "timeout": {
+      "runId": "66c22eed-4282-4e74-8b22-aa0bdc97992c",
+      "runJsonSha256": "d526c4791b2e7089687ff30786bf28e4fe9ee531a3dbe7d45ec1843088e3a618",
+      "stopReason": "completed",
+      "wire": [
+        {
+          "origin": "first",
+          "raw": "/time-read/",
+          "method": "GET",
+          "requestBodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "responseSha256": null,
+          "responseBytes": null,
+          "aborted": true
+        }
+      ]
+    },
+    "lifecycle": {
+      "runId": "346f5802-d680-48a5-bae0-c7274e91c67e",
+      "runJsonSha256": "d65f4d5825564e5df80859d351c63692a2515196bb7b59b9bffbbab7d09ab7e9",
+      "stopReason": "stopped",
+      "wire": [
+        {
+          "origin": "first",
+          "raw": "/collector-wait/",
+          "method": "GET",
+          "requestBodySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "responseSha256": null,
+          "responseBytes": null,
+          "aborted": true
+        },
+        {
+          "origin": "first",
+          "raw": "/app-delay",
+          "method": "POST",
+          "requestBodySha256": "9690c3d4dc50d9b8a01baa5cec37d1170c6326368db90dd649e9bf0bfb42512b",
+          "responseSha256": "67bf077bdcaacd7d4448869cbb33c3c4f3da067e89ea2287852619831648b4e6",
+          "responseBytes": 17,
+          "aborted": false
+        },
+        {
+          "origin": "first",
+          "raw": "/xhr-echo",
+          "method": "POST",
+          "requestBodySha256": "d809a524262bbfbb167d6670e99e372a8722e2825960121e96c99eff45c28023",
+          "responseSha256": "9f23b7c52b142881292b8f576bf0d610be35dd48e0c74cb0756bca23780dec21",
+          "responseBytes": 15,
+          "aborted": false
+        }
+      ]
+    }
+  },
+  "status": "passed"
+}
